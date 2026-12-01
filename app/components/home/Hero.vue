@@ -1,0 +1,403 @@
+<script setup lang="ts">
+const pillars = [
+  {
+    id: 'service-excellence',
+    title: 'Service Excellence',
+    icon: '/home_page/Vector.svg',
+    description:
+      'Delivering excellence through expert knowledge, exceptional support, and unmatched adaptability.',
+  },
+  {
+    id: 'long-term-partnership',
+    title: 'Long-Term Partnership',
+    icon: '/home_page/Vector%20(1).svg',
+    description:
+      'Your success comes first. We deliver reliable services, fair pricing, and quality work done right the first time.',
+  },
+  {
+    id: 'uncompromising-safety',
+    title: 'Uncompromising Safety',
+    icon: '/home_page/Vector%20(2).svg',
+    description:
+      'Safety is our core value. We go beyond compliance to protect our people and every facility we serve.',
+  },
+]
+</script>
+
+<template>
+  <section class="hero-section" aria-labelledby="home-hero-heading">
+    <!-- Hero Background Layer -->
+    <div class="hero-bg" aria-hidden="true">
+      <img
+        src="/common/Rectangle%2033-001.png"
+        alt=""
+        class="hero-bg-img"
+      >
+      <div class="hero-bg-overlay" />
+    </div>
+
+    <div class="container hero-container">
+      <!-- Top Two-Column Hero Content -->
+      <div class="hero-main">
+        <div class="hero-copy">
+          <div class="hero-badge">
+            <span>INDUSTRIAL GENERAL CONTRACTOR</span>
+            <span class="badge-dot" aria-hidden="true">•</span>
+            <span>SELF-PERFORM</span>
+          </div>
+
+          <h1 id="home-hero-heading" class="hero-title">
+            Built For The<br>
+            Schedules Nobody<br>
+            Else Will Sign.
+          </h1>
+
+          <div class="hero-actions">
+            <NuxtLink to="/contact-us" class="btn-primary">
+              Start a project
+            </NuxtLink>
+            <NuxtLink to="/services" class="btn-secondary">
+              See what we self-perform
+            </NuxtLink>
+          </div>
+        </div>
+
+        <!-- Right Floating "Connect with us" Glass Card -->
+        <aside class="connect-card" aria-label="Connect with us">
+          <h2 class="connect-title">
+            Connect<br>
+            with us
+          </h2>
+
+          <ul class="connect-list">
+            <li class="connect-item">
+              <img
+                src="/home_page/Vector%20(3).svg"
+                alt=""
+                aria-hidden="true"
+                class="connect-icon"
+                width="16"
+                height="24"
+              >
+              <span class="connect-text">
+                1337 W 43rd St., Unit #1182,<br>
+                Houston, TX 77018
+              </span>
+            </li>
+            <li class="connect-item">
+              <img
+                src="/home_page/Vector%20(4).svg"
+                alt=""
+                aria-hidden="true"
+                class="connect-icon"
+                width="16"
+                height="16"
+              >
+              <a href="tel:+19019791563" class="connect-text connect-link">
+                +1 901-979-1563
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Centered Critical Path Statement -->
+      <p class="hero-statement">
+        We self-perform the steel, piping, civil and fabrication that drive the
+        critical path, and we run everything else under one contract. 600+ craft,
+        owners on every job, 24/7 when the schedule says so.
+      </p>
+
+      <!-- Bottom 3-Pillar White Card -->
+      <div class="pillars-card">
+        <div
+          v-for="pillar in pillars"
+          :key="pillar.id"
+          class="pillar-item"
+        >
+          <div class="pillar-icon-wrap" aria-hidden="true">
+            <img :src="pillar.icon" alt="" class="pillar-icon">
+          </div>
+          <h3 class="pillar-title">{{ pillar.title }}</h3>
+          <p class="pillar-description">{{ pillar.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-navy-950);
+  padding-top: 168px;
+  padding-bottom: 52px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--color-navy-900);
+}
+
+.hero-bg-img {
+  width: 100%;
+  height: 78%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
+    linear-gradient(
+      180deg,
+      rgba(7, 29, 47, 0) 34.51%,
+      #071d2f 70.45%,
+      #071d2f 100%
+    );
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.hero-copy {
+  max-width: 660px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
+
+.badge-dot {
+  opacity: 0.85;
+}
+
+.hero-title {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 6px;
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-red-700);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.connect-card {
+  width: 100%;
+  max-width: 310px;
+  padding: 34px 28px;
+  border-radius: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.39);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(22px);
+}
+
+.connect-title {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.connect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.connect-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.connect-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 18px;
+  margin-top: 2px;
+  object-fit: contain;
+}
+
+.connect-text {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.connect-link:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.hero-statement {
+  max-width: 690px;
+  margin: 72px auto 48px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.pillars-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--color-white);
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: 0 24px 60px rgba(3, 12, 26, 0.25);
+}
+
+.pillar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.pillar-item + .pillar-item {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.pillar-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+  margin-bottom: 18px;
+}
+
+.pillar-icon {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pillar-title {
+  color: var(--color-navy-900);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.pillar-description {
+  max-width: 265px;
+  color: var(--color-text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+@media (min-width: 768px) {
+  .pillars-card {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 36px 24px;
+  }
+
+  .pillar-item {
+    padding: 18px 28px;
+  }
+
+  .pillar-item + .pillar-item {
+    border-top: none;
+    border-left: 1px solid var(--color-border-light);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    padding-top: 190px;
+    padding-bottom: 56px;
+  }
+
+  .hero-main {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .connect-card {
+    margin-bottom: -16px;
+  }
+
+  .hero-statement {
+    margin: 96px auto 56px;
+  }
+}
+</style>

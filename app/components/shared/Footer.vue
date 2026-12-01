@@ -1,0 +1,237 @@
+<script setup lang="ts">
+const quickLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Contact', to: '/contact-us' },
+]
+
+const serviceLinks = [
+  'Construction',
+  'Maintenance',
+  'Decommissioning',
+  'Electric Power',
+  'Underground Utility',
+  'Renewables',
+  'Broadband',
+  'Specialty',
+  'Utility Performance Solutions',
+  'Engineering',
+  'Concrete Solutions',
+]
+</script>
+
+<template>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <NuxtLink to="/" aria-label="Sons of Liberty Construction Home" class="footer-logo-link">
+            <img
+              src="/common/Mask%20group.png"
+              alt="Sons of Liberty Construction"
+              class="footer-logo-img"
+              width="74"
+              height="68"
+            >
+          </NuxtLink>
+
+          <p class="footer-summary">
+            SOLC is a top-tier team that provides turn-key construction, maintenance, and
+            decommissioning services in the mining, bio/renewables, midstream, and
+            downstream energy sectors, data centers, chip factories, and chemical plants.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-list">
+            <li v-for="link in quickLinks" :key="link.to">
+              <NuxtLink :to="link.to" class="footer-link">
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Our Services</h3>
+          <ul class="footer-list">
+            <li v-for="service in serviceLinks" :key="service">
+              <NuxtLink to="/services" class="footer-link">
+                {{ service }}
+              </NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact Us</h3>
+          <ul class="footer-contact-list">
+            <li class="footer-contact-item">
+              <img
+                src="/footer/Vector%20(1).svg"
+                alt=""
+                aria-hidden="true"
+                class="footer-icon"
+                width="14"
+                height="15"
+              >
+              <a href="tel:+19019791563" class="footer-link">+1 901-979-1563</a>
+            </li>
+            <li class="footer-contact-item">
+              <img
+                src="/home_page/Vector%20(5).svg"
+                alt=""
+                aria-hidden="true"
+                class="footer-icon"
+                width="16"
+                height="12"
+              >
+              <a href="mailto:info@solc.co" class="footer-link">info@solc.co</a>
+            </li>
+            <li class="footer-contact-item">
+              <img
+                src="/footer/Vector.svg"
+                alt=""
+                aria-hidden="true"
+                class="footer-icon"
+                width="14"
+                height="18"
+              >
+              <span class="footer-address">
+                1337 W 43rd St., Unit #1182<br>
+                Houston, TX 77018
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">Copyright SOLC © 2026 All Rights Reserved.</p>
+        <nav class="legal-links" aria-label="Legal">
+          <NuxtLink to="/privacy-policy" class="footer-link">Privacy Policy</NuxtLink>
+          <NuxtLink to="/privacy-policy" class="footer-link">Terms of Service</NuxtLink>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.site-footer {
+  background-color: var(--color-navy-950);
+  color: var(--color-white);
+  padding-top: 8px;
+  padding-bottom: 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding-bottom: 64px;
+}
+
+.footer-logo-link {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.footer-logo-img {
+  display: block;
+  width: 74px;
+  height: auto;
+}
+
+.footer-summary {
+  max-width: 280px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.footer-heading {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.footer-list,
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-link,
+.footer-address {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-white);
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 15px;
+  margin-top: 2px;
+  object-fit: contain;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11.5px;
+}
+
+.legal-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.legal-links .footer-link {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 0.8fr 1fr 1.1fr;
+    gap: 32px;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+</style>
