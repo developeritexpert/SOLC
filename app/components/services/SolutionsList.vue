@@ -36,7 +36,7 @@ const disciplines: ServiceDiscipline[] = [
       'Civil Crafts & Surveying Services',
       'Heavy Lifting & Rigging',
     ],
-    image: '/common/construction-plant-towers.jpg',
+    image: '/common/construction-plant-towers.webp',
     alt: 'Industrial construction plant towers and pipe racks',
   },
   {
@@ -77,7 +77,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Renewables',
     summary:
       'Self-performed structural, mechanical, and balance-of-plant construction for utility-scale solar, CSP restoration, turbine systems, and bridge power.',
-    image: '/common/project-tennessee-plant.png',
+    image: '/common/project-tennessee-plant.webp',
     alt: 'Industrial power and renewable energy generation structures',
   },
   {
@@ -85,7 +85,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Broadband',
     summary:
       'High-capacity fiber backbone construction, conduit placement, and data-campus connectivity engineered for hyperscale and regional network schedules.',
-    image: '/common/project-nevada-plant.png',
+    image: '/common/project-nevada-plant.webp',
     alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
   },
   {
@@ -101,7 +101,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Utility Performance Solutions',
     summary:
       'System upgrades, reliability engineering, and field optimization designed to cut downtime, lower operating losses, and extend critical asset life.',
-    image: '/common/results-banner-bg.png',
+    image: '/common/results-banner-bg.webp',
     alt: 'High-efficiency industrial facility operations and utility systems',
   },
   {
@@ -109,7 +109,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Engineering',
     summary:
       'Constructability-first civil, structural, and mechanical engineering integrated directly with our self-perform craft teams from design through handoff.',
-    image: '/service_page/services-hero-bg.png',
+    image: '/service_page/services-hero-bg.webp',
     alt: 'Engineered steel structures and piping systems in the field',
   },
   {
@@ -117,7 +117,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Concrete Solutions',
     summary:
       'Heavy industrial civil construction from deep mat foundations and equipment pads to structural slabs built on compressed project schedules.',
-    image: '/common/project-texas-plant.png',
+    image: '/common/project-texas-plant.webp',
     alt: 'Large-scale industrial site foundations and civil concrete works',
   },
 ]

@@ -22,3 +22,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Backed up original images
+backup_images/

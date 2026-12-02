@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
             <!-- Left Photo Card -->
             <div class="capability-media-card">
               <img
-                src="/common/construction-plant-towers.jpg"
+                src="/common/construction-plant-towers.webp"
                 alt="Industrial process towers and piping"
                 class="capability-bg-img"
               >

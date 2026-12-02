@@ -13,7 +13,7 @@ const solutions: SolutionCard[] = [
     title: 'Construction',
     description:
       "As a full-service industrial construction company with a handpicked top-tier workforce, we're built from the ground up to exceed your expectations in civil and mechanical construction.",
-    image: '/common/construction-plant-towers.jpg',
+    image: '/common/construction-plant-towers.webp',
     alt: 'Industrial construction facility and process towers',
   },
   {

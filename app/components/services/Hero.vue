@@ -2,7 +2,7 @@
   <section class="services-hero" aria-labelledby="services-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/service_page/services-hero-bg.png"
+        src="/service_page/services-hero-bg.webp"
         alt=""
         class="hero-bg-img"
       >

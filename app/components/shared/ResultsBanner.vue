@@ -3,7 +3,7 @@
     <div class="container">
       <div class="results-banner-card">
         <img
-          src="/common/results-banner-bg.png"
+          src="/common/results-banner-bg.webp"
           alt=""
           aria-hidden="true"
           class="banner-bg-img"
