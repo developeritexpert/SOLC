@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
     <div class="container">
       <div class="cycle-card">
         <img
-          src="/home_page/reindustrialization-plant-sky.png"
+          src="/home_page/reindustrialization-plant-sky.webp"
           alt=""
           aria-hidden="true"
           class="cycle-bg-img"

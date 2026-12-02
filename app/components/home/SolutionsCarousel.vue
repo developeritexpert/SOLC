@@ -21,7 +21,7 @@ const solutions: SolutionCard[] = [
     title: 'Maintenance',
     description:
       'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/home_page/maintenance-technician.png',
+    image: '/home_page/maintenance-technician.webp',
     alt: 'Craft technician performing industrial equipment maintenance',
   },
   {
@@ -29,7 +29,7 @@ const solutions: SolutionCard[] = [
     title: 'Decommissioning',
     description:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/decommissioning-complex.png',
+    image: '/common/decommissioning-complex.webp',
     alt: 'Large-scale industrial chemical complex aerial view',
   },
 ]

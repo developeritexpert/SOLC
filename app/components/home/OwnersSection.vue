@@ -56,7 +56,7 @@
 
         <div class="owners-media">
           <img
-            src="/home_page/reindustrialization-plant.png"
+            src="/home_page/reindustrialization-plant.webp"
             alt="SOLC Leadership"
             class="owners-portrait"
           >

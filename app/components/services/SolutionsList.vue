@@ -52,7 +52,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Decommissioning',
     summary:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/decommissioning-complex.png',
+    image: '/common/decommissioning-complex.webp',
     alt: 'Industrial facility complex during decommissioning scope',
   },
   {
@@ -61,7 +61,7 @@ const disciplines: ServiceDiscipline[] = [
     summary: 'Building the electric infrastructure that powers modern life',
     secondaryText:
       'SOLC has the expertise and capabilities to design and implement end-to-end solutions for the electric power sector.',
-    image: '/common/industrial-piping-hero.png',
+    image: '/common/industrial-piping-hero.webp',
     alt: 'Industrial power and process piping infrastructure',
   },
   {
@@ -69,7 +69,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Underground Utility',
     summary:
       'Full-scope trenching, directional boring, duct banks, and subsurface piping installed safely beneath active industrial sites and congested corridors.',
-    image: '/common/safety-piping-manifold.png',
+    image: '/common/safety-piping-manifold.webp',
     alt: 'Industrial underground utility and process piping manifold',
   },
   {
@@ -93,7 +93,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Specialty',
     summary:
       'Rapid-response specialty fabrication, exotic alloy welding, and precision field execution for high-consequence scopes that demand code compliance.',
-    image: '/common/excellence-safety-engineers.png',
+    image: '/common/excellence-safety-engineers.webp',
     alt: 'SOLC specialty craft engineers inspecting plant equipment',
   },
   {

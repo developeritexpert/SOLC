@@ -19,7 +19,7 @@
         </div>
 
         <img
-          src="/common/safety-piping-manifold.png"
+          src="/common/safety-piping-manifold.webp"
           alt="Stainless steel industrial piping manifold"
           class="commitment-img"
         >
@@ -28,7 +28,7 @@
       <!-- Right Column: Workers Image on top + Excellence Copy below -->
       <div class="commitment-col commitment-col-right">
         <img
-          src="/common/excellence-safety-engineers.png"
+          src="/common/excellence-safety-engineers.webp"
           alt="SOLC safety engineers reviewing facility equipment"
           class="commitment-img"
         >
