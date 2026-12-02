@@ -123,11 +123,59 @@ const disciplines: ServiceDiscipline[] = [
 ]
 
 const openIndex = ref(-1)
+const centeredIndex = ref(-1)
 const rowRefs = ref<(HTMLElement | null)[]>([])
+let rafId: number | null = null
 
 function setRowRef(el: Element | ComponentPublicInstance | null, index: number) {
   rowRefs.value[index] = el instanceof HTMLElement ? el : null
 }
+
+function updateCenteredRow() {
+  rafId = null
+  const vh = window.innerHeight
+  const viewportCenter = vh / 2
+  let bestIndex = -1
+  let bestDist = Infinity
+
+  for (let i = 0; i < rowRefs.value.length; i++) {
+    const el = rowRefs.value[i]
+    if (!el) continue
+    const rect = el.getBoundingClientRect()
+    if (rect.bottom <= 0 || rect.top >= vh) continue
+
+    const rowCenter = rect.top + rect.height / 2
+    const dist = Math.abs(rowCenter - viewportCenter)
+    const maxDist = Math.max(rect.height / 2 + 24, vh * 0.18)
+
+    if (dist <= maxDist && dist < bestDist) {
+      bestDist = dist
+      bestIndex = i
+    }
+  }
+
+  centeredIndex.value = bestIndex
+}
+
+function scheduleCenteredUpdate() {
+  if (rafId !== null) return
+  rafId = window.requestAnimationFrame(updateCenteredRow)
+}
+
+onMounted(() => {
+  updateCenteredRow()
+  window.addEventListener('scroll', scheduleCenteredUpdate, { passive: true })
+  window.addEventListener('resize', scheduleCenteredUpdate, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', scheduleCenteredUpdate)
+  window.removeEventListener('resize', scheduleCenteredUpdate)
+  if (rafId !== null) {
+    window.cancelAnimationFrame(rafId)
+    rafId = null
+  }
+})
 
 async function toggleItem(index: number) {
   const nextIndex = openIndex.value === index ? -1 : index
@@ -170,6 +218,7 @@ async function toggleItem(index: number) {
           class="discipline-row"
           :class="{
             'is-open': openIndex === index,
+            'is-centered': centeredIndex === index,
             'is-faded': item.isFaded && openIndex !== index,
           }"
         >
@@ -305,8 +354,12 @@ async function toggleItem(index: number) {
   transition: color 0.2s ease;
 }
 
-.discipline-row.is-open .discipline-num,
 .discipline-trigger:hover .discipline-num {
+  color: #64748b;
+}
+
+.discipline-row.is-open .discipline-num,
+.discipline-row.is-centered .discipline-num {
   color: var(--color-navy-900);
 }
 

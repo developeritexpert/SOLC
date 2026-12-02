@@ -186,8 +186,7 @@ const pillars = [
   margin-bottom: 20px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
+  background: transparent;
   color: rgba(255, 255, 255, 0.92);
   font-size: 9px;
   font-weight: 600;

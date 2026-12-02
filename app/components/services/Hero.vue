@@ -91,8 +91,7 @@
   margin-bottom: 18px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
+  background: transparent;
   color: rgba(255, 255, 255, 0.9);
   font-size: 10px;
   font-weight: 600;
