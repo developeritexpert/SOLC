@@ -13,38 +13,6 @@ export default defineNuxtConfig({
       ],
     },
   },
-  hooks: {
-    'pages:extend'(pages) {
-      // Temporarily disable non-homepage routes; remove a path below to re-enable it
-      const disabledRoutes = new Set([
-        '/services',
-        '/about',
-        '/contact-us',
-        '/privacy-policy',
-      ])
-      for (let i = pages.length - 1; i >= 0; i--) {
-        if (pages[i]?.path && disabledRoutes.has(pages[i]!.path)) {
-          pages.splice(i, 1)
-        }
-      }
-    },
-  },
-  hooks: {
-    'pages:extend'(pages) {
-      // Temporarily disable non-homepage routes; remove a path below to re-enable it
-      const disabledRoutes = new Set([
-        '/services',
-        '/about',
-        '/contact-us',
-        '/privacy-policy',
-      ])
-      for (let i = pages.length - 1; i >= 0; i--) {
-        if (pages[i]?.path && disabledRoutes.has(pages[i]!.path)) {
-          pages.splice(i, 1)
-        }
-      }
-    },
-  },
   app: {
     head: {
       link: [

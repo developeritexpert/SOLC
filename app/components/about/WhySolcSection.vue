@@ -1,0 +1,96 @@
+<template>
+  <section class="why-solc-section" aria-labelledby="why-solc-heading">
+    <div class="container why-solc-grid">
+      <div class="why-solc-media">
+        <img
+          src="/aboutus_page/Rectangle%209-006.png"
+          alt="Stainless steel insulated industrial piping"
+          class="why-solc-img"
+        >
+      </div>
+
+      <div class="why-solc-copy">
+        <p class="eyebrow">WHY SOLC</p>
+        <h2 id="why-solc-heading" class="why-solc-title">
+          One Contract. One<br>
+          Accountability<br>
+          Chain.
+        </h2>
+
+        <p class="why-solc-paragraph">
+          Most industrial schedules die in the hand-offs: the steel sub waiting
+          on the civil sub, the pipe crew waiting on both, three companies
+          pointing at each other. We took the hand-offs out. SOLC crews pour the
+          foundations, erect the steel, run the pipe and fabricate the spools,
+          and the same people who signed the contract supervise the trades we buy.
+        </p>
+
+        <p class="why-solc-paragraph">
+          Our best managers and sub-principals earn real equity and are paid on
+          results. When you call about your schedule, the person who answers
+          owns part of the outcome.
+        </p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.why-solc-section {
+  background-color: var(--color-white);
+  padding-block: 36px 72px;
+}
+
+.why-solc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  max-width: 960px;
+  align-items: center;
+}
+
+.why-solc-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.eyebrow {
+  color: var(--color-red-600);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.why-solc-title {
+  color: var(--color-navy-900);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.why-solc-paragraph {
+  color: #475569;
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.why-solc-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .why-solc-grid {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 52px;
+  }
+}
+</style>
