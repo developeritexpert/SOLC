@@ -85,4 +85,64 @@
 .cta-btn:hover {
   background-color: var(--color-red-700);
 }
+
+@media (min-width: 1600px) {
+  .accountability-section {
+    padding-block: 108px 88px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .accountability-inner {
+    max-width: 1040px;
+  }
+
+  .eyebrow {
+    font-size: 20px;
+    margin-bottom: 22px;
+  }
+
+  .statement {
+    font-size: 29px;
+    margin-bottom: 40px;
+  }
+
+  .cta-btn {
+    padding: 16px 36px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .accountability-section {
+    padding-block: 132px 108px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .accountability-inner {
+    max-width: 1280px;
+  }
+
+  .eyebrow {
+    font-size: 24px;
+    margin-bottom: 26px;
+  }
+
+  .statement {
+    font-size: 36px;
+    line-height: 1.46;
+    margin-bottom: 48px;
+  }
+
+  .cta-btn {
+    padding: 20px 44px;
+    border-radius: 8px;
+    font-size: 18px;
+  }
+}
 </style>

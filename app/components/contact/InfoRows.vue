@@ -90,4 +90,52 @@
     gap: 32px;
   }
 }
+
+@media (min-width: 1600px) {
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .info-rows-inner {
+    max-width: 1280px;
+  }
+
+  .info-row {
+    grid-template-columns: 340px 1fr;
+    gap: 44px;
+    padding-block: 36px;
+  }
+
+  .info-label {
+    font-size: 16px;
+  }
+
+  .info-value {
+    font-size: 38px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .info-rows-inner {
+    max-width: 1600px;
+  }
+
+  .info-row {
+    grid-template-columns: 420px 1fr;
+    gap: 56px;
+    padding-block: 44px;
+  }
+
+  .info-label {
+    font-size: 19.5px;
+  }
+
+  .info-value {
+    font-size: 48px;
+  }
+}
 </style>

@@ -2,7 +2,7 @@
   <section class="services-hero" aria-labelledby="services-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/service_page/Rectangle%2033-001.png"
+        src="/service_page/services-hero-bg.png"
         alt=""
         class="hero-bg-img"
       >
@@ -138,6 +138,93 @@
 
   .hero-copy {
     margin-bottom: 92px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .services-hero {
+    padding-top: 210px;
+  }
+
+  .container {
+    max-width: 1520px;
+    padding-inline: 64px;
+  }
+
+  .hero-container {
+    padding-bottom: 68px;
+  }
+
+  .hero-copy {
+    max-width: 920px;
+    margin-bottom: 108px;
+  }
+
+  .hero-eyebrow {
+    padding: 8px 20px;
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+
+  .hero-title {
+    font-size: 68px;
+  }
+
+  .hero-subcopy {
+    max-width: 860px;
+    font-size: 21px;
+  }
+
+  .hero-bottom-bar {
+    padding-block: 20px;
+  }
+
+  .hero-footnote {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .services-hero {
+    padding-top: 250px;
+  }
+
+  .container {
+    max-width: 1840px;
+    padding-inline: 80px;
+  }
+
+  .hero-container {
+    padding-bottom: 84px;
+  }
+
+  .hero-copy {
+    max-width: 1120px;
+    margin-bottom: 128px;
+  }
+
+  .hero-eyebrow {
+    padding: 10px 24px;
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+
+  .hero-title {
+    font-size: 84px;
+  }
+
+  .hero-subcopy {
+    max-width: 1040px;
+    font-size: 25px;
+    line-height: 1.58;
+  }
+
+  .hero-bottom-bar {
+    padding-block: 24px;
+  }
+
+  .hero-footnote {
+    font-size: 16.5px;
   }
 }
 </style>

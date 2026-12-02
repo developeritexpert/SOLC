@@ -49,4 +49,46 @@
 .equity-cta:hover {
   background-color: var(--color-red-700);
 }
+
+@media (min-width: 1600px) {
+  .equity-section {
+    padding-block: 96px 72px;
+  }
+
+  .equity-inner {
+    max-width: 1040px;
+  }
+
+  .equity-statement {
+    font-size: 32px;
+    margin-bottom: 36px;
+  }
+
+  .equity-cta {
+    padding: 16px 36px;
+    font-size: 14.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .equity-section {
+    padding-block: 116px 88px;
+  }
+
+  .equity-inner {
+    max-width: 1320px;
+  }
+
+  .equity-statement {
+    font-size: 40px;
+    line-height: 1.44;
+    margin-bottom: 44px;
+  }
+
+  .equity-cta {
+    padding: 20px 44px;
+    font-size: 17px;
+    border-radius: 8px;
+  }
+}
 </style>

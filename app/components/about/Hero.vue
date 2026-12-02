@@ -2,7 +2,7 @@
   <section class="about-hero" aria-labelledby="about-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/aboutus_page/Rectangle%2033-001.png"
+        src="/aboutus_page/about-hero-bg.png"
         alt=""
         class="hero-bg-img"
       >
@@ -115,6 +115,60 @@
 
   .hero-copy {
     margin-bottom: 104px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .about-hero {
+    padding-top: 210px;
+    padding-bottom: 80px;
+  }
+
+  .hero-copy {
+    max-width: 860px;
+    margin-bottom: 120px;
+  }
+
+  .hero-eyebrow {
+    padding: 8px 20px;
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+
+  .hero-title {
+    font-size: 68px;
+  }
+
+  .hero-subcopy {
+    max-width: 820px;
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .about-hero {
+    padding-top: 250px;
+    padding-bottom: 96px;
+  }
+
+  .hero-copy {
+    max-width: 1040px;
+    margin-bottom: 144px;
+  }
+
+  .hero-eyebrow {
+    padding: 10px 24px;
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+
+  .hero-title {
+    font-size: 84px;
+  }
+
+  .hero-subcopy {
+    max-width: 980px;
+    font-size: 25px;
   }
 }
 </style>

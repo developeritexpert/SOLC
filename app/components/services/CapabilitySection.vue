@@ -1,13 +1,149 @@
 <script setup lang="ts">
-const capabilityPoints = [
-  'Code piping per ASME B31.1 and B31.3: carbon, stainless, Cu-Ni, HDPE butt fusion',
-  'Hot taps, tie-ins, flushing ports, expansion tanks, misc. taps on live data halls',
-  'Equipment setting through acceptance: millwright alignment, grout, anchor, tie-in',
-  'Rotating equipment and turbine work: install, laser alignment, repair',
-  'Heat exchanger retube, repair and hydro on your outage clock',
-  'Controlled bolted-joint integrity: technical bolting and torquing with traceability',
-  'Clean stainless tubing and UHP process tubing for fabs and launch',
+interface CapabilityItem {
+  number: string
+  titleLines: [string, string]
+  summary: string
+  points: string[]
+}
+
+const capabilities: CapabilityItem[] = [
+  {
+    number: '01',
+    titleLines: ['Mechanical And', 'Process Piping'],
+    summary:
+      'Industrial mechanical scope from shop spool to final alignment. We install and maintain the code piping, rotating equipment, exchangers and tie-ins a facility lives on, backed by five certified shops that fabricate ahead of the field.',
+    points: [
+      'Code piping per ASME B31.1 and B31.3: carbon, stainless, Cu-Ni, HDPE butt fusion',
+      'Hot taps, tie-ins, flushing ports, expansion tanks, misc. taps on live data halls',
+      'Equipment setting through acceptance: millwright alignment, grout, anchor, tie-in',
+      'Rotating equipment and turbine work: install, laser alignment, repair',
+      'Heat exchanger retube, repair and hydro on your outage clock',
+      'Controlled bolted-joint integrity: technical bolting and torquing with traceability',
+      'Clean stainless tubing and UHP process tubing for fabs and launch',
+    ],
+  },
+  {
+    number: '02',
+    titleLines: ['Structural Steel', '& PEMB Erection'],
+    summary:
+      'Ground-up structural steel packages, heavy pipe racks, and pre-engineered metal buildings self-performed by our ironworkers, riggers, and shop fabricators under one schedule.',
+    points: [
+      'Heavy structural steel, pipe racks, mezzanines, and industrial platforms',
+      'Pre-engineered metal buildings (PEMB) for power, data, and manufacturing sites',
+      'In-house steel and miscellaneous metals fabrication across five certified shops',
+      'Engineered heavy lifting, multi-crane rigging, and precision placement',
+      'AWS D1.1 structural welding, bolting inspection, and dimensional QA/QC',
+      'Anchor bolt layout verification, baseplate grouting, and structural tie-ins',
+    ],
+  },
+  {
+    number: '03',
+    titleLines: ['Civil, Fabrication', '& Turnarounds'],
+    summary:
+      'Schedule-critical foundations, off-site shop fabrication, 24/7 outage execution, and brownfield decommissioning delivered without third-party hand-off delays.',
+    points: [
+      'Deep compressor mats, turbine pedestals, pump pads, and containment civil',
+      'Spool and skid modularization ahead of field mobilization to compress timelines',
+      '600+ craft and owner-supervision teams on call 24/7 for surge and outage windows',
+      'Live-plant tie-ins, debottlenecking, and facility utility expansions',
+      'Permitted industrial decommissioning, demolition, and asset relocation',
+      'Single-contract delivery from design-build through commissioning support',
+    ],
+  },
 ]
+
+const trackRef = ref<HTMLElement | null>(null)
+const stickyRef = ref<HTMLElement | null>(null)
+const isDesktop = ref(false)
+const scrollProgress = ref(0)
+
+const total = capabilities.length
+const segmentProgress = computed(() => scrollProgress.value * (total - 1))
+
+function getCardStyle(index: number) {
+  if (!isDesktop.value) return {}
+
+  const seg = segmentProgress.value
+  const enter = index === 0 ? 1 : Math.min(1, Math.max(0, seg - (index - 1)))
+  const exit =
+    index === total - 1 ? 0 : Math.min(1, Math.max(0, seg - index))
+
+  const translateYPercent = (1 - enter) * 104
+  const scale = 0.86 + 0.14 * enter - 0.14 * exit
+  const opacity = 0.45 + 0.55 * enter - 0.55 * exit
+
+  return {
+    transform: `translate3d(0, ${translateYPercent}%, 0) scale(${scale.toFixed(4)})`,
+    opacity: opacity.toFixed(4),
+    zIndex: index + 1,
+    pointerEvents: (enter > 0.5 && exit < 0.5 ? 'auto' : 'none') as 'auto' | 'none',
+  }
+}
+
+function getBarFillWidth(barIndex: number) {
+  if (!isDesktop.value) {
+    return barIndex === 0 ? '100%' : '0%'
+  }
+  if (barIndex === 0) return '100%'
+  const seg = segmentProgress.value
+  const fill = Math.min(1, Math.max(0, seg - (barIndex - 1)))
+  return `${(fill * 100).toFixed(2)}%`
+}
+
+function getStickyTopPx(stickyEl: HTMLElement) {
+  const top = Number.parseFloat(getComputedStyle(stickyEl).top)
+  return Number.isFinite(top) ? top : 40
+}
+
+function updateScroll() {
+  isDesktop.value = window.innerWidth >= 768
+  if (!isDesktop.value || !trackRef.value || !stickyRef.value) {
+    scrollProgress.value = 0
+    return
+  }
+
+  const trackRect = trackRef.value.getBoundingClientRect()
+  const stickyH = stickyRef.value.offsetHeight
+  const span = Math.max(1, trackRef.value.offsetHeight - stickyH)
+  const stickyTopPx = getStickyTopPx(stickyRef.value)
+  const raw = (stickyTopPx - trackRect.top) / span
+  scrollProgress.value = Math.min(1, Math.max(0, raw))
+}
+
+function scrollToStep(index: number) {
+  if (!isDesktop.value || !trackRef.value || !stickyRef.value) return
+  const trackTop = window.scrollY + trackRef.value.getBoundingClientRect().top
+  const span = Math.max(1, trackRef.value.offsetHeight - stickyRef.value.offsetHeight)
+  const stickyTopPx = getStickyTopPx(stickyRef.value)
+  const targetRatio = total > 1 ? index / (total - 1) : 0
+  const targetY = trackTop - stickyTopPx + targetRatio * span
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: 'smooth',
+  })
+}
+
+let rafId = 0
+function onScrollOrResize() {
+  if (rafId) return
+  rafId = window.requestAnimationFrame(() => {
+    rafId = 0
+    updateScroll()
+  })
+}
+
+onMounted(() => {
+  updateScroll()
+  window.addEventListener('scroll', onScrollOrResize, { passive: true })
+  window.addEventListener('resize', onScrollOrResize, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  if (rafId) window.cancelAnimationFrame(rafId)
+  window.removeEventListener('scroll', onScrollOrResize)
+  window.removeEventListener('resize', onScrollOrResize)
+})
 </script>
 
 <template>
@@ -15,57 +151,75 @@ const capabilityPoints = [
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
     <div class="container capability-inner">
-      <div class="capability-wrapper">
-        <!-- Left Photo Card -->
-        <div class="capability-media-card">
-          <img
-            src="/common/Rectangle%2030-002.jpg"
-            alt="Industrial process towers and piping"
-            class="capability-bg-img"
-          >
-          <div class="capability-media-overlay" aria-hidden="true" />
-          <h2 id="capability-heading" class="capability-media-title">
-            Our<br>
-            Capability
-          </h2>
-
-          <div class="media-progress" aria-hidden="true">
-            <span class="media-bar is-active" />
-            <span class="media-bar" />
-            <span class="media-bar" />
-          </div>
-        </div>
-
-        <!-- Right Details Card -->
-        <div class="capability-detail-card">
-          <div class="detail-header">
-            <span class="detail-num">01</span>
-            <h3 class="detail-title">
-              Mechanical And<br>
-              Process Piping
-            </h3>
-          </div>
-
-          <p class="detail-summary">
-            Industrial mechanical scope from shop spool to final alignment. We
-            install and maintain the code piping, rotating equipment, exchangers
-            and tie-ins a facility lives on, backed by five certified shops that
-            fabricate ahead of the field.
-          </p>
-
-          <ul class="detail-list">
-            <li v-for="point in capabilityPoints" :key="point" class="detail-item">
+      <div ref="trackRef" class="capability-scroll-track">
+        <div ref="stickyRef" class="capability-sticky">
+          <div class="capability-wrapper">
+            <!-- Left Photo Card -->
+            <div class="capability-media-card">
               <img
-                src="/service_page/Vector.svg"
-                alt=""
-                aria-hidden="true"
-                class="check-icon"
-                width="14"
-                height="12"
+                src="/common/construction-plant-towers.jpg"
+                alt="Industrial process towers and piping"
+                class="capability-bg-img"
               >
-              <span>{{ point }}</span>
-            </li>
-          </ul>
+              <div class="capability-media-overlay" aria-hidden="true" />
+              <h2 id="capability-heading" class="capability-media-title">
+                Our<br>
+                Capability
+              </h2>
+
+              <div class="media-progress" role="group" aria-label="Capability progress">
+                <button
+                  v-for="(item, index) in capabilities"
+                  :key="item.number"
+                  type="button"
+                  class="media-bar"
+                  :aria-label="`Jump to ${item.number} ${item.titleLines.join(' ')}`"
+                  @click="scrollToStep(index)"
+                >
+                  <span
+                    class="media-bar-fill"
+                    :style="{ width: getBarFillWidth(index) }"
+                  />
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Stacked Cards -->
+            <div class="capability-stack">
+              <article
+                v-for="(item, index) in capabilities"
+                :key="item.number"
+                class="capability-detail-card"
+                :style="getCardStyle(index)"
+              >
+                <div class="detail-header">
+                  <span class="detail-num">{{ item.number }}</span>
+                  <h3 class="detail-title">
+                    {{ item.titleLines[0] }}<br>
+                    {{ item.titleLines[1] }}
+                  </h3>
+                </div>
+
+                <p class="detail-summary">
+                  {{ item.summary }}
+                </p>
+
+                <ul class="detail-list">
+                  <li v-for="point in item.points" :key="point" class="detail-item">
+                    <img
+                      src="/common/checkmark.svg"
+                      alt=""
+                      aria-hidden="true"
+                      class="check-icon"
+                      width="14"
+                      height="12"
+                    >
+                    <span>{{ point }}</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -75,7 +229,7 @@ const capabilityPoints = [
 <style scoped>
 .capability-section {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   background-color: var(--color-white);
   padding-block: 32px 64px;
 }
@@ -157,14 +311,30 @@ const capabilityPoints = [
 }
 
 .media-bar {
+  position: relative;
   width: 36px;
   height: 2px;
+  padding: 0;
+  border: 0;
   border-radius: 9999px;
   background-color: rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+  cursor: pointer;
 }
 
-.media-bar.is-active {
+.media-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  border-radius: 9999px;
   background-color: var(--color-white);
+  transition: width 0.08s linear;
+}
+
+.capability-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .capability-detail-card {
@@ -172,6 +342,7 @@ const capabilityPoints = [
   border-radius: 16px;
   padding: 32px 28px;
   border: 1px solid #eef2f6;
+  box-shadow: 0 -10px 28px rgba(7, 29, 47, 0.05);
 }
 
 .detail-header {
@@ -228,16 +399,217 @@ const capabilityPoints = [
 }
 
 @media (min-width: 768px) {
+  .capability-scroll-track {
+    --cap-card-h: 530px;
+    --cap-scroll-span: 840px;
+    min-height: calc(var(--cap-card-h) + var(--cap-scroll-span));
+  }
+
+  .capability-sticky {
+    position: sticky;
+    top: max(24px, calc((100vh - var(--cap-card-h)) / 2));
+  }
+
   .capability-wrapper {
     grid-template-columns: 0.95fr 1.05fr;
+    align-items: stretch;
   }
 
   .capability-media-card {
-    min-height: 410px;
+    height: var(--cap-card-h);
+    min-height: var(--cap-card-h);
+  }
+
+  .capability-stack {
+    position: relative;
+    height: var(--cap-card-h);
+    overflow: hidden;
+    border-radius: 16px;
   }
 
   .capability-detail-card {
-    padding: 34px 32px;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    padding: 32px 32px;
+    overflow: hidden;
+    transform: translate3d(0, 104%, 0) scale(0.86);
+    opacity: 0.45;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .capability-detail-card:first-child {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    z-index: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .capability-scroll-track {
+    --cap-card-h: 515px;
+    --cap-scroll-span: 860px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .capability-section {
+    padding-block: 56px 96px;
+  }
+
+  .container {
+    max-width: 1520px;
+    padding-inline: 64px;
+  }
+
+  .capability-scroll-track {
+    --cap-card-h: 600px;
+    --cap-scroll-span: 980px;
+  }
+
+  .capability-wrapper {
+    max-width: 1320px;
+    gap: 26px;
+  }
+
+  .capability-media-card {
+    padding: 48px 44px 32px;
+    border-radius: 22px;
+  }
+
+  .capability-media-title {
+    font-size: 48px;
+  }
+
+  .media-bar {
+    width: 48px;
+    height: 3px;
+  }
+
+  .capability-stack {
+    border-radius: 22px;
+  }
+
+  .capability-detail-card {
+    padding: 44px;
+    border-radius: 22px;
+  }
+
+  .detail-header {
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .detail-num {
+    font-size: 60px;
+  }
+
+  .detail-title {
+    font-size: 27px;
+  }
+
+  .detail-summary {
+    font-size: 15.5px;
+    margin-bottom: 26px;
+  }
+
+  .detail-list {
+    gap: 13px;
+  }
+
+  .detail-item {
+    font-size: 14.5px;
+    gap: 12px;
+  }
+
+  .check-icon {
+    width: 15px;
+    height: 13px;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .capability-section {
+    padding-block: 72px 116px;
+  }
+
+  .container {
+    max-width: 1840px;
+    padding-inline: 80px;
+  }
+
+  .watermark-text {
+    top: 56px;
+    font-size: 13rem;
+  }
+
+  .capability-scroll-track {
+    --cap-card-h: 720px;
+    --cap-scroll-span: 1120px;
+  }
+
+  .capability-wrapper {
+    max-width: 1680px;
+    gap: 36px;
+  }
+
+  .capability-media-card {
+    padding: 60px 56px 40px;
+    border-radius: 26px;
+  }
+
+  .capability-media-title {
+    font-size: 62px;
+  }
+
+  .media-bar {
+    width: 60px;
+    height: 3.5px;
+  }
+
+  .capability-stack {
+    border-radius: 26px;
+  }
+
+  .capability-detail-card {
+    padding: 56px;
+    border-radius: 26px;
+  }
+
+  .detail-header {
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .detail-num {
+    font-size: 76px;
+  }
+
+  .detail-title {
+    font-size: 34px;
+  }
+
+  .detail-summary {
+    font-size: 19px;
+    line-height: 1.62;
+    margin-bottom: 32px;
+  }
+
+  .detail-list {
+    gap: 16px;
+  }
+
+  .detail-item {
+    font-size: 17.5px;
+    gap: 14px;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 15px;
+    margin-top: 5px;
   }
 }
 </style>

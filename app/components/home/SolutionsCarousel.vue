@@ -13,7 +13,7 @@ const solutions: SolutionCard[] = [
     title: 'Construction',
     description:
       "As a full-service industrial construction company with a handpicked top-tier workforce, we're built from the ground up to exceed your expectations in civil and mechanical construction.",
-    image: '/common/Rectangle%2030-002.jpg',
+    image: '/common/construction-plant-towers.jpg',
     alt: 'Industrial construction facility and process towers',
   },
   {
@@ -21,7 +21,7 @@ const solutions: SolutionCard[] = [
     title: 'Maintenance',
     description:
       'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/home_page/Rectangle%2031-003.png',
+    image: '/home_page/maintenance-technician.png',
     alt: 'Craft technician performing industrial equipment maintenance',
   },
   {
@@ -29,7 +29,7 @@ const solutions: SolutionCard[] = [
     title: 'Decommissioning',
     description:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/Rectangle%2032-004.png',
+    image: '/common/decommissioning-complex.png',
     alt: 'Large-scale industrial chemical complex aerial view',
   },
 ]
@@ -397,6 +397,111 @@ onBeforeUnmount(() => {
 
   .solution-card {
     flex: 0 0 clamp(440px, 38vw, 560px);
+  }
+}
+
+@media (min-width: 1600px) {
+  .solutions-section {
+    padding-block: 96px 108px;
+  }
+
+  .solutions-header {
+    margin-bottom: 52px;
+  }
+
+  .solutions-title {
+    font-size: 56px;
+  }
+
+  .solutions-intro {
+    max-width: 560px;
+    font-size: 16px;
+  }
+
+  .solutions-scroller {
+    padding-left: max(64px, calc((100vw - var(--container-max)) / 2 + 64px));
+    padding-right: 64px;
+  }
+
+  .solutions-track {
+    gap: 36px;
+  }
+
+  .solution-card {
+    flex: 0 0 640px;
+    border-radius: 24px;
+  }
+
+  .card-content {
+    padding: 36px;
+  }
+
+  .card-title {
+    font-size: 28px;
+  }
+
+  .card-description {
+    font-size: 15.5px;
+  }
+
+  .progress-track {
+    width: 460px;
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .solutions-section {
+    padding-block: 116px 128px;
+  }
+
+  .solutions-header {
+    margin-bottom: 64px;
+  }
+
+  .solutions-title {
+    font-size: 70px;
+  }
+
+  .solutions-intro {
+    max-width: 680px;
+    font-size: 19.5px;
+  }
+
+  .solutions-scroller {
+    padding-left: max(80px, calc((100vw - var(--container-max)) / 2 + 80px));
+    padding-right: 80px;
+  }
+
+  .solutions-track {
+    gap: 44px;
+  }
+
+  .solution-card {
+    flex: 0 0 780px;
+    border-radius: 28px;
+  }
+
+  .card-content {
+    padding: 44px;
+  }
+
+  .card-title {
+    font-size: 34px;
+  }
+
+  .card-description {
+    font-size: 18.5px;
+  }
+
+  .solution-card:hover .card-description {
+    max-height: 170px;
+  }
+
+  .progress-track {
+    width: 560px;
+    height: 4px;
+    margin-top: 48px;
   }
 }
 </style>

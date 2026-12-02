@@ -3,7 +3,7 @@
     <div class="container">
       <div class="partner-card">
         <img
-          src="/aboutus_page/Rectangle%2022-007.png"
+          src="/aboutus_page/partner-banner-offshore.png"
           alt="Illuminated industrial offshore facility at dusk"
           class="partner-bg-img"
         >
@@ -69,6 +69,40 @@
   .partner-card {
     min-height: 360px;
     padding: 56px 56px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .partner-banner-section {
+    padding-block: 24px 80px;
+  }
+
+  .partner-card {
+    min-height: 440px;
+    padding: 72px;
+    border-radius: 26px;
+  }
+
+  .partner-statement {
+    max-width: 560px;
+    font-size: 29px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .partner-banner-section {
+    padding-block: 32px 96px;
+  }
+
+  .partner-card {
+    min-height: 540px;
+    padding: 92px;
+    border-radius: 32px;
+  }
+
+  .partner-statement {
+    max-width: 680px;
+    font-size: 36px;
   }
 }
 </style>

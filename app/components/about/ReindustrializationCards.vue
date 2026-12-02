@@ -213,4 +213,121 @@ const progressPercent = computed(() => ((activeIndex.value + 1) / items.length) 
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+@media (min-width: 1600px) {
+  .reind-cards-section {
+    padding-block: 48px 108px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .reind-inner {
+    max-width: 1280px;
+  }
+
+  .eyebrow {
+    font-size: 15.5px;
+    margin-bottom: 14px;
+  }
+
+  .section-heading {
+    font-size: 52px;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    max-width: 700px;
+    font-size: 15.5px;
+    margin-bottom: 52px;
+  }
+
+  .cards-grid {
+    gap: 28px;
+  }
+
+  .reind-card {
+    padding: 36px 32px;
+    border-radius: 18px;
+  }
+
+  .card-num {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+
+  .card-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .card-description {
+    font-size: 15px;
+  }
+
+  .progress-track {
+    width: 420px;
+    margin-top: 36px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .reind-cards-section {
+    padding-block: 64px 128px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .reind-inner {
+    max-width: 1600px;
+  }
+
+  .eyebrow {
+    font-size: 18.5px;
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-size: 64px;
+    margin-bottom: 20px;
+  }
+
+  .section-subtitle {
+    max-width: 860px;
+    font-size: 19px;
+    margin-bottom: 64px;
+  }
+
+  .cards-grid {
+    gap: 36px;
+  }
+
+  .reind-card {
+    padding: 44px 40px;
+    border-radius: 22px;
+  }
+
+  .card-num {
+    font-size: 40px;
+    margin-bottom: 22px;
+  }
+
+  .card-title {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .card-description {
+    font-size: 18.5px;
+  }
+
+  .progress-track {
+    width: 520px;
+    height: 3px;
+    margin-top: 44px;
+  }
+}
 </style>

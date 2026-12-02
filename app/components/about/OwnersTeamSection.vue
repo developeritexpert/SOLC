@@ -1,31 +1,12 @@
-<script setup lang="ts">
-const teamMembers = [
-  {
-    name: 'Ross Rhett',
-    image: '/aboutus_page/Rectangle%2056-010.png',
-    alt: 'Ross Rhett portrait',
-  },
-  {
-    name: 'Rowe Rhett',
-    image: '/common/Rectangle%2056-015.png',
-    alt: 'Rowe Rhett portrait',
-  },
-  {
-    name: 'Richard Rhett',
-    image: '/aboutus_page/Rectangle%2059-012.png',
-    alt: 'Richard Rhett portrait',
-  },
-]
-</script>
-
 <template>
   <section class="owners-team-section" aria-labelledby="about-owners-heading">
-    <img
-      src="/common/Frame%202.png"
-      alt=""
-      aria-hidden="true"
-      class="owners-watermark"
-    >
+    <div class="owners-navy-backdrop" aria-hidden="true">
+      <img
+        src="/common/owners-swirl-watermark.png"
+        alt=""
+        class="owners-watermark"
+      >
+    </div>
 
     <div class="container owners-inner">
       <div class="owners-header-grid">
@@ -55,16 +36,12 @@ const teamMembers = [
         </div>
       </div>
 
-      <div class="team-grid">
-        <article
-          v-for="member in teamMembers"
-          :key="member.name"
-          class="team-card"
+      <div class="owners-feature-media">
+        <img
+          src="/aboutus_page/owners-field-leadership.png"
+          alt="SOLC field engineers reviewing plans on site"
+          class="owners-feature-img"
         >
-          <img :src="member.image" :alt="member.alt" class="team-img">
-          <div class="team-overlay" aria-hidden="true" />
-          <p class="team-name">{{ member.name }}</p>
-        </article>
       </div>
     </div>
   </section>
@@ -74,8 +51,20 @@ const teamMembers = [
 .owners-team-section {
   position: relative;
   overflow: hidden;
+  background-color: var(--color-white);
+  padding-top: 80px;
+  padding-bottom: 24px;
+}
+
+.owners-navy-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 120px;
   background-color: #113251;
-  padding-block: 80px 88px;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .owners-watermark {
@@ -135,60 +124,122 @@ const teamMembers = [
   background-color: var(--color-red-700);
 }
 
-.team-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+.owners-feature-media {
+  max-width: 820px;
+  margin-inline: auto;
 }
 
-.team-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 14px;
-  aspect-ratio: 4 / 4.4;
-  background-color: #0b2138;
-}
-
-.team-img {
+.owners-feature-img {
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center top;
-}
-
-.team-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 20, 40, 0) 58%,
-    rgba(6, 20, 40, 0.82) 100%
-  );
-}
-
-.team-name {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 18px;
-  z-index: 1;
-  text-align: center;
-  color: var(--color-white);
-  font-size: 14px;
-  font-weight: 600;
+  object-position: center 22%;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(7, 29, 47, 0.14);
 }
 
 @media (min-width: 768px) {
+  .owners-team-section {
+    padding-top: 84px;
+    padding-bottom: 32px;
+  }
+
+  .owners-navy-backdrop {
+    bottom: 150px;
+  }
+
   .owners-header-grid {
     grid-template-columns: 0.9fr 1.1fr;
     gap: 48px;
     align-items: start;
   }
+}
 
-  .team-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+@media (min-width: 1600px) {
+  .owners-team-section {
+    padding-top: 104px;
+    padding-bottom: 40px;
+  }
+
+  .owners-navy-backdrop {
+    bottom: 185px;
+  }
+
+  .owners-watermark {
+    width: 680px;
+  }
+
+  .owners-header-grid {
+    gap: 64px;
+    margin-bottom: 64px;
+  }
+
+  .owners-title {
+    font-size: 64px;
+  }
+
+  .owners-paragraph {
+    max-width: 640px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .owners-cta {
+    padding: 15px 32px;
+    font-size: 14.5px;
+  }
+
+  .owners-feature-media {
+    max-width: 1040px;
+  }
+
+  .owners-feature-img {
+    border-radius: 22px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .owners-team-section {
+    padding-top: 128px;
+    padding-bottom: 48px;
+  }
+
+  .owners-navy-backdrop {
+    bottom: 230px;
+  }
+
+  .owners-watermark {
+    width: 820px;
+  }
+
+  .owners-header-grid {
+    gap: 80px;
+    margin-bottom: 80px;
+  }
+
+  .owners-title {
+    font-size: 80px;
+  }
+
+  .owners-paragraph {
+    max-width: 780px;
+    font-size: 19.5px;
+    margin-bottom: 24px;
+  }
+
+  .owners-cta {
+    padding: 18px 40px;
+    border-radius: 8px;
+    font-size: 17.5px;
+  }
+
+  .owners-feature-media {
+    max-width: 1280px;
+  }
+
+  .owners-feature-img {
+    border-radius: 26px;
   }
 }
 </style>

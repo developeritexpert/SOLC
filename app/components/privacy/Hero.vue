@@ -2,7 +2,7 @@
   <section class="privacy-hero" aria-labelledby="privacy-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/privacy_page/Rectangle%2033-001.png"
+        src="/privacy_page/privacy-hero-bg.png"
         alt=""
         class="hero-bg-img"
       >
@@ -69,6 +69,28 @@
   .privacy-hero {
     padding-top: 204px;
     padding-bottom: 104px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .privacy-hero {
+    padding-top: 230px;
+    padding-bottom: 120px;
+  }
+
+  .hero-title {
+    font-size: 66px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .privacy-hero {
+    padding-top: 270px;
+    padding-bottom: 140px;
+  }
+
+  .hero-title {
+    font-size: 82px;
   }
 }
 </style>

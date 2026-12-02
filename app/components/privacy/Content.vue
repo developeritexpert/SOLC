@@ -262,4 +262,61 @@
   margin-inline: 8px;
   color: #cbd5e1;
 }
+
+@media (min-width: 1600px) {
+  .policy-section {
+    padding-block: 80px 116px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .policy-body {
+    max-width: 1240px;
+  }
+
+  .policy-block {
+    margin-top: 40px;
+  }
+
+  .policy-heading {
+    font-size: 27px;
+    margin-bottom: 16px;
+  }
+
+  .policy-paragraph,
+  .policy-list {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .policy-section {
+    padding-block: 96px 136px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .policy-body {
+    max-width: 1520px;
+  }
+
+  .policy-block {
+    margin-top: 48px;
+  }
+
+  .policy-heading {
+    font-size: 33px;
+    margin-bottom: 20px;
+  }
+
+  .policy-paragraph,
+  .policy-list {
+    font-size: 19.5px;
+    gap: 10px;
+  }
+}
 </style>

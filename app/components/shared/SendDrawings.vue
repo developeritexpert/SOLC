@@ -13,7 +13,7 @@ function handleSubmit() {
   <section id="send-drawings" class="drawings-section" aria-labelledby="send-drawings-heading">
     <!-- Subtle left-side geometric pattern from Figma -->
     <img
-      src="/common/bg-card-pattern-2%206-014.png"
+      src="/common/drawings-card-pattern.png"
       alt=""
       aria-hidden="true"
       class="drawings-pattern"
@@ -62,7 +62,7 @@ function handleSubmit() {
           <button type="submit" class="submit-btn">
             <span>Submit</span>
             <img
-              src="/home_page/Vector%20(6).svg"
+              src="/common/send-arrow.svg"
               alt=""
               aria-hidden="true"
               class="submit-icon"
@@ -224,6 +224,100 @@ function handleSubmit() {
   .drawings-header {
     flex-direction: row;
     align-items: flex-start;
+  }
+}
+
+@media (min-width: 1600px) {
+  .drawings-section {
+    padding-top: 108px;
+    padding-bottom: 20px;
+  }
+
+  .drawings-pattern {
+    width: 420px;
+  }
+
+  .drawings-header {
+    margin-bottom: 68px;
+  }
+
+  .drawings-title {
+    font-size: 66px;
+  }
+
+  .drawings-copy {
+    max-width: 480px;
+    font-size: 17px;
+  }
+
+  .drawings-form {
+    max-width: 1180px;
+  }
+
+  .form-phrase,
+  .inline-input {
+    font-size: 35px;
+  }
+
+  .email-input {
+    width: min(100%, 380px);
+  }
+
+  .submit-btn {
+    padding: 16px 34px;
+    font-size: 16.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .drawings-section {
+    padding-top: 132px;
+    padding-bottom: 28px;
+  }
+
+  .drawings-pattern {
+    width: 520px;
+  }
+
+  .drawings-header {
+    margin-bottom: 84px;
+  }
+
+  .drawings-title {
+    font-size: 82px;
+  }
+
+  .drawings-copy {
+    max-width: 580px;
+    font-size: 20.5px;
+  }
+
+  .drawings-form {
+    max-width: 1460px;
+  }
+
+  .form-line {
+    gap: 20px 28px;
+    margin-bottom: 36px;
+  }
+
+  .form-phrase,
+  .inline-input {
+    font-size: 42px;
+  }
+
+  .email-input {
+    width: min(100%, 460px);
+  }
+
+  .submit-btn {
+    padding: 20px 42px;
+    font-size: 19.5px;
+  }
+
+  .submit-icon {
+    width: 20px;
+    height: 18px;
   }
 }
 </style>

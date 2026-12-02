@@ -3,7 +3,7 @@
     <div class="container">
       <div class="results-banner-card">
         <img
-          src="/common/Rectangle%2045-010.png"
+          src="/common/results-banner-bg.png"
           alt=""
           aria-hidden="true"
           class="banner-bg-img"
@@ -17,7 +17,7 @@
         </h2>
 
         <img
-          src="/home_page/Vector%206.svg"
+          src="/common/results-sparkle.svg"
           alt=""
           aria-hidden="true"
           class="banner-sparkle"
@@ -94,6 +94,52 @@
   .results-banner-card {
     min-height: 340px;
     padding: 72px 48px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .results-banner-section {
+    padding-top: 80px;
+    padding-bottom: 100px;
+  }
+
+  .results-banner-card {
+    min-height: 410px;
+    padding: 88px 64px;
+    border-radius: 40px;
+  }
+
+  .banner-title {
+    font-size: 68px;
+  }
+
+  .banner-sparkle {
+    right: 36px;
+    bottom: 30px;
+    width: 54px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .results-banner-section {
+    padding-top: 96px;
+    padding-bottom: 120px;
+  }
+
+  .results-banner-card {
+    min-height: 500px;
+    padding: 108px 80px;
+    border-radius: 48px;
+  }
+
+  .banner-title {
+    font-size: 84px;
+  }
+
+  .banner-sparkle {
+    right: 48px;
+    bottom: 40px;
+    width: 66px;
   }
 }
 </style>

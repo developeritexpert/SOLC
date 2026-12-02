@@ -3,21 +3,21 @@ const pillars = [
   {
     id: 'service-excellence',
     title: 'Service Excellence',
-    icon: '/home_page/Vector.svg',
+    icon: '/home_page/pillar-service-excellence.svg',
     description:
       'Delivering excellence through expert knowledge, exceptional support, and unmatched adaptability.',
   },
   {
     id: 'long-term-partnership',
     title: 'Long-Term Partnership',
-    icon: '/home_page/Vector%20(1).svg',
+    icon: '/home_page/pillar-long-term-partnership.svg',
     description:
       'Your success comes first. We deliver reliable services, fair pricing, and quality work done right the first time.',
   },
   {
     id: 'uncompromising-safety',
     title: 'Uncompromising Safety',
-    icon: '/home_page/Vector%20(2).svg',
+    icon: '/home_page/pillar-uncompromising-safety.svg',
     description:
       'Safety is our core value. We go beyond compliance to protect our people and every facility we serve.',
   },
@@ -29,7 +29,7 @@ const pillars = [
     <!-- Hero Background Layer -->
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/common/Rectangle%2033-001.png"
+        src="/common/industrial-piping-hero.png"
         alt=""
         class="hero-bg-img"
       >
@@ -72,7 +72,7 @@ const pillars = [
           <ul class="connect-list">
             <li class="connect-item">
               <img
-                src="/home_page/Vector%20(3).svg"
+                src="/home_page/connect-location.svg"
                 alt=""
                 aria-hidden="true"
                 class="connect-icon"
@@ -86,7 +86,7 @@ const pillars = [
             </li>
             <li class="connect-item">
               <img
-                src="/home_page/Vector%20(4).svg"
+                src="/home_page/connect-phone.svg"
                 alt=""
                 aria-hidden="true"
                 class="connect-icon"
@@ -398,6 +398,164 @@ const pillars = [
 
   .hero-statement {
     margin: 96px auto 56px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .hero-section {
+    padding-top: 220px;
+    padding-bottom: 72px;
+  }
+
+  .hero-copy {
+    max-width: 840px;
+  }
+
+  .hero-badge {
+    padding: 8px 18px;
+    font-size: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-size: 76px;
+    margin-bottom: 36px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 17px 34px;
+    font-size: 15.5px;
+  }
+
+  .connect-card {
+    max-width: 370px;
+    padding: 40px 34px;
+    border-radius: 22px;
+  }
+
+  .connect-title {
+    font-size: 31px;
+    margin-bottom: 26px;
+  }
+
+  .connect-text {
+    font-size: 15px;
+  }
+
+  .hero-statement {
+    max-width: 860px;
+    margin: 112px auto 68px;
+    font-size: 24px;
+  }
+
+  .pillars-card {
+    border-radius: 24px;
+    padding: 44px 32px;
+  }
+
+  .pillar-icon-wrap {
+    width: 68px;
+    height: 62px;
+    margin-bottom: 22px;
+  }
+
+  .pillar-title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .pillar-description {
+    max-width: 330px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .hero-section {
+    padding-top: 260px;
+    padding-bottom: 88px;
+  }
+
+  .hero-copy {
+    max-width: 1020px;
+  }
+
+  .hero-badge {
+    padding: 10px 22px;
+    font-size: 14px;
+    margin-bottom: 34px;
+  }
+
+  .hero-title {
+    font-size: 94px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    gap: 18px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 20px 42px;
+    border-radius: 8px;
+    font-size: 18.5px;
+  }
+
+  .connect-card {
+    max-width: 450px;
+    padding: 48px 42px;
+    border-radius: 26px;
+  }
+
+  .connect-title {
+    font-size: 38px;
+    margin-bottom: 30px;
+  }
+
+  .connect-list {
+    gap: 20px;
+  }
+
+  .connect-icon {
+    width: 20px;
+    height: 22px;
+  }
+
+  .connect-text {
+    font-size: 18px;
+  }
+
+  .hero-statement {
+    max-width: 1040px;
+    margin: 136px auto 80px;
+    font-size: 29px;
+  }
+
+  .pillars-card {
+    border-radius: 28px;
+    padding: 54px 40px;
+  }
+
+  .pillar-item {
+    padding: 24px 36px;
+  }
+
+  .pillar-icon-wrap {
+    width: 82px;
+    height: 76px;
+    margin-bottom: 26px;
+  }
+
+  .pillar-title {
+    font-size: 27px;
+    margin-bottom: 14px;
+  }
+
+  .pillar-description {
+    max-width: 410px;
+    font-size: 18px;
   }
 }
 </style>

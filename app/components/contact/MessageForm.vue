@@ -226,4 +226,105 @@ function handleSubmit() {
     align-items: start;
   }
 }
+
+@media (min-width: 1600px) {
+  .message-form-section {
+    padding-block: 44px 104px;
+  }
+
+  .form-card {
+    max-width: 1280px;
+    padding: 72px 68px;
+    border-radius: 26px;
+  }
+
+  .form-grid {
+    grid-template-columns: 340px 1fr;
+    gap: 64px;
+  }
+
+  .form-heading {
+    font-size: 38px;
+  }
+
+  .form-intro {
+    font-size: 15.5px;
+    margin-bottom: 42px;
+  }
+
+  .contact-form,
+  .field-row {
+    gap: 18px;
+  }
+
+  .field-input {
+    padding: 18px 22px;
+    border-radius: 10px;
+    font-size: 15.5px;
+  }
+
+  .field-textarea {
+    min-height: 160px;
+  }
+
+  .submit-btn {
+    padding: 16px 34px;
+    font-size: 15px;
+  }
+
+  .form-status {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .message-form-section {
+    padding-block: 56px 128px;
+  }
+
+  .form-card {
+    max-width: 1600px;
+    padding: 88px 84px;
+    border-radius: 32px;
+  }
+
+  .form-grid {
+    grid-template-columns: 420px 1fr;
+    gap: 80px;
+  }
+
+  .form-heading {
+    font-size: 48px;
+  }
+
+  .form-intro {
+    font-size: 19px;
+    margin-bottom: 52px;
+  }
+
+  .contact-form,
+  .field-row {
+    gap: 22px;
+  }
+
+  .field-input {
+    padding: 22px 26px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+
+  .field-textarea {
+    min-height: 195px;
+  }
+
+  .submit-btn {
+    padding: 20px 42px;
+    border-radius: 8px;
+    font-size: 18px;
+  }
+
+  .form-status {
+    font-size: 18.5px;
+  }
+}
 </style>

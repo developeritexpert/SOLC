@@ -72,3 +72,23 @@ button {
     padding-inline: 48px;
   }
 }
+
+@media (min-width: 1600px) {
+  :root {
+    --container-max: 1520px;
+  }
+
+  .container {
+    padding-inline: 64px;
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --container-max: 1840px;
+  }
+
+  .container {
+    padding-inline: 80px;
+  }
+}

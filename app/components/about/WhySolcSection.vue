@@ -3,7 +3,7 @@
     <div class="container why-solc-grid">
       <div class="why-solc-media">
         <img
-          src="/aboutus_page/Rectangle%209-006.png"
+          src="/aboutus_page/why-solc-piping.png"
           alt="Stainless steel insulated industrial piping"
           class="why-solc-img"
         >
@@ -91,6 +91,67 @@
   .why-solc-grid {
     grid-template-columns: 0.95fr 1.05fr;
     gap: 52px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .why-solc-section {
+    padding-block: 48px 92px;
+  }
+
+  .why-solc-grid {
+    max-width: 1260px;
+    gap: 72px;
+  }
+
+  .why-solc-img {
+    border-radius: 20px;
+  }
+
+  .eyebrow {
+    font-size: 15.5px;
+    margin-bottom: 16px;
+  }
+
+  .why-solc-title {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+
+  .why-solc-paragraph {
+    font-size: 15.5px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .why-solc-section {
+    padding-block: 64px 112px;
+  }
+
+  .why-solc-grid {
+    max-width: 1580px;
+    gap: 92px;
+  }
+
+  .why-solc-img {
+    border-radius: 24px;
+  }
+
+  .eyebrow {
+    font-size: 18.5px;
+    margin-bottom: 18px;
+  }
+
+  .why-solc-title {
+    font-size: 60px;
+    margin-bottom: 28px;
+  }
+
+  .why-solc-paragraph {
+    font-size: 19px;
+    line-height: 1.68;
+    margin-bottom: 24px;
   }
 }
 </style>

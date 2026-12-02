@@ -19,7 +19,7 @@
         </div>
 
         <img
-          src="/common/Rectangle%2047-007.png"
+          src="/common/safety-piping-manifold.png"
           alt="Stainless steel industrial piping manifold"
           class="commitment-img"
         >
@@ -28,7 +28,7 @@
       <!-- Right Column: Workers Image on top + Excellence Copy below -->
       <div class="commitment-col commitment-col-right">
         <img
-          src="/common/Rectangle%2048-009.png"
+          src="/common/excellence-safety-engineers.png"
           alt="SOLC safety engineers reviewing facility equipment"
           class="commitment-img"
         >
@@ -117,6 +117,77 @@
     grid-template-columns: 1fr 1fr;
     gap: 56px;
     align-items: start;
+  }
+}
+
+@media (min-width: 1600px) {
+  .commitments-section {
+    padding-block: 108px 56px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .commitments-grid {
+    gap: 72px;
+  }
+
+  .commitment-col {
+    gap: 36px;
+  }
+
+  .commitment-copy {
+    max-width: 560px;
+  }
+
+  .commitment-title {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .commitment-text {
+    font-size: 16px;
+  }
+
+  .commitment-img {
+    border-radius: 18px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .commitments-section {
+    padding-block: 132px 72px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .commitments-grid {
+    gap: 92px;
+  }
+
+  .commitment-col {
+    gap: 44px;
+  }
+
+  .commitment-copy {
+    max-width: 700px;
+  }
+
+  .commitment-title {
+    font-size: 46px;
+    margin-bottom: 20px;
+  }
+
+  .commitment-text {
+    font-size: 19.5px;
+    line-height: 1.68;
+  }
+
+  .commitment-img {
+    border-radius: 22px;
   }
 }
 </style>

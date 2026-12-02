@@ -2,7 +2,7 @@
   <section id="owners" class="owners-section" aria-labelledby="owners-heading">
     <!-- Decorative curved swirl graphic -->
     <img
-      src="/common/Frame%202.png"
+      src="/common/owners-swirl-watermark.png"
       alt=""
       aria-hidden="true"
       class="owners-watermark"
@@ -18,12 +18,12 @@
 
         <div class="owners-badge" aria-hidden="true">
           <img
-            src="/home_page/Ellipse%207.png"
+            src="/home_page/owners-badge-ring.png"
             alt=""
             class="owners-badge-bg"
           >
           <img
-            src="/common/Mask%20group.png"
+            src="/common/solc-logo.png"
             alt="Sons of Liberty Construction emblem"
             class="owners-emblem"
           >
@@ -56,7 +56,7 @@
 
         <div class="owners-media">
           <img
-            src="/common/Rectangle%2056-015.png"
+            src="/home_page/reindustrialization-plant.png"
             alt="SOLC Leadership"
             class="owners-portrait"
           >
@@ -226,6 +226,100 @@
 
   .owners-media {
     justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1600px) {
+  .owners-section {
+    padding-top: 104px;
+  }
+
+  .owners-watermark {
+    width: 680px;
+  }
+
+  .owners-title {
+    font-size: 64px;
+  }
+
+  .owners-badge {
+    width: 136px;
+    height: 136px;
+    margin-right: 56px;
+  }
+
+  .owners-emblem {
+    width: 90px;
+  }
+
+  .owners-copy {
+    padding-bottom: 104px;
+  }
+
+  .owners-paragraph {
+    max-width: 560px;
+    font-size: 16.5px;
+    margin-bottom: 24px;
+  }
+
+  .owners-cta {
+    padding: 16px 36px;
+    font-size: 15px;
+  }
+
+  .owners-portrait {
+    width: min(100%, 510px);
+  }
+}
+
+@media (min-width: 2200px) {
+  .owners-section {
+    padding-top: 128px;
+  }
+
+  .owners-watermark {
+    width: 820px;
+  }
+
+  .owners-title {
+    font-size: 80px;
+  }
+
+  .owners-badge {
+    width: 164px;
+    height: 164px;
+    margin-right: 72px;
+  }
+
+  .owners-emblem {
+    width: 108px;
+  }
+
+  .owners-copy {
+    padding-bottom: 128px;
+  }
+
+  .owners-divider {
+    width: 64px;
+    margin-block: 36px;
+  }
+
+  .owners-paragraph {
+    max-width: 680px;
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .owners-cta {
+    padding: 20px 44px;
+    border-radius: 8px;
+    font-size: 18px;
+  }
+
+  .owners-portrait {
+    width: min(100%, 620px);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
   }
 }
 </style>

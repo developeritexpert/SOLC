@@ -23,7 +23,7 @@ watch(
       <!-- Brand Logo -->
       <NuxtLink to="/" class="brand-logo" aria-label="Sons of Liberty Construction Home">
         <img
-          src="/common/Mask%20group.png"
+          src="/common/solc-logo.png"
           alt="Sons of Liberty Construction"
           class="brand-logo-img"
           width="60"
@@ -256,6 +256,67 @@ watch(
 @media (min-width: 1024px) {
   .desktop-nav {
     margin-left: 140px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-header {
+    padding-block: 28px;
+  }
+
+  .brand-logo-img {
+    width: 72px;
+  }
+
+  .desktop-nav {
+    margin-left: 180px;
+  }
+
+  .nav-list {
+    gap: 56px;
+  }
+
+  .nav-link {
+    font-size: 16px;
+  }
+
+  .header-cta {
+    padding: 15px 30px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .site-header {
+    padding-block: 34px;
+  }
+
+  .brand-logo-img {
+    width: 86px;
+  }
+
+  .desktop-nav {
+    margin-left: 220px;
+  }
+
+  .nav-list {
+    gap: 72px;
+  }
+
+  .nav-link {
+    font-size: 19px;
+  }
+
+  .active-dot {
+    bottom: -12px;
+    width: 5px;
+    height: 5px;
+  }
+
+  .header-cta {
+    padding: 18px 36px;
+    border-radius: 8px;
+    font-size: 17.5px;
   }
 }
 </style>

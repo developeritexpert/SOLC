@@ -175,4 +175,123 @@
     padding-left: 48px;
   }
 }
+
+@media (min-width: 1600px) {
+  .accountability-banner-section {
+    padding-block: 24px 80px;
+  }
+
+  .container {
+    max-width: 1520px;
+    padding-inline: 64px;
+  }
+
+  .banner-card {
+    border-radius: 26px;
+    padding: 40px 64px 96px;
+  }
+
+  .banner-top-meta {
+    padding-bottom: 22px;
+    font-size: 12px;
+  }
+
+  .banner-grid {
+    padding-block: 56px;
+  }
+
+  .banner-left {
+    padding-right: 56px;
+  }
+
+  .banner-heading {
+    font-size: 42px;
+    margin-bottom: 28px;
+  }
+
+  .banner-pill-btn {
+    padding: 13px 26px;
+    font-size: 14.5px;
+  }
+
+  .banner-right {
+    gap: 36px;
+    padding-left: 64px;
+  }
+
+  .commitment-heading {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .commitment-copy {
+    max-width: 640px;
+    font-size: 15px;
+  }
+
+  .banner-watermark {
+    bottom: -18px;
+    font-size: 6.5rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  .accountability-banner-section {
+    padding-block: 32px 96px;
+  }
+
+  .container {
+    max-width: 1840px;
+    padding-inline: 80px;
+  }
+
+  .banner-card {
+    border-radius: 32px;
+    padding: 52px 84px 118px;
+  }
+
+  .banner-top-meta {
+    padding-bottom: 26px;
+    font-size: 14px;
+  }
+
+  .banner-grid {
+    padding-block: 72px;
+  }
+
+  .banner-left {
+    padding-right: 72px;
+  }
+
+  .banner-heading {
+    font-size: 54px;
+    margin-bottom: 36px;
+  }
+
+  .banner-pill-btn {
+    padding: 16px 34px;
+    font-size: 17.5px;
+  }
+
+  .banner-right {
+    gap: 44px;
+    padding-left: 84px;
+  }
+
+  .commitment-heading {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .commitment-copy {
+    max-width: 820px;
+    font-size: 18.5px;
+    line-height: 1.65;
+  }
+
+  .banner-watermark {
+    bottom: -22px;
+    font-size: 8.2rem;
+  }
+}
 </style>

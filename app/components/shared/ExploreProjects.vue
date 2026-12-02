@@ -12,21 +12,21 @@ const slides: ProjectSlide[] = [
     id: 'nevada-night',
     title: 'Nevada',
     meta: ['#74110', 'Structural steel, process piping, turnaround', '24/7'],
-    image: '/common/Rectangle%2014-011.png',
+    image: '/common/project-nevada-plant.png',
     alt: 'Illuminated industrial processing plant at dusk',
   },
   {
     id: 'tennessee',
     title: 'Tennessee',
     meta: ['#83362', 'BC-18 steel, CMC-B piping, HC heavy', 'unlimited'],
-    image: '/common/Rectangle%2050-008.png',
+    image: '/common/project-tennessee-plant.png',
     alt: 'Industrial facility towers and structural steel in Tennessee',
   },
   {
     id: 'west-facility',
     title: 'Texas',
     meta: ['#91204', 'Turnkey civil, fabrication & plant expansion', 'on schedule'],
-    image: '/common/Rectangle%2051-012.png',
+    image: '/common/project-texas-plant.png',
     alt: 'Aerial view of industrial plant site and pipe racks',
   },
 ]
@@ -267,6 +267,101 @@ function onPointerUp(event: PointerEvent) {
 
   .slide-center-wrap {
     width: 740px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .explore-projects {
+    padding-block: 100px 116px;
+  }
+
+  .section-heading {
+    font-size: 56px;
+    margin-bottom: 56px;
+  }
+
+  .carousel-stage {
+    gap: 36px;
+  }
+
+  .slide-side {
+    flex: 0 0 460px;
+    height: 380px;
+    margin-top: 46px;
+    border-radius: 20px;
+  }
+
+  .slide-center-wrap {
+    width: 920px;
+  }
+
+  .slide-center {
+    border-radius: 20px;
+  }
+
+  .drag-badge {
+    width: 82px;
+    height: 82px;
+    font-size: 14px;
+  }
+
+  .slide-title {
+    font-size: 24px;
+  }
+
+  .slide-meta {
+    font-size: 14.5px;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .explore-projects {
+    padding-block: 120px 136px;
+  }
+
+  .section-heading {
+    font-size: 70px;
+    margin-bottom: 68px;
+  }
+
+  .carousel-stage {
+    gap: 44px;
+  }
+
+  .slide-side {
+    flex: 0 0 580px;
+    height: 460px;
+    margin-top: 56px;
+    border-radius: 24px;
+  }
+
+  .slide-center-wrap {
+    width: 1140px;
+  }
+
+  .slide-center {
+    border-radius: 24px;
+  }
+
+  .drag-badge {
+    width: 98px;
+    height: 98px;
+    font-size: 17px;
+  }
+
+  .slide-caption {
+    margin-top: 28px;
+  }
+
+  .slide-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .slide-meta {
+    font-size: 18px;
+    gap: 12px;
   }
 }
 </style>

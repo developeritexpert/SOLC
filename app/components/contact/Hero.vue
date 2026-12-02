@@ -2,7 +2,7 @@
   <section class="contact-hero" aria-labelledby="contact-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/contact_page/Rectangle%2033-001.png"
+        src="/contact_page/contact-hero-bg.png"
         alt=""
         class="hero-bg-img"
       >
@@ -115,6 +115,60 @@
 
   .hero-copy {
     margin-bottom: 92px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .contact-hero {
+    padding-top: 210px;
+    padding-bottom: 80px;
+  }
+
+  .hero-copy {
+    max-width: 820px;
+    margin-bottom: 112px;
+  }
+
+  .hero-eyebrow {
+    padding: 8px 20px;
+    font-size: 12px;
+    margin-bottom: 22px;
+  }
+
+  .hero-title {
+    font-size: 68px;
+  }
+
+  .hero-subcopy {
+    max-width: 780px;
+    font-size: 20.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .contact-hero {
+    padding-top: 250px;
+    padding-bottom: 96px;
+  }
+
+  .hero-copy {
+    max-width: 980px;
+    margin-bottom: 132px;
+  }
+
+  .hero-eyebrow {
+    padding: 10px 24px;
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+
+  .hero-title {
+    font-size: 84px;
+  }
+
+  .hero-subcopy {
+    max-width: 940px;
+    font-size: 24.5px;
   }
 }
 </style>

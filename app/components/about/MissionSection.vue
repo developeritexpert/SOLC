@@ -59,4 +59,50 @@
   font-weight: 400;
   line-height: 1.52;
 }
+
+@media (min-width: 1600px) {
+  .mission-section {
+    padding-block: 104px 80px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .mission-inner {
+    max-width: 1020px;
+  }
+
+  .eyebrow {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .statement {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .mission-section {
+    padding-block: 128px 96px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .mission-inner {
+    max-width: 1260px;
+  }
+
+  .eyebrow {
+    font-size: 19px;
+    margin-bottom: 24px;
+  }
+
+  .statement {
+    font-size: 37px;
+  }
+}
 </style>

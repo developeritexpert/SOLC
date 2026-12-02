@@ -29,7 +29,7 @@ const serviceLinks = [
         <div class="footer-brand">
           <NuxtLink to="/" aria-label="Sons of Liberty Construction Home" class="footer-logo-link">
             <img
-              src="/common/Mask%20group.png"
+              src="/common/solc-logo.png"
               alt="Sons of Liberty Construction"
               class="footer-logo-img"
               width="74"
@@ -74,7 +74,7 @@ const serviceLinks = [
           <ul class="footer-contact-list">
             <li class="footer-contact-item">
               <img
-                src="/footer/Vector%20(1).svg"
+                src="/common/footer-phone.svg"
                 alt=""
                 aria-hidden="true"
                 class="footer-icon"
@@ -85,7 +85,7 @@ const serviceLinks = [
             </li>
             <li class="footer-contact-item">
               <img
-                src="/home_page/Vector%20(5).svg"
+                src="/common/footer-email.svg"
                 alt=""
                 aria-hidden="true"
                 class="footer-icon"
@@ -96,7 +96,7 @@ const serviceLinks = [
             </li>
             <li class="footer-contact-item">
               <img
-                src="/footer/Vector.svg"
+                src="/common/footer-location.svg"
                 alt=""
                 aria-hidden="true"
                 class="footer-icon"
@@ -231,6 +231,108 @@ const serviceLinks = [
   .footer-bottom {
     flex-direction: row;
     align-items: center;
+  }
+}
+
+@media (min-width: 1600px) {
+  .site-footer {
+    padding-bottom: 48px;
+  }
+
+  .footer-grid {
+    gap: 48px;
+    padding-bottom: 80px;
+  }
+
+  .footer-logo-img {
+    width: 90px;
+  }
+
+  .footer-summary {
+    max-width: 350px;
+    font-size: 15px;
+  }
+
+  .footer-heading {
+    font-size: 17px;
+    margin-bottom: 22px;
+  }
+
+  .footer-list,
+  .footer-contact-list {
+    gap: 14px;
+  }
+
+  .footer-link,
+  .footer-address {
+    font-size: 15px;
+  }
+
+  .footer-icon {
+    width: 16px;
+    height: 17px;
+  }
+
+  .footer-bottom {
+    padding-top: 30px;
+  }
+
+  .copyright,
+  .legal-links .footer-link {
+    font-size: 13.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .site-footer {
+    padding-bottom: 60px;
+  }
+
+  .footer-grid {
+    gap: 64px;
+    padding-bottom: 96px;
+  }
+
+  .footer-logo-img {
+    width: 108px;
+  }
+
+  .footer-summary {
+    max-width: 440px;
+    font-size: 18px;
+  }
+
+  .footer-heading {
+    font-size: 21px;
+    margin-bottom: 26px;
+  }
+
+  .footer-list,
+  .footer-contact-list {
+    gap: 18px;
+  }
+
+  .footer-link,
+  .footer-address {
+    font-size: 18px;
+  }
+
+  .footer-icon {
+    width: 19px;
+    height: 20px;
+  }
+
+  .footer-bottom {
+    padding-top: 38px;
+  }
+
+  .copyright,
+  .legal-links .footer-link {
+    font-size: 16px;
+  }
+
+  .legal-links {
+    gap: 36px;
   }
 }
 

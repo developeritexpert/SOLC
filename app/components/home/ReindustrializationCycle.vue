@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
     <div class="container">
       <div class="cycle-card">
         <img
-          src="/home_page/Rectangle%2022_1-006.png"
+          src="/home_page/reindustrialization-plant-sky.png"
           alt=""
           aria-hidden="true"
           class="cycle-bg-img"
@@ -273,6 +273,106 @@ onBeforeUnmount(() => {
     padding-top: 94px;
     padding-bottom: 40px;
     will-change: transform;
+  }
+}
+
+@media (min-width: 1600px) {
+  .cycle-section {
+    padding-block: 36px 84px;
+  }
+
+  .cycle-card {
+    height: 658px;
+    border-radius: 32px;
+    padding: 86px 68px 0 82px;
+  }
+
+  .cycle-grid {
+    gap: 56px;
+  }
+
+  .cycle-title {
+    font-size: 62px;
+    margin-bottom: 22px;
+  }
+
+  .cycle-description {
+    max-width: 500px;
+    font-size: 17.5px;
+  }
+
+  .sectors-viewport {
+    height: 572px;
+  }
+
+  .sectors-list {
+    gap: 22px;
+    padding-top: 112px;
+    padding-bottom: 48px;
+  }
+
+  .sector-item {
+    padding: 28px 32px;
+    border-radius: 13px;
+  }
+
+  .sector-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .sector-description {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .cycle-section {
+    padding-block: 48px 104px;
+  }
+
+  .cycle-card {
+    height: 794px;
+    border-radius: 38px;
+    padding: 104px 82px 0 98px;
+  }
+
+  .cycle-grid {
+    gap: 72px;
+  }
+
+  .cycle-title {
+    font-size: 78px;
+    margin-bottom: 28px;
+  }
+
+  .cycle-description {
+    max-width: 620px;
+    font-size: 21.5px;
+  }
+
+  .sectors-viewport {
+    height: 690px;
+  }
+
+  .sectors-list {
+    gap: 26px;
+    padding-top: 136px;
+    padding-bottom: 56px;
+  }
+
+  .sector-item {
+    padding: 34px 38px;
+    border-radius: 15px;
+  }
+
+  .sector-title {
+    font-size: 27px;
+    margin-bottom: 12px;
+  }
+
+  .sector-description {
+    font-size: 19px;
   }
 }
 </style>

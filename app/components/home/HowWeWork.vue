@@ -194,4 +194,92 @@ const steps = [
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+@media (min-width: 1600px) {
+  .how-section {
+    padding-block: 96px 108px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .how-title {
+    font-size: 56px;
+    margin-bottom: 14px;
+  }
+
+  .how-subtitle {
+    font-size: 17px;
+    margin-bottom: 60px;
+  }
+
+  .steps-grid {
+    gap: 32px;
+  }
+
+  .step-card {
+    padding: 44px 40px 46px;
+    border-radius: 20px;
+  }
+
+  .step-number {
+    font-size: 52px;
+  }
+
+  .step-title {
+    font-size: 25px;
+    margin-bottom: 14px;
+  }
+
+  .step-description {
+    font-size: 16.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .how-section {
+    padding-block: 116px 128px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .how-title {
+    font-size: 70px;
+    margin-bottom: 18px;
+  }
+
+  .how-subtitle {
+    font-size: 20.5px;
+    margin-bottom: 72px;
+  }
+
+  .steps-grid {
+    gap: 40px;
+  }
+
+  .step-card {
+    padding: 54px 48px 56px;
+    border-radius: 24px;
+  }
+
+  .step-num-wrap {
+    margin-bottom: 28px;
+  }
+
+  .step-number {
+    font-size: 64px;
+  }
+
+  .step-title {
+    font-size: 31px;
+    margin-bottom: 18px;
+  }
+
+  .step-description {
+    font-size: 20px;
+  }
+}
 </style>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+
 interface ServiceDiscipline {
   number: string
   title: string
@@ -34,7 +36,7 @@ const disciplines: ServiceDiscipline[] = [
       'Civil Crafts & Surveying Services',
       'Heavy Lifting & Rigging',
     ],
-    image: '/common/Rectangle%2030-002.jpg',
+    image: '/common/construction-plant-towers.jpg',
     alt: 'Industrial construction plant towers and pipe racks',
   },
   {
@@ -42,7 +44,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Maintenance',
     summary:
       'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/service_page/Rectangle%2057-003.jpg',
+    image: '/service_page/maintenance-rooftop-ductwork.jpg',
     alt: 'Industrial rooftop mechanical ductwork and maintenance equipment',
   },
   {
@@ -50,7 +52,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Decommissioning',
     summary:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/Rectangle%2032-004.png',
+    image: '/common/decommissioning-complex.png',
     alt: 'Industrial facility complex during decommissioning scope',
   },
   {
@@ -59,16 +61,95 @@ const disciplines: ServiceDiscipline[] = [
     summary: 'Building the electric infrastructure that powers modern life',
     secondaryText:
       'SOLC has the expertise and capabilities to design and implement end-to-end solutions for the electric power sector.',
-    image: '/common/Rectangle%2033-001.png',
+    image: '/common/industrial-piping-hero.png',
     alt: 'Industrial power and process piping infrastructure',
-    isFaded: true,
+  },
+  {
+    number: '05',
+    title: 'Underground Utility',
+    summary:
+      'Full-scope trenching, directional boring, duct banks, and subsurface piping installed safely beneath active industrial sites and congested corridors.',
+    image: '/common/safety-piping-manifold.png',
+    alt: 'Industrial underground utility and process piping manifold',
+  },
+  {
+    number: '06',
+    title: 'Renewables',
+    summary:
+      'Self-performed structural, mechanical, and balance-of-plant construction for utility-scale solar, CSP restoration, turbine systems, and bridge power.',
+    image: '/common/project-tennessee-plant.png',
+    alt: 'Industrial power and renewable energy generation structures',
+  },
+  {
+    number: '07',
+    title: 'Broadband',
+    summary:
+      'High-capacity fiber backbone construction, conduit placement, and data-campus connectivity engineered for hyperscale and regional network schedules.',
+    image: '/common/project-nevada-plant.png',
+    alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
+  },
+  {
+    number: '08',
+    title: 'Specialty',
+    summary:
+      'Rapid-response specialty fabrication, exotic alloy welding, and precision field execution for high-consequence scopes that demand code compliance.',
+    image: '/common/excellence-safety-engineers.png',
+    alt: 'SOLC specialty craft engineers inspecting plant equipment',
+  },
+  {
+    number: '09',
+    title: 'Utility Performance Solutions',
+    summary:
+      'System upgrades, reliability engineering, and field optimization designed to cut downtime, lower operating losses, and extend critical asset life.',
+    image: '/common/results-banner-bg.png',
+    alt: 'High-efficiency industrial facility operations and utility systems',
+  },
+  {
+    number: '10',
+    title: 'Engineering',
+    summary:
+      'Constructability-first civil, structural, and mechanical engineering integrated directly with our self-perform craft teams from design through handoff.',
+    image: '/service_page/services-hero-bg.png',
+    alt: 'Engineered steel structures and piping systems in the field',
+  },
+  {
+    number: '11',
+    title: 'Concrete Solutions',
+    summary:
+      'Heavy industrial civil construction from deep mat foundations and equipment pads to structural slabs built on compressed project schedules.',
+    image: '/common/project-texas-plant.png',
+    alt: 'Large-scale industrial site foundations and civil concrete works',
   },
 ]
 
-const openIndex = ref(0)
+const openIndex = ref(-1)
+const rowRefs = ref<(HTMLElement | null)[]>([])
 
-function toggleItem(index: number) {
-  openIndex.value = openIndex.value === index ? -1 : index
+function setRowRef(el: Element | ComponentPublicInstance | null, index: number) {
+  rowRefs.value[index] = el instanceof HTMLElement ? el : null
+}
+
+async function toggleItem(index: number) {
+  const nextIndex = openIndex.value === index ? -1 : index
+  openIndex.value = nextIndex
+  if (nextIndex === -1) return
+
+  await nextTick()
+  const rowEl = rowRefs.value[nextIndex]
+  if (!rowEl) return
+
+  const rect = rowEl.getBoundingClientRect()
+  const vh = window.innerHeight
+  const topPad = 40
+  const targetY =
+    rect.height <= vh - topPad * 2
+      ? window.scrollY + rect.top - (vh - rect.height) / 2
+      : window.scrollY + rect.top - topPad
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: 'smooth',
+  })
 }
 </script>
 
@@ -85,6 +166,7 @@ function toggleItem(index: number) {
         <article
           v-for="(item, index) in disciplines"
           :key="item.number"
+          :ref="(el) => setRowRef(el, index)"
           class="discipline-row"
           :class="{
             'is-open': openIndex === index,
@@ -111,7 +193,7 @@ function toggleItem(index: number) {
             <ul v-if="item.bullets?.length" class="bullets-grid">
               <li v-for="(bullet, bIndex) in item.bullets" :key="`${item.number}-${bIndex}`" class="bullet-item">
                 <img
-                  src="/service_page/Vector.svg"
+                  src="/common/checkmark.svg"
                   alt=""
                   aria-hidden="true"
                   class="check-icon"
@@ -172,16 +254,15 @@ function toggleItem(index: number) {
 .solutions-inner {
   position: relative;
   z-index: 1;
-  max-width: 920px;
 }
 
 .section-heading {
   text-align: center;
   color: var(--color-navy-900);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
   font-weight: 400;
-  margin-bottom: 44px;
+  margin-bottom: 52px;
 }
 
 .disciplines-list {
@@ -192,7 +273,11 @@ function toggleItem(index: number) {
 .discipline-row {
   position: relative;
   border-top: 1px solid #eef2f6;
-  padding-block: 30px;
+  padding-block: 36px;
+}
+
+.discipline-row:last-child {
+  border-bottom: 1px solid #eef2f6;
 }
 
 .discipline-row.is-faded {
@@ -202,8 +287,8 @@ function toggleItem(index: number) {
 .discipline-trigger {
   width: 100%;
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 16px;
+  grid-template-columns: 84px 1fr;
+  gap: 20px;
   align-items: start;
   text-align: left;
   border: 0;
@@ -212,9 +297,9 @@ function toggleItem(index: number) {
 }
 
 .discipline-num {
-  color: #f1f5f9;
+  color: #e2e8f0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.2vw, 3.35rem);
+  font-size: clamp(2.75rem, 5vw, 4rem);
   font-weight: 400;
   line-height: 0.95;
   transition: color 0.2s ease;
@@ -228,55 +313,55 @@ function toggleItem(index: number) {
 .discipline-header-copy {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .discipline-title {
   color: var(--color-navy-900);
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
   font-weight: 400;
 }
 
 .discipline-summary {
   color: #334155;
-  font-size: 12.5px;
-  line-height: 1.6;
-  max-width: 540px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 720px;
 }
 
 .discipline-secondary {
-  margin-top: 10px;
-  color: #94a3b8;
-  font-size: 12px;
-  line-height: 1.55;
-  max-width: 540px;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 720px;
 }
 
 .discipline-body {
-  margin-top: 22px;
+  margin-top: 26px;
   padding-left: 0;
 }
 
 .bullets-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 9px 28px;
-  margin-bottom: 28px;
+  gap: 12px 36px;
+  margin-bottom: 32px;
 }
 
 .bullet-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #64748b;
-  font-size: 11.5px;
+  color: #475569;
+  font-size: 13px;
 }
 
 .check-icon {
   flex-shrink: 0;
-  width: 11px;
-  height: 10px;
+  width: 12px;
+  height: 11px;
   object-fit: contain;
 }
 
@@ -284,6 +369,7 @@ function toggleItem(index: number) {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: 380px;
   object-fit: cover;
   border-radius: 16px;
 }
@@ -303,18 +389,18 @@ function toggleItem(index: number) {
   z-index: 2;
   display: flex;
   justify-content: center;
-  margin-top: -12px;
+  margin-top: 44px;
 }
 
 .view-all-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 28px;
+  padding: 15px 32px;
   border-radius: 6px;
   background-color: var(--color-red-600);
   color: var(--color-white);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   transition: background-color 0.2s ease;
 }
@@ -331,11 +417,168 @@ function toggleItem(index: number) {
 
 @media (min-width: 768px) {
   .discipline-trigger {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 300px 1fr;
   }
 
   .discipline-body {
-    padding-left: 256px;
+    padding-left: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .discipline-trigger {
+    grid-template-columns: 360px 1fr;
+  }
+
+  .discipline-body {
+    padding-left: 380px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .solutions-list-section {
+    padding-block: 64px 80px;
+  }
+
+  .container {
+    max-width: 1520px;
+    padding-inline: 64px;
+  }
+
+  .watermark-text {
+    font-size: 11.5rem;
+  }
+
+  .section-heading {
+    font-size: 62px;
+    margin-bottom: 64px;
+  }
+
+  .discipline-row {
+    padding-block: 44px;
+  }
+
+  .discipline-trigger {
+    grid-template-columns: 440px 1fr;
+  }
+
+  .discipline-num {
+    font-size: 74px;
+  }
+
+  .discipline-title {
+    font-size: 32px;
+  }
+
+  .discipline-summary {
+    max-width: 860px;
+    font-size: 17px;
+  }
+
+  .discipline-secondary {
+    max-width: 860px;
+    font-size: 16px;
+  }
+
+  .discipline-body {
+    margin-top: 32px;
+    padding-left: 460px;
+  }
+
+  .bullet-item {
+    font-size: 15.5px;
+  }
+
+  .check-icon {
+    width: 15px;
+    height: 13px;
+  }
+
+  .discipline-img {
+    max-height: 460px;
+    border-radius: 20px;
+  }
+
+  .view-all-cta {
+    padding: 18px 40px;
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 2200px) {
+  .solutions-list-section {
+    padding-block: 80px 96px;
+  }
+
+  .container {
+    max-width: 1840px;
+    padding-inline: 80px;
+  }
+
+  .watermark-text {
+    font-size: 14rem;
+  }
+
+  .section-heading {
+    font-size: 78px;
+    margin-bottom: 76px;
+  }
+
+  .discipline-row {
+    padding-block: 54px;
+  }
+
+  .discipline-trigger {
+    grid-template-columns: 520px 1fr;
+  }
+
+  .discipline-num {
+    font-size: 90px;
+  }
+
+  .discipline-title {
+    font-size: 40px;
+  }
+
+  .discipline-summary {
+    max-width: 1060px;
+    font-size: 20.5px;
+  }
+
+  .discipline-secondary {
+    max-width: 1060px;
+    font-size: 19px;
+  }
+
+  .discipline-body {
+    margin-top: 38px;
+    padding-left: 540px;
+  }
+
+  .bullets-grid {
+    gap: 16px 48px;
+    margin-bottom: 40px;
+  }
+
+  .bullet-item {
+    gap: 14px;
+    font-size: 18.5px;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 16px;
+  }
+
+  .discipline-img {
+    max-height: 540px;
+    border-radius: 24px;
+  }
+
+  .view-all-cta {
+    padding: 22px 48px;
+    border-radius: 8px;
+    font-size: 18.5px;
   }
 }
 </style>
