@@ -117,9 +117,11 @@ function handleSubmit() {
 .form-card {
   max-width: 960px;
   margin-inline: auto;
-  background-color: #f7f8fa;
+  background-color: #f4f6f9;
+  border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 44px 24px;
+  box-shadow: 0 10px 30px rgba(17, 50, 81, 0.04);
 }
 
 .form-grid {
@@ -158,22 +160,28 @@ function handleSubmit() {
 .field-input {
   width: 100%;
   background-color: var(--color-white);
-  border: 1px solid #f1f5f9;
+  border: 1.5px solid #cbd5e1;
   border-radius: 8px;
   padding: 15px 18px;
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--color-text-dark);
   outline: none;
-  transition: border-color 0.2s ease;
+  box-shadow: 0 1px 2px rgba(17, 50, 81, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field-input::placeholder {
-  color: #94a3b8;
+  color: #64748b;
+}
+
+.field-input:hover {
+  border-color: #94a3b8;
 }
 
 .field-input:focus {
-  border-color: #94a3b8;
+  border-color: var(--color-navy-900);
+  box-shadow: 0 0 0 3px rgba(17, 50, 81, 0.1);
 }
 
 .field-textarea {

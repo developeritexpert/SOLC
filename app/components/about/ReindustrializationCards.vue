@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue'
+
 const items = [
   {
     number: '01',
@@ -19,8 +21,81 @@ const items = [
 ]
 
 const activeIndex = ref(0)
+const isMobile = ref(false)
+const cardRefs = ref<(HTMLElement | null)[]>([])
+const cardStates = ref(
+  items.map(() => ({ opacity: 1, scale: 1, y: 0 })),
+)
 
 const progressPercent = computed(() => ((activeIndex.value + 1) / items.length) * 100)
+
+function setCardRef(el: Element | ComponentPublicInstance | null, index: number) {
+  cardRefs.value[index] = el instanceof HTMLElement ? el : null
+}
+
+function getCardStyle(index: number) {
+  if (!isMobile.value) return {}
+  const state = cardStates.value[index]
+  if (!state) return {}
+  return {
+    opacity: state.opacity.toFixed(3),
+    transform: `translate3d(0, ${state.y.toFixed(1)}px, 0) scale(${state.scale.toFixed(4)})`,
+  }
+}
+
+function updateMobileCards() {
+  isMobile.value = window.innerWidth < 768
+  if (!isMobile.value) return
+
+  const vh = window.innerHeight
+  let closestIdx = 0
+  let closestDist = Infinity
+
+  cardStates.value = items.map((_, index) => {
+    const el = cardRefs.value[index]
+    if (!el) return { opacity: 1, scale: 1, y: 0 }
+
+    const rect = el.getBoundingClientRect()
+    const cardCenter = rect.top + rect.height / 2
+    const norm = (cardCenter - vh * 0.5) / Math.max(1, vh * 0.52)
+    const absNorm = Math.abs(norm)
+
+    if (absNorm < closestDist) {
+      closestDist = absNorm
+      closestIdx = index
+    }
+
+    const edgeT = absNorm <= 0.35 ? 0 : Math.min(1, (absNorm - 0.35) / 0.72)
+    return {
+      opacity: 1 - edgeT * 0.82,
+      scale: 1 - edgeT * 0.06,
+      y: (norm >= 0 ? 1 : -1) * edgeT * 20,
+    }
+  })
+
+  activeIndex.value = closestIdx
+}
+
+let rafId = 0
+function onScrollOrResize() {
+  if (rafId) return
+  rafId = window.requestAnimationFrame(() => {
+    rafId = 0
+    updateMobileCards()
+  })
+}
+
+onMounted(() => {
+  updateMobileCards()
+  window.addEventListener('scroll', onScrollOrResize, { passive: true })
+  window.addEventListener('resize', onScrollOrResize, { passive: true })
+})
+
+onBeforeUnmount(() => {
+  if (rafId) window.cancelAnimationFrame(rafId)
+  window.removeEventListener('scroll', onScrollOrResize)
+  window.removeEventListener('resize', onScrollOrResize)
+})
 </script>
 
 <template>
@@ -42,8 +117,10 @@ const progressPercent = computed(() => ((activeIndex.value + 1) / items.length) 
         <article
           v-for="(item, index) in items"
           :key="item.number"
+          :ref="(el) => setCardRef(el, index)"
           class="reind-card"
           :class="{ 'is-active': activeIndex === index }"
+          :style="getCardStyle(index)"
           tabindex="0"
           @click="activeIndex = index"
           @keydown.enter="activeIndex = index"
@@ -78,7 +155,7 @@ const progressPercent = computed(() => ((activeIndex.value + 1) / items.length) 
   position: relative;
   overflow: hidden;
   background-color: var(--color-white);
-  padding-block: 36px 88px;
+  padding-block: 28px 56px;
 }
 
 .watermark-text {
@@ -209,6 +286,10 @@ const progressPercent = computed(() => ((activeIndex.value + 1) / items.length) 
 }
 
 @media (min-width: 768px) {
+  .reind-cards-section {
+    padding-block: 36px 88px;
+  }
+
   .cards-grid {
     grid-template-columns: repeat(3, 1fr);
   }

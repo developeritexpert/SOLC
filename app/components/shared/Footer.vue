@@ -2,6 +2,7 @@
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
+  { label: 'TEC', to: '/tonopahenergycenter' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact-us' },
 ]

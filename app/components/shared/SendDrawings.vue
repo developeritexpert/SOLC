@@ -85,7 +85,7 @@ function handleSubmit() {
   position: relative;
   overflow: hidden;
   background-color: var(--color-navy-950);
-  padding-top: 88px;
+  padding-top: 56px;
   padding-bottom: 12px;
 }
 
@@ -108,66 +108,69 @@ function handleSubmit() {
 .drawings-header {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   justify-content: space-between;
-  margin-bottom: 56px;
+  margin-bottom: 36px;
 }
 
 .drawings-title {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+  font-size: clamp(2.45rem, 9.5vw, 3.5rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
 }
 
 .drawings-copy {
   max-width: 390px;
   color: rgba(255, 255, 255, 0.84);
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 .drawings-link {
   color: var(--color-white);
   text-decoration: underline;
   text-underline-offset: 3px;
+  white-space: nowrap;
 }
 
 .drawings-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px 10px;
   max-width: 960px;
   margin-inline: auto;
 }
 
 .form-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 16px 22px;
-  margin-bottom: 28px;
+  display: contents;
 }
 
 .form-line-bottom {
-  align-items: center;
-  margin-bottom: 0;
+  display: contents;
 }
 
 .form-phrase {
   color: var(--color-white);
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-  font-weight: 500;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  font-weight: 400;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .inline-input {
+  width: 100%;
+  min-width: 0;
   background: transparent;
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--color-white);
   font-family: inherit;
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
   font-weight: 400;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -180,25 +183,24 @@ function handleSubmit() {
   border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
-.email-input {
-  width: min(100%, 310px);
-}
-
+.email-input,
 .project-input {
-  flex: 1 1 320px;
-  min-width: 240px;
+  width: 100%;
 }
 
 .submit-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 28px;
+  gap: 6px;
+  padding: 7px 15px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.04);
   color: var(--color-white);
-  font-size: 14px;
+  font-size: 11px;
   font-weight: 500;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -209,21 +211,89 @@ function handleSubmit() {
 }
 
 .submit-icon {
-  width: 16px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   object-fit: contain;
 }
 
 .form-status {
-  margin-top: 18px;
+  grid-column: 1 / -1;
+  margin-top: 8px;
   color: rgba(255, 255, 255, 0.85);
   font-size: 13px;
 }
 
 @media (min-width: 768px) {
+  .drawings-section {
+    padding-top: 88px;
+  }
+
   .drawings-header {
     flex-direction: row;
     align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .drawings-title {
+    font-size: clamp(2.15rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .form-phrase {
+    font-weight: 500;
+  }
+
+  .drawings-form {
+    display: block;
+  }
+
+  .form-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px 22px;
+    margin-bottom: 28px;
+  }
+
+  .form-line-bottom {
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .form-phrase,
+  .inline-input {
+    font-size: clamp(1.1rem, 2.5vw, 1.85rem);
+  }
+
+  .inline-input {
+    width: auto;
+    padding-bottom: 8px;
+  }
+
+  .email-input {
+    width: min(100%, 310px);
+  }
+
+  .project-input {
+    flex: 1 1 320px;
+    min-width: 240px;
+  }
+
+  .submit-btn {
+    margin-top: 0;
+    gap: 10px;
+    padding: 13px 28px;
+    font-size: 14px;
+  }
+
+  .submit-icon {
+    width: 16px;
+    height: 14px;
+  }
+
+  .form-status {
+    margin-top: 18px;
   }
 }
 

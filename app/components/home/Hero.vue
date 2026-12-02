@@ -131,8 +131,8 @@ const pillars = [
   position: relative;
   overflow: hidden;
   background-color: var(--color-navy-950);
-  padding-top: 168px;
-  padding-bottom: 52px;
+  padding-top: 136px;
+  padding-bottom: 40px;
 }
 
 .hero-bg {
@@ -146,7 +146,7 @@ const pillars = [
   width: 100%;
   height: 78%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: 72% 12%;
   display: block;
 }
 
@@ -181,17 +181,18 @@ const pillars = [
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  margin-bottom: 24px;
+  gap: 6px;
+  padding: 6px 12px;
+  margin-bottom: 20px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(8px);
   color: rgba(255, 255, 255, 0.92);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
 }
 
 .badge-dot {
@@ -201,30 +202,31 @@ const pillars = [
 .hero-title {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  font-size: clamp(2.4rem, 11vw, 4.15rem);
   font-weight: 400;
-  line-height: 1.08;
-  margin-bottom: 30px;
+  line-height: 1.06;
+  margin-bottom: 26px;
 }
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 28px;
+  padding: 15px 22px;
   border-radius: 6px;
   background-color: var(--color-red-600);
   color: var(--color-white);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
+  white-space: nowrap;
   transition: background-color 0.2s ease;
 }
 
@@ -236,15 +238,17 @@ const pillars = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 26px;
+  flex: 0 1 auto;
+  padding: 15px 16px;
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(8px);
   color: var(--color-white);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
+  white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -255,8 +259,8 @@ const pillars = [
 
 .connect-card {
   width: 100%;
-  max-width: 310px;
-  padding: 34px 28px;
+  max-width: 380px;
+  padding: 28px 24px;
   border-radius: 19px;
   border: 1px solid rgba(255, 255, 255, 0.39);
   background: rgba(255, 255, 255, 0.03);
@@ -305,7 +309,7 @@ const pillars = [
 
 .hero-statement {
   max-width: 690px;
-  margin: 72px auto 48px;
+  margin: 48px auto 36px;
   text-align: center;
   color: rgba(255, 255, 255, 0.92);
   font-size: clamp(1rem, 1.8vw, 1.25rem);
@@ -365,9 +369,31 @@ const pillars = [
 }
 
 @media (min-width: 768px) {
+  .hero-bg-img {
+    object-position: center 22%;
+  }
+
+  .hero-badge {
+    gap: 8px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    font-size: 10px;
+    letter-spacing: 0.07em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.85rem, 5vw, 4.15rem);
+    line-height: 1.08;
+    margin-bottom: 30px;
+  }
+
   .pillars-card {
     grid-template-columns: repeat(3, 1fr);
     padding: 36px 24px;
+  }
+
+  .connect-card {
+    max-width: 310px;
   }
 
   .pillar-item {
@@ -392,12 +418,30 @@ const pillars = [
     justify-content: space-between;
   }
 
-  .connect-card {
-    margin-bottom: -16px;
-  }
-
   .hero-statement {
     margin: 96px auto 56px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .btn-primary {
+    padding: 14px 28px;
+    font-size: 13px;
+  }
+
+  .btn-secondary {
+    flex: 0 0 auto;
+    padding: 14px 26px;
+    font-size: 13px;
+  }
+
+  .connect-card {
+    max-width: 310px;
+    padding: 34px 28px;
+    margin-bottom: -16px;
   }
 }
 

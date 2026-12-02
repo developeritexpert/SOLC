@@ -54,7 +54,7 @@
   position: relative;
   overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%);
-  padding-block: 88px 40px;
+  padding-block: 48px 32px;
 }
 
 .watermark-text {
@@ -113,6 +113,10 @@
 }
 
 @media (min-width: 768px) {
+  .commitments-section {
+    padding-block: 88px 40px;
+  }
+
   .commitments-grid {
     grid-template-columns: 1fr 1fr;
     gap: 56px;

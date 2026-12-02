@@ -1,4 +1,4 @@
-<script setup lang="ts">
+  <script setup lang="ts">
 interface SolutionCard {
   id: string
   title: string
@@ -39,21 +39,26 @@ const scrollerRef = ref<HTMLElement | null>(null)
 
 const enterProgress = ref(0)
 const scrollProgress = ref(0)
-const isDesktop = ref(false)
 const isDragging = ref(false)
+const activeCardId = ref<string | null>(null)
 
+let isPointerDown = false
+let pointerId = -1
 let dragStartX = 0
+let dragStartY = 0
 let dragStartScrollLeft = 0
+let hasDragged = false
+let suppressNextClick = false
 let userOverrodeScroll = false
 
 const headerStyle = computed(() => ({
-  opacity: enterProgress.value,
-  transform: `translate3d(${(1 - enterProgress.value) * 100}px, 0, 0)`,
+  opacity: Math.min(1, 0.75 + enterProgress.value * 0.25),
+  transform: `translate3d(${(1 - enterProgress.value) * 32}px, 0, 0)`,
 }))
 
 const scrollerRevealStyle = computed(() => ({
-  opacity: enterProgress.value,
-  transform: `translate3d(${(1 - enterProgress.value) * 200}px, 0, 0)`,
+  opacity: Math.min(1, 0.75 + enterProgress.value * 0.25),
+  transform: `translate3d(${(1 - enterProgress.value) * 48}px, 0, 0)`,
 }))
 
 function updateProgressBarFromScroller() {
@@ -64,25 +69,24 @@ function updateProgressBarFromScroller() {
 }
 
 function updateFromPageScroll() {
-  isDesktop.value = window.innerWidth >= 1024
   const section = sectionRef.value
   if (!section) return
 
   const rect = section.getBoundingClientRect()
   const vh = window.innerHeight
 
-  // 1. Right-to-left entrance progress as the section enters the viewport
-  const startY = vh * 0.92
-  const endY = vh * 0.45
+  // 1. Right-to-left entrance settles cleanly as the section enters view
+  const startY = vh * 1.02
+  const endY = vh * 0.68
   const enterSpan = Math.max(1, startY - endY)
   enterProgress.value = Math.min(1, Math.max(0, (startY - rect.top) / enterSpan))
 
-  // 2. Smooth horizontal card scrub on desktop as the section travels naturally up the screen
-  if (isDesktop.value && scrollerRef.value && !isDragging.value && !userOverrodeScroll) {
+  // 2. Scrub horizontally as the heading travels toward the top of the screen and finish while still framed
+  if (scrollerRef.value && !isDragging.value && !userOverrodeScroll) {
     const el = scrollerRef.value
     const maxHorizontal = Math.max(0, el.scrollWidth - el.clientWidth)
-    const scrubStart = vh * 0.55
-    const scrubEnd = Math.min(vh * 0.08, vh - rect.height - 60)
+    const scrubStart = Math.round(vh * 0.25)
+    const scrubEnd = -40
     const scrubSpan = Math.max(1, scrubStart - scrubEnd)
 
     if (maxHorizontal > 0) {
@@ -96,28 +100,54 @@ function updateFromPageScroll() {
 function onPointerDown(event: PointerEvent) {
   const el = scrollerRef.value
   if (!el || event.button !== 0) return
-  isDragging.value = true
-  userOverrodeScroll = true
+  isPointerDown = true
+  hasDragged = false
+  pointerId = event.pointerId
   dragStartX = event.clientX
+  dragStartY = event.clientY
   dragStartScrollLeft = el.scrollLeft
-  el.setPointerCapture(event.pointerId)
 }
 
 function onPointerMove(event: PointerEvent) {
   const el = scrollerRef.value
-  if (!isDragging.value || !el) return
+  if (!isPointerDown || !el) return
   const deltaX = event.clientX - dragStartX
+  const deltaY = event.clientY - dragStartY
+
+  if (!hasDragged) {
+    if (Math.abs(deltaX) <= 6 || Math.abs(deltaY) > Math.abs(deltaX)) return
+    hasDragged = true
+    isDragging.value = true
+    userOverrodeScroll = true
+    if (!el.hasPointerCapture(pointerId)) {
+      el.setPointerCapture(pointerId)
+    }
+  }
+
+  el.scrollLeft = dragStartScrollLeft - deltaX
   el.scrollLeft = dragStartScrollLeft - deltaX
   updateProgressBarFromScroller()
 }
 
 function onPointerUp(event: PointerEvent) {
   const el = scrollerRef.value
-  if (!isDragging.value) return
+  if (!isPointerDown) return
+  isPointerDown = false
+  if (hasDragged) {
+    suppressNextClick = true
+    window.setTimeout(() => {
+      suppressNextClick = false
+    }, 50)
+  }
   isDragging.value = false
   if (el?.hasPointerCapture(event.pointerId)) {
     el.releasePointerCapture(event.pointerId)
   }
+}
+
+function onCardClick(id: string) {
+  if (suppressNextClick) return
+  activeCardId.value = activeCardId.value === id ? null : id
 }
 
 let rafId = 0
@@ -185,6 +215,8 @@ onBeforeUnmount(() => {
           v-for="item in solutions"
           :key="item.id"
           class="solution-card"
+          :class="{ 'is-active': activeCardId === item.id }"
+          @click="onCardClick(item.id)"
         >
           <img
             :src="item.image"
@@ -255,8 +287,14 @@ onBeforeUnmount(() => {
   user-select: none;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  outline: none;
   will-change: transform, opacity;
+}
+
+.solutions-scroller:focus {
+  outline: none;
 }
 
 .solutions-scroller::-webkit-scrollbar {
@@ -292,7 +330,8 @@ onBeforeUnmount(() => {
   transition: transform 0.45s ease;
 }
 
-.solution-card:hover .card-img {
+.solution-card:hover .card-img,
+.solution-card.is-active .card-img {
   transform: scale(1.04);
 }
 
@@ -307,7 +346,8 @@ onBeforeUnmount(() => {
   transition: background 0.3s ease;
 }
 
-.solution-card:hover .card-overlay {
+.solution-card:hover .card-overlay,
+.solution-card.is-active .card-overlay {
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.12) 15%,
@@ -334,10 +374,6 @@ onBeforeUnmount(() => {
   transition: margin-bottom 0.3s ease;
 }
 
-.solution-card:hover .card-title {
-  margin-bottom: 8px;
-}
-
 .card-description {
   color: rgba(255, 255, 255, 0.86);
   font-size: 13px;
@@ -348,9 +384,24 @@ onBeforeUnmount(() => {
   transition: max-height 0.35s ease, opacity 0.3s ease;
 }
 
-.solution-card:hover .card-description {
-  max-height: 130px;
+.solution-card.is-active .card-title {
+  margin-bottom: 8px;
+}
+
+.solution-card.is-active .card-description {
+  max-height: 160px;
   opacity: 1;
+}
+
+@media (hover: hover) {
+  .solution-card:hover .card-title {
+    margin-bottom: 8px;
+  }
+
+  .solution-card:hover .card-description {
+    max-height: 160px;
+    opacity: 1;
+  }
 }
 
 .progress-track {
@@ -494,8 +545,9 @@ onBeforeUnmount(() => {
     font-size: 18.5px;
   }
 
-  .solution-card:hover .card-description {
-    max-height: 170px;
+  .solution-card:hover .card-description,
+  .solution-card.is-active .card-description {
+    max-height: 200px;
   }
 
   .progress-track {

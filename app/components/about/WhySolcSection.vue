@@ -57,6 +57,10 @@
   border-radius: 16px;
 }
 
+.why-solc-copy {
+  text-align: center;
+}
+
 .eyebrow {
   color: var(--color-red-600);
   font-family: var(--font-display);
@@ -91,6 +95,10 @@
   .why-solc-grid {
     grid-template-columns: 0.95fr 1.05fr;
     gap: 52px;
+  }
+
+  .why-solc-copy {
+    text-align: left;
   }
 }
 

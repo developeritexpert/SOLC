@@ -71,8 +71,19 @@
   position: relative;
   overflow: hidden;
   background-color: #113251;
-  padding-top: 72px;
-  padding-bottom: 0;
+  padding-top: 64px;
+  padding-bottom: 16px;
+}
+
+.owners-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background-color: var(--color-white);
+  z-index: 0;
 }
 
 .owners-watermark {
@@ -109,7 +120,7 @@
 
 .owners-badge {
   position: relative;
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
@@ -144,7 +155,7 @@
 }
 
 .owners-copy {
-  padding-bottom: 56px;
+  padding-bottom: 0;
 }
 
 .owners-divider {
@@ -188,17 +199,21 @@
 
 .owners-portrait {
   display: block;
-  width: min(100%, 420px);
-  aspect-ratio: 4 / 4.65;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
   object-fit: cover;
   object-position: center top;
-  border-top-left-radius: 14px;
-  border-top-right-radius: 14px;
+  border-radius: 14px;
 }
 
 @media (min-width: 1024px) {
   .owners-section {
     padding-top: 84px;
+    padding-bottom: 0;
+  }
+
+  .owners-section::after {
+    display: none;
   }
 
   .owners-header-row {
@@ -206,6 +221,7 @@
   }
 
   .owners-badge {
+    display: inline-flex;
     width: 112px;
     height: 112px;
     margin-right: 48px;
@@ -226,6 +242,12 @@
 
   .owners-media {
     justify-content: flex-end;
+  }
+
+  .owners-portrait {
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 4.65;
+    border-radius: 14px 14px 0 0;
   }
 }
 

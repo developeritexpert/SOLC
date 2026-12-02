@@ -5,6 +5,7 @@ const isMobileMenuOpen = ref(false)
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
+  { label: 'TEC', to: '/tonopahenergycenter' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact-us' },
 ]
@@ -15,6 +16,18 @@ watch(
     isMobileMenuOpen.value = false
   },
 )
+
+watch(isMobileMenuOpen, (open) => {
+  if (import.meta.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+})
+
+onBeforeUnmount(() => {
+  if (import.meta.client) {
+    document.body.style.overflow = ''
+  }
+})
 </script>
 
 <template>
@@ -56,39 +69,111 @@ watch(
         <button
           type="button"
           class="mobile-toggle"
+          :class="{ 'is-open': isMobileMenuOpen }"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-navigation"
           aria-label="Toggle navigation menu"
           @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
-          {{ isMobileMenuOpen ? 'Close' : 'Menu' }}
+          <span class="burger-line" />
+          <span class="burger-line burger-line-short" />
         </button>
       </div>
     </div>
-    <!-- Mobile Navigation Drawer -->
-    <nav
-      v-if="isMobileMenuOpen"
-      id="mobile-navigation"
-      class="mobile-nav"
-      aria-label="Mobile Primary"
-    >
-      <div class="container mobile-nav-inner">
-        <ul class="mobile-nav-list">
-          <li v-for="item in navLinks" :key="item.to">
+    <!-- Full-Screen Mobile Navigation Drawer -->
+    <Transition name="mobile-drawer">
+      <nav
+        v-if="isMobileMenuOpen"
+        id="mobile-navigation"
+        class="mobile-nav"
+        aria-label="Mobile Primary"
+      >
+        <div class="container mobile-nav-inner">
+          <div class="mobile-drawer-top">
             <NuxtLink
-              :to="item.to"
-              class="mobile-nav-link"
-              :class="{ 'is-active': route.path === item.to }"
+              to="/"
+              class="brand-logo"
+              aria-label="Sons of Liberty Construction Home"
+              @click="isMobileMenuOpen = false"
             >
-              {{ item.label }}
+              <img
+                src="/common/solc-logo.png"
+                alt="Sons of Liberty Construction"
+                class="brand-logo-img"
+                width="60"
+                height="55"
+              >
             </NuxtLink>
-          </li>
-        </ul>
-        <NuxtLink to="/contact-us" class="header-cta mobile-cta">
-          Get In Touch
-        </NuxtLink>
-      </div>
-    </nav>
+
+            <button
+              type="button"
+              class="mobile-close-btn"
+              aria-label="Close navigation menu"
+              @click="isMobileMenuOpen = false"
+            >
+              <span class="close-line" />
+              <span class="close-line" />
+            </button>
+          </div>
+
+          <ul class="mobile-nav-list">
+            <li v-for="item in navLinks" :key="item.to">
+              <NuxtLink
+                :to="item.to"
+                class="mobile-nav-link"
+                :class="{ 'is-active': route.path === item.to }"
+                @click="isMobileMenuOpen = false"
+              >
+                <span>{{ item.label }}</span>
+                <span v-if="route.path === item.to" class="mobile-active-dot" aria-hidden="true" />
+              </NuxtLink>
+            </li>
+          </ul>
+
+          <div class="mobile-divider" aria-hidden="true" />
+
+          <ul class="mobile-meta-list">
+            <li>
+              <a href="tel:+19019791563" class="mobile-meta-link">+1 901-979-1563</a>
+            </li>
+            <li>
+              <a href="mailto:info@solc.co" class="mobile-meta-link">info@solc.co</a>
+            </li>
+            <li>
+              <span class="mobile-meta-link">1337 W 43rd St., Unit #1182, Houston, TX</span>
+            </li>
+            <li>
+              <NuxtLink
+                to="/privacy-policy"
+                class="mobile-meta-link"
+                @click="isMobileMenuOpen = false"
+              >
+                Privacy Policy
+              </NuxtLink>
+            </li>
+          </ul>
+
+          <div class="mobile-drawer-footer">
+            <NuxtLink
+              to="/contact-us"
+              class="mobile-touch-cta"
+              @click="isMobileMenuOpen = false"
+            >
+              <span class="mobile-touch-label">Get in touch</span>
+              <span class="mobile-touch-circle" aria-hidden="true">
+                <img
+                  src="/common/send-arrow.svg"
+                  alt=""
+                  class="mobile-touch-arrow"
+                  width="15"
+                  height="14"
+                >
+              </span>
+            </NuxtLink>
+          </div>
+        </div>
+      </nav>
+    </Transition>
   </header>
 </template>
 
@@ -117,7 +202,7 @@ watch(
 
 .brand-logo-img {
   display: block;
-  width: 60px;
+  width: 56px;
   height: auto;
   object-fit: contain;
 }
@@ -188,49 +273,202 @@ watch(
 
 .mobile-toggle {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   justify-content: center;
-  padding: 9px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--color-white);
-  font-size: 13px;
-  font-weight: 600;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+}
+
+.burger-line {
+  display: block;
+  width: 24px;
+  height: 1.8px;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  transition: transform 0.2s ease, width 0.2s ease;
+}
+
+.burger-line-short {
+  width: 15px;
+}
+
+.mobile-toggle.is-open .burger-line:nth-child(1) {
+  transform: translateY(3.9px) rotate(45deg);
+}
+
+.mobile-toggle.is-open .burger-line:nth-child(2) {
+  width: 24px;
+  transform: translateY(-3.9px) rotate(-45deg);
 }
 
 .mobile-nav {
-  margin-top: 12px;
-  padding-block: 20px;
-  background: rgba(6, 20, 40, 0.96);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--color-navy-950);
+  overflow-y: auto;
+  padding-block: 24px 32px;
 }
 
 .mobile-nav-inner {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+}
+
+.mobile-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 38px;
+}
+
+.mobile-close-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-close-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.close-line {
+  position: absolute;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+}
+
+.close-line:first-child {
+  transform: rotate(45deg);
+}
+
+.close-line:last-child {
+  transform: rotate(-45deg);
 }
 
 .mobile-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .mobile-nav-link {
-  display: block;
-  padding-block: 6px;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 15px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.2;
+  transition: color 0.2s ease;
 }
 
+.mobile-nav-link:hover,
 .mobile-nav-link.is-active {
   color: var(--color-white);
-  font-weight: 600;
+}
+
+.mobile-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--color-red-600);
+}
+
+.mobile-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin-block: 28px;
+}
+
+.mobile-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-meta-link {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 14.5px;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.mobile-meta-link:hover {
+  color: var(--color-white);
+}
+
+.mobile-drawer-footer {
+  margin-top: auto;
+  padding-top: 36px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobile-touch-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-white);
+}
+
+.mobile-touch-label {
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.mobile-touch-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: var(--color-red-600);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-touch-cta:hover .mobile-touch-circle {
+  background-color: var(--color-red-700);
+  transform: translate(2px, -2px);
+}
+
+.mobile-touch-arrow {
+  width: 15px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.mobile-drawer-enter-active,
+.mobile-drawer-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.mobile-drawer-enter-from,
+.mobile-drawer-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 .mobile-cta {
@@ -239,6 +477,10 @@ watch(
 }
 
 @media (min-width: 768px) {
+  .brand-logo-img {
+    width: 60px;
+  }
+
   .desktop-nav {
     display: block;
     margin-left: 96px;

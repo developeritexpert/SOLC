@@ -21,34 +21,34 @@ const listRef = ref<HTMLElement | null>(null)
 
 const scrollProgress = ref(0)
 const maxTravel = ref(0)
-const isDesktop = ref(false)
 
-const translateY = computed(() =>
-  isDesktop.value ? -(scrollProgress.value * maxTravel.value) : 0,
-)
+const translateY = computed(() => -(scrollProgress.value * maxTravel.value))
 
 function updateMetrics() {
-  isDesktop.value = window.innerWidth >= 1024
+  const desktop = window.innerWidth >= 1024
   if (listRef.value && viewportRef.value) {
     const overflow = Math.max(
       0,
       listRef.value.scrollHeight - viewportRef.value.clientHeight,
     )
-    maxTravel.value = Math.min(44, overflow)
+    maxTravel.value = desktop ? Math.min(44, overflow) : overflow
   }
 }
 
 function updateScroll() {
-  if (!isDesktop.value || !sectionRef.value) {
+  if (!sectionRef.value) {
     scrollProgress.value = 0
     return
   }
 
   const rect = sectionRef.value.getBoundingClientRect()
   const vh = window.innerHeight
-  const startTop = vh * 0.72
-  const endTop = Math.min(vh * 0.16, vh - rect.height - 60)
-  const span = Math.max(1, startTop - endTop)
+  const desktop = window.innerWidth >= 1024
+  const bottomPad = desktop ? 40 : 16
+
+  // Wait until the entire section card is visible in the viewport before starting scroll travel
+  const startTop = Math.max(desktop ? 40 : 20, vh - rect.height - bottomPad)
+  const span = desktop ? Math.max(220, vh * 0.28) : 220
   const raw = (startTop - rect.top) / span
   scrollProgress.value = Math.min(1, Math.max(0, raw))
 }
@@ -144,7 +144,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border-radius: 20px;
   background-color: #021c3a;
-  padding: 40px 28px;
+  padding: 40px 20px 0;
 }
 
 /* Flipped horizontally so the plant towers sit behind left copy and sky sits behind right cards */
@@ -202,37 +202,54 @@ onBeforeUnmount(() => {
   letter-spacing: -0.015em;
 }
 
+.sectors-viewport {
+  position: relative;
+  max-height: 450px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  transition: -webkit-mask-image 0.3s ease, mask-image 0.3s ease;
+}
+
+.sectors-viewport.is-scrolled {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+}
+
 .sectors-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  padding-bottom: 28px;
+  will-change: transform;
 }
 
 .sector-item {
-  padding: 22px 26px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(8px);
+  padding: 28px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(6, 24, 48, 0.56);
+  backdrop-filter: blur(14px);
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .sector-item:hover {
-  border-color: rgba(255, 255, 255, 0.48);
-  background: rgba(0, 0, 0, 0.24);
+  border-color: rgba(255, 255, 255, 0.44);
+  background: rgba(6, 24, 48, 0.7);
 }
 
 .sector-title {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 400;
-  margin-bottom: 8px;
+  line-height: 1.2;
+  margin-bottom: 10px;
 }
 
 .sector-description {
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13.5px;
   line-height: 1.5;
 }
 
@@ -258,6 +275,7 @@ onBeforeUnmount(() => {
   .sectors-viewport {
     position: relative;
     height: 488px;
+    max-height: none;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
@@ -270,9 +288,27 @@ onBeforeUnmount(() => {
   }
 
   .sectors-list {
+    gap: 18px;
     padding-top: 94px;
     padding-bottom: 40px;
     will-change: transform;
+  }
+
+  .sector-item {
+    padding: 22px 26px;
+    border-radius: 10px;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(8px);
+  }
+
+  .sector-title {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .sector-description {
+    font-size: 13px;
   }
 }
 
