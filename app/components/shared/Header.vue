@@ -475,7 +475,25 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-self: flex-start;
 }
+.nav-item {
+    position: relative;
+}
 
+.nav-item::after {
+    content: '';
+    position: absolute;
+    background-color: #FF0000;
+    height: 1px;
+    width: 60%;
+    left: 0;
+    bottom: -8px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: .3s all;
+}
+.nav-item:hover::after{
+  transform: scaleX(1);
+}
 @media (min-width: 768px) {
   .brand-logo-img {
     width: 60px;
@@ -507,7 +525,7 @@ onBeforeUnmount(() => {
   }
 
   .brand-logo-img {
-    width: 72px;
+    width: 130px;
   }
 
   .desktop-nav {
@@ -560,5 +578,6 @@ onBeforeUnmount(() => {
     border-radius: 8px;
     font-size: 17.5px;
   }
+
 }
 </style>

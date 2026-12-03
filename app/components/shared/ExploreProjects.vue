@@ -273,58 +273,41 @@ onBeforeUnmount(() => {
 <template>
   <section class="explore-projects" aria-labelledby="explore-projects-heading">
     <div class="container">
-      <h2 id="explore-projects-heading" class="section-heading">
-        Explore SOLC Projects
-      </h2>
+
+      <div class="exp-inner" data-aos="fade-up" data-aos-duration="800">
+        <h2 id="explore-projects-heading" class="section-heading">
+          Explore SOLC Projects
+        </h2>
+      </div>
+
     </div>
 
-    <div
-      ref="stageRef"
-      class="carousel-stage"
-      :class="{ 'is-dragging': isDragging }"
-      @pointerdown="onPointerDown"
-      @pointermove="onPointerMove"
-      @pointerup="finishDrag"
-      @pointercancel="finishDrag"
-    >
-      <div class="carousel-track" :style="trackStyle">
-        <div
-          v-for="slot in visibleSlots"
-          :key="`${slot.offset}-${slot.slide.id}`"
-          :ref="(el) => { if (slot.offset === 0) centerCardRef = el as HTMLElement }"
-          class="slide-card"
-          :class="{
-            'is-center': slot.offset === 0,
-            'is-side': slot.offset === -1 || slot.offset === 1,
-            'is-buffer': Math.abs(slot.offset) === 2,
-          }"
-          :style="getSlotCardStyle(slot.offset)"
-          @click="handleSlotClick(slot.offset)"
-          @mousemove="slot.offset === 0 ? onCenterMouseMove($event) : undefined"
-          @mouseleave="slot.offset === 0 ? onCenterMouseLeave() : undefined"
-        >
-          <img
-            :src="slot.slide.image"
-            :alt="slot.slide.alt"
-            draggable="false"
-            class="slide-img"
-            :style="getSlotImageStyle(slot.offset)"
-          >
+    <div class="exp-btm" data-aos="fade-up" data-aos-duration="800">
+      <div ref="stageRef" class="carousel-stage" :class="{ 'is-dragging': isDragging }" @pointerdown="onPointerDown"
+        @pointermove="onPointerMove" @pointerup="finishDrag" @pointercancel="finishDrag">
+        <div class="carousel-track" :style="trackStyle">
+          <div v-for="slot in visibleSlots" :key="`${slot.offset}-${slot.slide.id}`"
+            :ref="(el) => { if (slot.offset === 0) centerCardRef = el as HTMLElement }" class="slide-card" :class="{
+              'is-center': slot.offset === 0,
+              'is-side': slot.offset === -1 || slot.offset === 1,
+              'is-buffer': Math.abs(slot.offset) === 2,
+            }" :style="getSlotCardStyle(slot.offset)" @click="handleSlotClick(slot.offset)"
+            @mousemove="slot.offset === 0 ? onCenterMouseMove($event) : undefined"
+            @mouseleave="slot.offset === 0 ? onCenterMouseLeave() : undefined">
+            <img :src="slot.slide.image" :alt="slot.slide.alt" draggable="false" class="slide-img"
+              :style="getSlotImageStyle(slot.offset)">
 
-          <button
-            v-if="slot.offset === 0"
-            type="button"
-            class="drag-badge"
-            :style="dragBadgeStyle"
-            aria-label="Drag or click for next project slide"
-            @click.stop="goNext"
-          >
-            <span class="drag-pulse" aria-hidden="true" />
-            <span class="drag-label">Drag</span>
-          </button>
+            <button v-if="slot.offset === 0" type="button" class="drag-badge" :style="dragBadgeStyle"
+              aria-label="Drag or click for next project slide" @click.stop="goNext">
+              <span class="drag-pulse" aria-hidden="true" />
+              <span class="drag-label">Drag</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
+
+
 
     <Transition name="caption-fade" mode="out-in">
       <div :key="activeSlide.id" class="slide-caption">
@@ -455,6 +438,7 @@ onBeforeUnmount(() => {
     transform: scale(1);
     opacity: 0.7;
   }
+
   70%,
   100% {
     transform: scale(1.42);

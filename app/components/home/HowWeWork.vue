@@ -26,17 +26,16 @@ const steps = [
     <span class="watermark-text" aria-hidden="true">LIBERTY</span>
 
     <div class="container how-inner">
-      <h2 id="how-we-work-heading" class="how-title">How We Work</h2>
-      <p class="how-subtitle">
-        A straightforward approach built on expertise, safety, and getting the job done right.
-      </p>
+      <div class="how-top" data-aos="fade-up" data-aos-duration="800">
+        <h2 id="how-we-work-heading" class="how-title">How We Work</h2>
+        <p class="how-subtitle">
+          A straightforward approach built on expertise, safety, and getting the job done right.
+        </p>
+      </div>
 
-      <div class="steps-grid">
-        <article
-          v-for="step in steps"
-          :key="step.number"
-          class="step-card"
-        >
+
+      <div class="steps-grid" data-aos="fade-up" data-aos-duration="800">
+        <article v-for="step in steps" :key="step.number" class="step-card">
           <span class="step-top-bar" aria-hidden="true" />
           <div class="step-num-wrap">
             <span class="step-corner-accent" aria-hidden="true" />
