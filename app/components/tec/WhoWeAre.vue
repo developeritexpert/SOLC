@@ -16,7 +16,7 @@
 
         <div class="seal-wrap">
           <img
-            src="/TEC/tec-solc-seal.png"
+            src="/TEC/tec-solc-seal.avif"
             alt="Sons of Liberty Construction Seal"
             class="seal-img"
             width="108"
@@ -48,7 +48,7 @@
 
         <div class="who-media">
           <img
-            src="/TEC/tec-pond-tower.png"
+            src="/TEC/tec-pond-tower.avif"
             alt="Tonopah Energy Center central solar receiver tower and evaporation pond"
             class="who-img"
             loading="lazy"

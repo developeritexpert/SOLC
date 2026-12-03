@@ -3,7 +3,7 @@
     <div class="container why-solc-grid">
       <div class="why-solc-media">
         <img
-          src="/aboutus_page/why-solc-piping.png"
+          src="/aboutus_page/why-solc-piping.avif"
           alt="Stainless steel insulated industrial piping"
           class="why-solc-img"
         >

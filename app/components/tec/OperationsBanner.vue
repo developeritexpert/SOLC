@@ -3,7 +3,7 @@
     <div class="container">
       <div class="operations-card">
         <img
-          src="/TEC/tec-operations-field.png"
+          src="/TEC/tec-operations-field.avif"
           alt="Heliostat mirror field and central tower at Tonopah Energy Center"
           class="operations-bg"
           loading="lazy"

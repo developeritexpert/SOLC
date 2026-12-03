@@ -2,7 +2,7 @@
   <section class="privacy-hero" aria-labelledby="privacy-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/privacy_page/privacy-hero-bg.png"
+        src="/privacy_page/privacy-hero-bg.avif"
         alt=""
         class="hero-bg-img"
       >

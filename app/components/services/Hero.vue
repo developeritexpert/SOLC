@@ -2,13 +2,12 @@
   <section class="services-hero" aria-labelledby="services-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/service_page/services-hero-bg.webp"
+        src="/service_page/services-hero-bg.avif"
         alt=""
         class="hero-bg-img"
       >
       <div class="hero-overlay" />
     </div>
-
     <div class="container hero-container">
       <div class="hero-copy">
         <span class="hero-eyebrow">OUR SERVICES</span>
@@ -18,7 +17,6 @@
           Killing Your Schedule.
         </h1>
       </div>
-
       <p class="hero-subcopy">
         We hold the prime on ground-up industrial builds and work as a subcontractor
         on steel and piping packages just as readily. Lump sum, GMP, cost-plus,

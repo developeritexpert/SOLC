@@ -54,15 +54,12 @@ const capabilities: CapabilityItem[] = [
 
 const trackRef = ref<HTMLElement | null>(null)
 const stickyRef = ref<HTMLElement | null>(null)
-const isDesktop = ref(false)
 const scrollProgress = ref(0)
 
 const total = capabilities.length
 const segmentProgress = computed(() => scrollProgress.value * (total - 1))
 
 function getCardStyle(index: number) {
-  if (!isDesktop.value) return {}
-
   const seg = segmentProgress.value
   const enter = index === 0 ? 1 : Math.min(1, Math.max(0, seg - (index - 1)))
   const exit =
@@ -81,9 +78,6 @@ function getCardStyle(index: number) {
 }
 
 function getBarFillWidth(barIndex: number) {
-  if (!isDesktop.value) {
-    return barIndex === 0 ? '100%' : '0%'
-  }
   if (barIndex === 0) return '100%'
   const seg = segmentProgress.value
   const fill = Math.min(1, Math.max(0, seg - (barIndex - 1)))
@@ -96,8 +90,7 @@ function getStickyTopPx(stickyEl: HTMLElement) {
 }
 
 function updateScroll() {
-  isDesktop.value = window.innerWidth >= 768
-  if (!isDesktop.value || !trackRef.value || !stickyRef.value) {
+  if (!trackRef.value || !stickyRef.value) {
     scrollProgress.value = 0
     return
   }
@@ -111,7 +104,7 @@ function updateScroll() {
 }
 
 function scrollToStep(index: number) {
-  if (!isDesktop.value || !trackRef.value || !stickyRef.value) return
+  if (!trackRef.value || !stickyRef.value) return
   const trackTop = window.scrollY + trackRef.value.getBoundingClientRect().top
   const span = Math.max(1, trackRef.value.offsetHeight - stickyRef.value.offsetHeight)
   const stickyTopPx = getStickyTopPx(stickyRef.value)
@@ -157,7 +150,7 @@ onBeforeUnmount(() => {
             <!-- Left Photo Card -->
             <div class="capability-media-card">
               <img
-                src="/common/construction-plant-towers.webp"
+                src="/common/construction-plant-towers.avif"
                 alt="Industrial process towers and piping"
                 class="capability-bg-img"
               >
@@ -253,6 +246,18 @@ onBeforeUnmount(() => {
   z-index: 1;
 }
 
+.capability-scroll-track {
+  --cap-media-h: 360px;
+  --cap-stack-h: 500px;
+  --cap-scroll-span: 760px;
+  min-height: calc(var(--cap-media-h) + 18px + var(--cap-stack-h) + var(--cap-scroll-span));
+}
+
+.capability-sticky {
+  position: sticky;
+  top: min(76px, calc(100vh - var(--cap-media-h) - 18px - var(--cap-stack-h) - 16px));
+}
+
 .capability-wrapper {
   display: grid;
   grid-template-columns: 1fr;
@@ -268,7 +273,8 @@ onBeforeUnmount(() => {
   flex-direction: column;
   justify-content: space-between;
   border-radius: 16px;
-  min-height: 360px;
+  height: var(--cap-media-h);
+  min-height: var(--cap-media-h);
   padding: 36px 32px 24px;
   background-color: #0e386d;
 }
@@ -332,17 +338,32 @@ onBeforeUnmount(() => {
 }
 
 .capability-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  position: relative;
+  height: var(--cap-stack-h);
+  overflow: hidden;
+  border-radius: 16px;
 }
 
 .capability-detail-card {
+  position: absolute;
+  inset: 0;
+  height: 100%;
   background-color: #f7f8fa;
   border-radius: 16px;
-  padding: 32px 28px;
+  padding: 24px 20px;
   border: 1px solid #eef2f6;
   box-shadow: 0 -10px 28px rgba(7, 29, 47, 0.05);
+  overflow-y: auto;
+  transform: translate3d(0, 104%, 0) scale(0.86);
+  opacity: 0.45;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.capability-detail-card:first-child {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  z-index: 1;
 }
 
 .detail-header {
@@ -413,11 +434,13 @@ onBeforeUnmount(() => {
   .capability-wrapper {
     grid-template-columns: 0.95fr 1.05fr;
     align-items: stretch;
+    gap: 18px;
   }
 
   .capability-media-card {
     height: var(--cap-card-h);
     min-height: var(--cap-card-h);
+    padding: 36px 32px 24px;
   }
 
   .capability-stack {

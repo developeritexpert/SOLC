@@ -29,7 +29,7 @@ const pillars = [
     <!-- Hero Background Layer -->
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/common/industrial-piping-hero.webp"
+        src="/common/industrial-piping-hero.avif"
         alt=""
         class="hero-bg-img"
       >

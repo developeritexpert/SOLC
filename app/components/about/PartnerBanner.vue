@@ -3,7 +3,7 @@
     <div class="container">
       <div class="partner-card">
         <img
-          src="/aboutus_page/partner-banner-offshore.png"
+          src="/aboutus_page/partner-banner-offshore.avif"
           alt="Illuminated industrial offshore facility at dusk"
           class="partner-bg-img"
         >

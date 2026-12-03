@@ -13,7 +13,7 @@ const solutions: SolutionCard[] = [
     title: 'Construction',
     description:
       "As a full-service industrial construction company with a handpicked top-tier workforce, we're built from the ground up to exceed your expectations in civil and mechanical construction.",
-    image: '/common/construction-plant-towers.webp',
+    image: '/common/construction-plant-towers.avif',
     alt: 'Industrial construction facility and process towers',
   },
   {
@@ -21,7 +21,7 @@ const solutions: SolutionCard[] = [
     title: 'Maintenance',
     description:
       'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/home_page/maintenance-technician.webp',
+    image: '/home_page/maintenance-technician.avif',
     alt: 'Craft technician performing industrial equipment maintenance',
   },
   {
@@ -29,7 +29,7 @@ const solutions: SolutionCard[] = [
     title: 'Decommissioning',
     description:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/decommissioning-complex.webp',
+    image: '/common/decommissioning-complex.avif',
     alt: 'Large-scale industrial chemical complex aerial view',
   },
 ]

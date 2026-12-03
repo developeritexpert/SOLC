@@ -18,7 +18,7 @@
 
         <div class="owners-badge" aria-hidden="true">
           <img
-            src="/home_page/owners-badge-ring.png"
+            src="/home_page/owners-badge-ring.avif"
             alt=""
             class="owners-badge-bg"
           >
@@ -56,7 +56,7 @@
 
         <div class="owners-media">
           <img
-            src="/home_page/reindustrialization-plant.webp"
+            src="/home_page/reindustrialization-plant.avif"
             alt="SOLC Leadership"
             class="owners-portrait"
           >

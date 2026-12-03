@@ -2,7 +2,7 @@
   <section class="contact-hero" aria-labelledby="contact-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/contact_page/contact-hero-bg.png"
+        src="/contact_page/contact-hero-bg.avif"
         alt=""
         class="hero-bg-img"
       >

@@ -38,7 +38,7 @@
 
       <div class="owners-feature-media">
         <img
-          src="/aboutus_page/owners-field-leadership.png"
+          src="/aboutus_page/owners-field-leadership.avif"
           alt="SOLC field engineers reviewing plans on site"
           class="owners-feature-img"
         >

@@ -11,7 +11,7 @@
       <div class="future-grid">
         <div class="future-media">
           <img
-            src="/TEC/tec-aerial-array.png"
+            src="/TEC/tec-aerial-array.avif"
             alt="Aerial view of Tonopah Energy Center concentric heliostat mirror array"
             class="future-img"
             loading="lazy"

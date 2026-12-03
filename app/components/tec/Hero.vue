@@ -2,7 +2,7 @@
   <section class="tec-hero" aria-labelledby="tec-hero-heading">
     <div class="hero-bg" aria-hidden="true">
       <img
-        src="/TEC/tec-hero-bg.png"
+        src="/TEC/tec-hero-bg.avif"
         alt=""
         class="hero-bg-img"
       >

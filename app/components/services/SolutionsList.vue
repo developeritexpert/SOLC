@@ -36,7 +36,7 @@ const disciplines: ServiceDiscipline[] = [
       'Civil Crafts & Surveying Services',
       'Heavy Lifting & Rigging',
     ],
-    image: '/common/construction-plant-towers.webp',
+    image: '/common/construction-plant-towers.avif',
     alt: 'Industrial construction plant towers and pipe racks',
   },
   {
@@ -44,7 +44,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Maintenance',
     summary:
       'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/service_page/maintenance-rooftop-ductwork.jpg',
+    image: '/service_page/maintenance-rooftop-ductwork.avif',
     alt: 'Industrial rooftop mechanical ductwork and maintenance equipment',
   },
   {
@@ -52,7 +52,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Decommissioning',
     summary:
       "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/decommissioning-complex.webp',
+    image: '/common/decommissioning-complex.avif',
     alt: 'Industrial facility complex during decommissioning scope',
   },
   {
@@ -61,7 +61,7 @@ const disciplines: ServiceDiscipline[] = [
     summary: 'Building the electric infrastructure that powers modern life',
     secondaryText:
       'SOLC has the expertise and capabilities to design and implement end-to-end solutions for the electric power sector.',
-    image: '/common/industrial-piping-hero.webp',
+    image: '/common/industrial-piping-hero.avif',
     alt: 'Industrial power and process piping infrastructure',
   },
   {
@@ -69,7 +69,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Underground Utility',
     summary:
       'Full-scope trenching, directional boring, duct banks, and subsurface piping installed safely beneath active industrial sites and congested corridors.',
-    image: '/common/safety-piping-manifold.webp',
+    image: '/common/safety-piping-manifold.avif',
     alt: 'Industrial underground utility and process piping manifold',
   },
   {
@@ -77,7 +77,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Renewables',
     summary:
       'Self-performed structural, mechanical, and balance-of-plant construction for utility-scale solar, CSP restoration, turbine systems, and bridge power.',
-    image: '/common/project-tennessee-plant.webp',
+    image: '/common/project-tennessee-plant.avif',
     alt: 'Industrial power and renewable energy generation structures',
   },
   {
@@ -85,7 +85,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Broadband',
     summary:
       'High-capacity fiber backbone construction, conduit placement, and data-campus connectivity engineered for hyperscale and regional network schedules.',
-    image: '/common/project-nevada-plant.webp',
+    image: '/common/project-nevada-plant.avif',
     alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
   },
   {
@@ -93,7 +93,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Specialty',
     summary:
       'Rapid-response specialty fabrication, exotic alloy welding, and precision field execution for high-consequence scopes that demand code compliance.',
-    image: '/common/excellence-safety-engineers.webp',
+    image: '/common/excellence-safety-engineers.avif',
     alt: 'SOLC specialty craft engineers inspecting plant equipment',
   },
   {
@@ -101,7 +101,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Utility Performance Solutions',
     summary:
       'System upgrades, reliability engineering, and field optimization designed to cut downtime, lower operating losses, and extend critical asset life.',
-    image: '/common/results-banner-bg.webp',
+    image: '/common/results-banner-bg.avif',
     alt: 'High-efficiency industrial facility operations and utility systems',
   },
   {
@@ -109,7 +109,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Engineering',
     summary:
       'Constructability-first civil, structural, and mechanical engineering integrated directly with our self-perform craft teams from design through handoff.',
-    image: '/service_page/services-hero-bg.webp',
+    image: '/service_page/services-hero-bg.avif',
     alt: 'Engineered steel structures and piping systems in the field',
   },
   {
@@ -117,7 +117,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Concrete Solutions',
     summary:
       'Heavy industrial civil construction from deep mat foundations and equipment pads to structural slabs built on compressed project schedules.',
-    image: '/common/project-texas-plant.webp',
+    image: '/common/project-texas-plant.avif',
     alt: 'Large-scale industrial site foundations and civil concrete works',
   },
 ]
