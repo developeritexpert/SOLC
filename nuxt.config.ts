@@ -6,10 +6,10 @@ export default defineNuxtConfig({
   vite: {
     server: {
       allowedHosts: [
-        'clothing-negate-fantastic.ngrok-free.dev',
         '.ngrok-free.dev',
         '.ngrok-free.app',
         '.ngrok.io',
+        '.solc--webp'
       ],
     },
   },

@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
     <!-- Full-Screen Mobile Navigation Drawer -->
     <Transition name="mobile-drawer">
       <nav v-if="isMobileMenuOpen" id="mobile-navigation" class="mobile-nav" aria-label="Mobile Primary">
-        <div class="container mobile-nav-inner">
+        <div class="container-fluid mobile-nav-inner">
           <div class="mobile-drawer-top">
             <NuxtLink to="/" class="brand-logo" aria-label="Sons of Liberty Construction Home"
               @click="isMobileMenuOpen = false">
@@ -231,6 +231,12 @@ onBeforeUnmount(() => {
   padding: 4px;
   border: 0;
   background: transparent;
+  transition: opacity 0.18s ease;
+}
+
+.mobile-toggle.is-open {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .burger-line {
@@ -239,20 +245,10 @@ onBeforeUnmount(() => {
   height: 1.8px;
   border-radius: 9999px;
   background-color: var(--color-white);
-  transition: transform 0.2s ease, width 0.2s ease;
 }
 
 .burger-line-short {
   width: 15px;
-}
-
-.mobile-toggle.is-open .burger-line:nth-child(1) {
-  transform: translateY(3.9px) rotate(45deg);
-}
-
-.mobile-toggle.is-open .burger-line:nth-child(2) {
-  width: 24px;
-  transform: translateY(-3.9px) rotate(-45deg);
 }
 
 .mobile-nav {
@@ -411,13 +407,25 @@ onBeforeUnmount(() => {
 
 .mobile-drawer-enter-active,
 .mobile-drawer-leave-active {
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transition: opacity 0.22s ease;
+}
+
+.mobile-drawer-enter-active .mobile-nav-list,
+.mobile-drawer-enter-active .mobile-meta-list,
+.mobile-drawer-enter-active .mobile-drawer-footer {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
 }
 
 .mobile-drawer-enter-from,
 .mobile-drawer-leave-to {
   opacity: 0;
-  transform: translateY(-8px);
+}
+
+.mobile-drawer-enter-from .mobile-nav-list,
+.mobile-drawer-enter-from .mobile-meta-list,
+.mobile-drawer-enter-from .mobile-drawer-footer {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 .mobile-cta {
