@@ -43,11 +43,7 @@ const steps = [
       </header>
 
       <div class="tech-grid">
-        <article
-          v-for="step in steps"
-          :key="step.number"
-          class="tech-card"
-        >
+        <article v-for="step in steps" :key="step.number" class="tech-card">
           <span class="step-number">{{ step.number }}</span>
           <h3 class="step-title">{{ step.title }}</h3>
           <p class="step-description">{{ step.description }}</p>
@@ -116,7 +112,7 @@ const steps = [
 }
 
 .step-title {
-  color: var(--color-navy-900);
+  color: #000;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 400;

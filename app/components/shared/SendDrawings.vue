@@ -12,14 +12,9 @@ function handleSubmit() {
 <template>
   <section id="send-drawings" class="drawings-section" aria-labelledby="send-drawings-heading">
     <!-- Subtle left-side geometric pattern from Figma -->
-    <img
-      src="/common/drawings-card-pattern.png"
-      alt=""
-      aria-hidden="true"
-      class="drawings-pattern"
-    >
+    <img src="/common/drawings-card-pattern.png" alt="" aria-hidden="true" class="drawings-pattern">
 
-    <div class="container drawings-inner">
+    <div class="container drawings-inner" data-aos="fade-up" data-aos-duration="800">
       <div class="drawings-header">
         <h2 id="send-drawings-heading" class="drawings-title">
           Send Us The<br>
@@ -38,37 +33,18 @@ function handleSubmit() {
       <form class="drawings-form" @submit.prevent="handleSubmit">
         <div class="form-line">
           <label for="drawings-email" class="form-phrase">Hi, my email is</label>
-          <input
-            id="drawings-email"
-            v-model="email"
-            type="email"
-            required
-            placeholder="your@email"
-            class="inline-input email-input"
-          >
+          <input id="drawings-email" v-model="email" type="email" required placeholder="your@email"
+            class="inline-input email-input">
           <label for="drawings-project" class="form-phrase">I'm writing about</label>
         </div>
 
         <div class="form-line form-line-bottom">
-          <input
-            id="drawings-project"
-            v-model="project"
-            type="text"
-            required
-            placeholder="Your Project"
-            class="inline-input project-input"
-          >
+          <input id="drawings-project" v-model="project" type="text" required placeholder="Your Project"
+            class="inline-input project-input">
 
           <button type="submit" class="submit-btn">
             <span>Submit</span>
-            <img
-              src="/common/send-arrow.svg"
-              alt=""
-              aria-hidden="true"
-              class="submit-icon"
-              width="16"
-              height="14"
-            >
+            <img src="/common/send-arrow.svg" alt="" aria-hidden="true" class="submit-icon" width="16" height="14">
           </button>
         </div>
 
@@ -312,12 +288,12 @@ function handleSubmit() {
   }
 
   .drawings-title {
-    font-size: 66px;
+    font-size: 80px;
   }
 
   .drawings-copy {
     max-width: 480px;
-    font-size: 17px;
+    font-size: 24px;
   }
 
   .drawings-form {

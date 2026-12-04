@@ -512,7 +512,7 @@ onBeforeUnmount(() => {
   }
 
   .section-heading {
-    font-size: 56px;
+    font-size: 70px;
     margin-bottom: 56px;
   }
 
@@ -532,11 +532,11 @@ onBeforeUnmount(() => {
   }
 
   .slide-title {
-    font-size: 24px;
+    font-size: 30px;
   }
 
   .slide-meta {
-    font-size: 14.5px;
+    font-size: 20px;
     gap: 10px;
   }
 }

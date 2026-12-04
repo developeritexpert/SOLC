@@ -306,7 +306,7 @@ onBeforeUnmount(() => {
 .card-title {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 400;
   margin-bottom: 0;
   transition: margin-bottom 0.3s ease;
@@ -314,7 +314,7 @@ onBeforeUnmount(() => {
 
 .card-description {
   color: rgba(255, 255, 255, 0.86);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.55;
   max-height: 0;
   opacity: 0;
@@ -493,6 +493,12 @@ onBeforeUnmount(() => {
     width: 560px;
     height: 4px;
     margin-top: 48px;
+  }
+}
+
+@media(max-width:991px) {
+  .solutions-section {
+    padding-top: 0;
   }
 }
 </style>
