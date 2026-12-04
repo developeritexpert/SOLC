@@ -272,7 +272,7 @@ const pillars = [
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--color-red-700);
+  background-color: #113251;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
@@ -534,8 +534,8 @@ const pillars = [
 
   .btn-primary,
   .btn-secondary {
-    padding: 17px 34px;
-    font-size: 15.5px;
+    padding: 20px 37px;
+    font-size: 16px;
   }
 
   .connect-card {
