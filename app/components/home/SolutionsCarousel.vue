@@ -1,4 +1,4 @@
-  <script setup lang="ts">
+<script setup lang="ts">
 interface SolutionCard {
   id: string
   title: string
@@ -34,10 +34,8 @@ const solutions: SolutionCard[] = [
   },
 ]
 
-const sectionRef = ref<HTMLElement | null>(null)
 const scrollerRef = ref<HTMLElement | null>(null)
 
-const enterProgress = ref(0)
 const scrollProgress = ref(0)
 const isDragging = ref(false)
 const activeCardId = ref<string | null>(null)
@@ -49,60 +47,28 @@ let dragStartY = 0
 let dragStartScrollLeft = 0
 let hasDragged = false
 let suppressNextClick = false
-let userOverrodeScroll = false
-
-const headerStyle = computed(() => ({
-  opacity: Math.min(1, 0.75 + enterProgress.value * 0.25),
-  transform: `translate3d(${(1 - enterProgress.value) * 32}px, 0, 0)`,
-}))
-
-const scrollerRevealStyle = computed(() => ({
-  opacity: Math.min(1, 0.75 + enterProgress.value * 0.25),
-  transform: `translate3d(${(1 - enterProgress.value) * 48}px, 0, 0)`,
-}))
 
 function updateProgressBarFromScroller() {
   const el = scrollerRef.value
   if (!el) return
+
   const maxScroll = el.scrollWidth - el.clientWidth
-  scrollProgress.value = maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0
-}
 
-function updateFromPageScroll() {
-  const section = sectionRef.value
-  if (!section) return
-
-  const rect = section.getBoundingClientRect()
-  const vh = window.innerHeight
-
-  // 1. Right-to-left entrance settles cleanly as the section enters view
-  const startY = vh * 1.02
-  const endY = vh * 0.68
-  const enterSpan = Math.max(1, startY - endY)
-  enterProgress.value = Math.min(1, Math.max(0, (startY - rect.top) / enterSpan))
-
-  // 2. Scrub horizontally as the heading travels toward the top of the screen and finish while still framed
-  if (scrollerRef.value && !isDragging.value && !userOverrodeScroll) {
-    const el = scrollerRef.value
-    const maxHorizontal = Math.max(0, el.scrollWidth - el.clientWidth)
-    const scrubStart = Math.round(vh * 0.25)
-    const scrubEnd = -40
-    const scrubSpan = Math.max(1, scrubStart - scrubEnd)
-
-    if (maxHorizontal > 0) {
-      const progress = Math.min(1, Math.max(0, (scrubStart - rect.top) / scrubSpan))
-      el.scrollLeft = progress * maxHorizontal
-      scrollProgress.value = progress
-    }
-  }
+  scrollProgress.value =
+    maxScroll > 0
+      ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll))
+      : 0
 }
 
 function onPointerDown(event: PointerEvent) {
   const el = scrollerRef.value
+
   if (!el || event.button !== 0) return
+
   isPointerDown = true
   hasDragged = false
   pointerId = event.pointerId
+
   dragStartX = event.clientX
   dragStartY = event.clientY
   dragStartScrollLeft = el.scrollLeft
@@ -110,36 +76,46 @@ function onPointerDown(event: PointerEvent) {
 
 function onPointerMove(event: PointerEvent) {
   const el = scrollerRef.value
+
   if (!isPointerDown || !el) return
+
   const deltaX = event.clientX - dragStartX
   const deltaY = event.clientY - dragStartY
 
   if (!hasDragged) {
-    if (Math.abs(deltaX) <= 6 || Math.abs(deltaY) > Math.abs(deltaX)) return
+    if (Math.abs(deltaX) <= 6 || Math.abs(deltaY) > Math.abs(deltaX)) {
+      return
+    }
+
     hasDragged = true
     isDragging.value = true
-    userOverrodeScroll = true
+
     if (!el.hasPointerCapture(pointerId)) {
       el.setPointerCapture(pointerId)
     }
   }
 
   el.scrollLeft = dragStartScrollLeft - deltaX
-  el.scrollLeft = dragStartScrollLeft - deltaX
   updateProgressBarFromScroller()
 }
 
 function onPointerUp(event: PointerEvent) {
   const el = scrollerRef.value
+
   if (!isPointerDown) return
+
   isPointerDown = false
+
   if (hasDragged) {
     suppressNextClick = true
+
     window.setTimeout(() => {
       suppressNextClick = false
     }, 50)
   }
+
   isDragging.value = false
+
   if (el?.hasPointerCapture(event.pointerId)) {
     el.releasePointerCapture(event.pointerId)
   }
@@ -147,42 +123,27 @@ function onPointerUp(event: PointerEvent) {
 
 function onCardClick(id: string) {
   if (suppressNextClick) return
+
   activeCardId.value = activeCardId.value === id ? null : id
 }
 
-let rafId = 0
-function onPageScrollOrResize() {
-  userOverrodeScroll = false
-  if (rafId) return
-  rafId = window.requestAnimationFrame(() => {
-    rafId = 0
-    updateFromPageScroll()
-  })
-}
-
 onMounted(() => {
-  updateFromPageScroll()
   updateProgressBarFromScroller()
-  window.addEventListener('scroll', onPageScrollOrResize, { passive: true })
-  window.addEventListener('resize', onPageScrollOrResize, { passive: true })
+
+  window.addEventListener('resize', updateProgressBarFromScroller, {
+    passive: true,
+  })
 })
 
 onBeforeUnmount(() => {
-  if (rafId) window.cancelAnimationFrame(rafId)
-  window.removeEventListener('scroll', onPageScrollOrResize)
-  window.removeEventListener('resize', onPageScrollOrResize)
+  window.removeEventListener('resize', updateProgressBarFromScroller)
 })
 </script>
 
 <template>
-  <section
-    id="solutions"
-    ref="sectionRef"
-    class="solutions-section"
-    aria-labelledby="solutions-heading"
-  >
-    <div class="container">
-      <div class="solutions-header" :style="headerStyle">
+  <section id="solutions" class="solutions-section" aria-labelledby="solutions-heading">
+    <div class="container" data-aos="fade-up" data-aos-duration="800">
+      <div class="solutions-header">
         <h2 id="solutions-heading" class="solutions-title">
           Solutions We<br>
           Provide
@@ -196,52 +157,35 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div
-      ref="scrollerRef"
-      class="solutions-scroller"
-      :class="{ 'is-dragging': isDragging }"
-      :style="scrollerRevealStyle"
-      role="region"
-      aria-label="Solutions carousel"
-      tabindex="0"
-      @scroll.passive="updateProgressBarFromScroller"
-      @pointerdown="onPointerDown"
-      @pointermove="onPointerMove"
-      @pointerup="onPointerUp"
-      @pointercancel="onPointerUp"
-    >
-      <div class="solutions-track">
-        <article
-          v-for="item in solutions"
-          :key="item.id"
-          class="solution-card"
-          :class="{ 'is-active': activeCardId === item.id }"
-          @click="onCardClick(item.id)"
-        >
-          <img
-            :src="item.image"
-            :alt="item.alt"
-            draggable="false"
-            class="card-img"
-          >
-          <div class="card-overlay" aria-hidden="true" />
-          <div class="card-content">
-            <h3 class="card-title">{{ item.title }}</h3>
-            <p class="card-description">{{ item.description }}</p>
-          </div>
-        </article>
+    <div class="btm-slider" data-aos="fade-up" data-aos-duration="800">
+      <div ref="scrollerRef" class="solutions-scroller" :class="{ 'is-dragging': isDragging }" role="region"
+        aria-label="Solutions carousel" tabindex="0" @scroll.passive="updateProgressBarFromScroller"
+        @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp">
+        <div class="solutions-track">
+          <article v-for="item in solutions" :key="item.id" class="solution-card"
+            :class="{ 'is-active': activeCardId === item.id }" @click="onCardClick(item.id)">
+            <img :src="item.image" :alt="item.alt" draggable="false" class="card-img">
+
+            <div class="card-overlay" aria-hidden="true" />
+
+            <div class="card-content">
+              <h3 class="card-title">{{ item.title }}</h3>
+
+              <p class="card-description">
+                {{ item.description }}
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="progress-track" aria-hidden="true">
+          <span class="progress-fill" :style="{ transform: `translateX(${scrollProgress * 200}%)` }" />
+        </div>
       </div>
     </div>
 
-    <div class="container">
-      <!-- Progress Indicator Track -->
-      <div class="progress-track" :style="{ opacity: enterProgress }" aria-hidden="true">
-        <span
-          class="progress-fill"
-          :style="{ transform: `translateX(${scrollProgress * 200}%)` }"
-        />
-      </div>
-    </div>
   </section>
 </template>
 
@@ -258,7 +202,6 @@ onBeforeUnmount(() => {
   gap: 20px;
   justify-content: space-between;
   margin-bottom: 40px;
-  will-change: transform, opacity;
 }
 
 .solutions-title {
@@ -276,7 +219,7 @@ onBeforeUnmount(() => {
   line-height: 1.65;
 }
 
-/* Full-bleed horizontal scroller aligned with .container left edge */
+/* Horizontal scroller */
 .solutions-scroller {
   width: 100%;
   overflow-x: auto;
@@ -290,7 +233,6 @@ onBeforeUnmount(() => {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
   outline: none;
-  will-change: transform, opacity;
 }
 
 .solutions-scroller:focus {
@@ -338,21 +280,17 @@ onBeforeUnmount(() => {
 .card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0) 35%,
-    rgba(0, 0, 0, 0.85) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0) 35%,
+      rgba(0, 0, 0, 0.85) 100%);
   transition: background 0.3s ease;
 }
 
 .solution-card:hover .card-overlay,
 .solution-card.is-active .card-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.12) 15%,
-    rgba(0, 0, 0, 0.92) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.12) 15%,
+      rgba(0, 0, 0, 0.92) 100%);
 }
 
 .card-content {
@@ -404,6 +342,7 @@ onBeforeUnmount(() => {
   }
 }
 
+/* Progress indicator */
 .progress-track {
   position: relative;
   width: min(100%, 380px);
@@ -466,7 +405,7 @@ onBeforeUnmount(() => {
 
   .solutions-intro {
     max-width: 560px;
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .solutions-scroller {

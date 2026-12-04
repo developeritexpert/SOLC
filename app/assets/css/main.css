@@ -67,6 +67,26 @@ button {
   padding-inline: 24px;
 }
 
+.container-fluid {
+  padding-inline: 80px;
+}
+
+/* Lenis smooth scroll */
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Hide scrollbar */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
 @media (min-width: 1024px) {
   .container {
     padding-inline: 48px;

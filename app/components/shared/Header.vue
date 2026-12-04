@@ -32,27 +32,18 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container-fluid header-inner">
       <!-- Brand Logo -->
       <NuxtLink to="/" class="brand-logo" aria-label="Sons of Liberty Construction Home">
-        <img
-          src="/common/solc-logo.png"
-          alt="Sons of Liberty Construction"
-          class="brand-logo-img"
-          width="60"
-          height="55"
-        >
+        <img src="/common/solc-logo.png" alt="Sons of Liberty Construction" class="brand-logo-img" width="60"
+          height="55">
       </NuxtLink>
 
       <!-- Desktop Navigation -->
       <nav class="desktop-nav" aria-label="Primary">
         <ul class="nav-list">
           <li v-for="item in navLinks" :key="item.to" class="nav-item">
-            <NuxtLink
-              :to="item.to"
-              class="nav-link"
-              :class="{ 'is-active': route.path === item.to }"
-            >
+            <NuxtLink :to="item.to" class="nav-link" :class="{ 'is-active': route.path === item.to }">
               <span>{{ item.label }}</span>
               <span v-if="route.path === item.to" class="active-dot" aria-hidden="true" />
             </NuxtLink>
@@ -66,15 +57,9 @@ onBeforeUnmount(() => {
           Get In Touch
         </NuxtLink>
 
-        <button
-          type="button"
-          class="mobile-toggle"
-          :class="{ 'is-open': isMobileMenuOpen }"
-          :aria-expanded="isMobileMenuOpen"
-          aria-controls="mobile-navigation"
-          aria-label="Toggle navigation menu"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
-        >
+        <button type="button" class="mobile-toggle" :class="{ 'is-open': isMobileMenuOpen }"
+          :aria-expanded="isMobileMenuOpen" aria-controls="mobile-navigation" aria-label="Toggle navigation menu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen">
           <span class="burger-line" />
           <span class="burger-line burger-line-short" />
         </button>
@@ -82,35 +67,17 @@ onBeforeUnmount(() => {
     </div>
     <!-- Full-Screen Mobile Navigation Drawer -->
     <Transition name="mobile-drawer">
-      <nav
-        v-if="isMobileMenuOpen"
-        id="mobile-navigation"
-        class="mobile-nav"
-        aria-label="Mobile Primary"
-      >
+      <nav v-if="isMobileMenuOpen" id="mobile-navigation" class="mobile-nav" aria-label="Mobile Primary">
         <div class="container mobile-nav-inner">
           <div class="mobile-drawer-top">
-            <NuxtLink
-              to="/"
-              class="brand-logo"
-              aria-label="Sons of Liberty Construction Home"
-              @click="isMobileMenuOpen = false"
-            >
-              <img
-                src="/common/solc-logo.png"
-                alt="Sons of Liberty Construction"
-                class="brand-logo-img"
-                width="60"
-                height="55"
-              >
+            <NuxtLink to="/" class="brand-logo" aria-label="Sons of Liberty Construction Home"
+              @click="isMobileMenuOpen = false">
+              <img src="/common/solc-logo.png" alt="Sons of Liberty Construction" class="brand-logo-img" width="60"
+                height="55">
             </NuxtLink>
 
-            <button
-              type="button"
-              class="mobile-close-btn"
-              aria-label="Close navigation menu"
-              @click="isMobileMenuOpen = false"
-            >
+            <button type="button" class="mobile-close-btn" aria-label="Close navigation menu"
+              @click="isMobileMenuOpen = false">
               <span class="close-line" />
               <span class="close-line" />
             </button>
@@ -118,12 +85,8 @@ onBeforeUnmount(() => {
 
           <ul class="mobile-nav-list">
             <li v-for="item in navLinks" :key="item.to">
-              <NuxtLink
-                :to="item.to"
-                class="mobile-nav-link"
-                :class="{ 'is-active': route.path === item.to }"
-                @click="isMobileMenuOpen = false"
-              >
+              <NuxtLink :to="item.to" class="mobile-nav-link" :class="{ 'is-active': route.path === item.to }"
+                @click="isMobileMenuOpen = false">
                 <span>{{ item.label }}</span>
                 <span v-if="route.path === item.to" class="mobile-active-dot" aria-hidden="true" />
               </NuxtLink>
@@ -143,31 +106,17 @@ onBeforeUnmount(() => {
               <span class="mobile-meta-link">1337 W 43rd St., Unit #1182, Houston, TX</span>
             </li>
             <li>
-              <NuxtLink
-                to="/privacy-policy"
-                class="mobile-meta-link"
-                @click="isMobileMenuOpen = false"
-              >
+              <NuxtLink to="/privacy-policy" class="mobile-meta-link" @click="isMobileMenuOpen = false">
                 Privacy Policy
               </NuxtLink>
             </li>
           </ul>
 
           <div class="mobile-drawer-footer">
-            <NuxtLink
-              to="/contact-us"
-              class="mobile-touch-cta"
-              @click="isMobileMenuOpen = false"
-            >
+            <NuxtLink to="/contact-us" class="mobile-touch-cta" @click="isMobileMenuOpen = false">
               <span class="mobile-touch-label">Get in touch</span>
               <span class="mobile-touch-circle" aria-hidden="true">
-                <img
-                  src="/common/send-arrow.svg"
-                  alt=""
-                  class="mobile-touch-arrow"
-                  width="15"
-                  height="14"
-                >
+                <img src="/common/send-arrow.svg" alt="" class="mobile-touch-arrow" width="15" height="14">
               </span>
             </NuxtLink>
           </div>
@@ -476,6 +425,27 @@ onBeforeUnmount(() => {
   align-self: flex-start;
 }
 
+.nav-item {
+  position: relative;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  background-color: #FF0000;
+  height: 1px;
+  width: 60%;
+  left: 0;
+  bottom: -8px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: .3s all;
+}
+
+.nav-item:hover::after {
+  transform: scaleX(1);
+}
+
 @media (min-width: 768px) {
   .brand-logo-img {
     width: 60px;
@@ -507,7 +477,7 @@ onBeforeUnmount(() => {
   }
 
   .brand-logo-img {
-    width: 72px;
+    width: 130px;
   }
 
   .desktop-nav {
@@ -560,5 +530,6 @@ onBeforeUnmount(() => {
     border-radius: 8px;
     font-size: 17.5px;
   }
+
 }
 </style>

@@ -1,37 +1,24 @@
 <template>
-  <section id="owners" class="owners-section" aria-labelledby="owners-heading">
+  <section id="owners" class="owners-section overflow-hidden" aria-labelledby="owners-heading">
     <!-- Decorative curved swirl graphic -->
-    <img
-      src="/common/owners-swirl-watermark.png"
-      alt=""
-      aria-hidden="true"
-      class="owners-watermark"
-    >
+    <img src="/common/owners-swirl-watermark.png" alt="" aria-hidden="true" class="owners-watermark">
 
     <div class="container owners-inner">
       <!-- Top Row: Heading left, Circular SOLC Badge right -->
-      <div class="owners-header-row">
+      <div class="owners-header-row" data-aos="fade-up" data-aos-duration="800">
         <h2 id="owners-heading" class="owners-title">
           Owners Run Your<br>
           Work.
         </h2>
 
         <div class="owners-badge" aria-hidden="true">
-          <img
-            src="/home_page/owners-badge-ring.avif"
-            alt=""
-            class="owners-badge-bg"
-          >
-          <img
-            src="/common/solc-logo.png"
-            alt="Sons of Liberty Construction emblem"
-            class="owners-emblem"
-          >
+          <img src="/home_page/owners-badge-ring.avif" alt="" class="owners-badge-bg">
+          <img src="/common/solc-logo.png" alt="Sons of Liberty Construction emblem" class="owners-emblem">
         </div>
       </div>
 
       <!-- Bottom Row: Copy + CTA left, Portrait right -->
-      <div class="owners-grid">
+      <div class="owners-grid" data-aos="fade-up" data-aos-duration="800">
         <div class="owners-copy">
           <div class="owners-divider" aria-hidden="true" />
 
@@ -55,11 +42,7 @@
         </div>
 
         <div class="owners-media">
-          <img
-            src="/home_page/reindustrialization-plant.avif"
-            alt="SOLC Leadership"
-            class="owners-portrait"
-          >
+          <img src="/home_page/reindustrialization-plant.avif" alt="SOLC Leadership" class="owners-portrait">
         </div>
       </div>
     </div>

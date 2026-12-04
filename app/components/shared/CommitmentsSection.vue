@@ -1,10 +1,10 @@
 <template>
-  <section class="commitments-section" aria-label="Our Commitments">
+  <section class="commitments-section overflow-hidden" aria-label="Our Commitments">
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
     <div class="container commitments-grid">
       <!-- Left Column: Safety Copy on top + Vertical Piping Image below -->
-      <div class="commitment-col">
+      <div class="commitment-col" data-aos="fade-right" data-aos-duration="800">
         <div class="commitment-copy">
           <h2 class="commitment-title">
             Our Commitment To<br>
@@ -18,20 +18,14 @@
           </p>
         </div>
 
-        <img
-          src="/common/safety-piping-manifold.avif"
-          alt="Stainless steel industrial piping manifold"
-          class="commitment-img"
-        >
+        <img src="/common/safety-piping-manifold.avif" alt="Stainless steel industrial piping manifold"
+          class="commitment-img">
       </div>
 
       <!-- Right Column: Workers Image on top + Excellence Copy below -->
-      <div class="commitment-col commitment-col-right">
-        <img
-          src="/common/excellence-safety-engineers.avif"
-          alt="SOLC safety engineers reviewing facility equipment"
-          class="commitment-img"
-        >
+      <div class="commitment-col commitment-col-right" data-aos="fade-left" data-aos-duration="800">
+        <img src="/common/excellence-safety-engineers.avif" alt="SOLC safety engineers reviewing facility equipment"
+          class="commitment-img">
 
         <div class="commitment-copy commitment-copy-bottom">
           <h2 class="commitment-title">

@@ -1,13 +1,69 @@
+
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+
+const statementRef = ref<HTMLElement | null>(null)
+
+let ctx: gsap.Context | undefined
+let split: SplitText | undefined
+
+onMounted(() => {
+  gsap.registerPlugin(ScrollTrigger, SplitText)
+
+  ctx = gsap.context(() => {
+    if (!statementRef.value) return
+
+    split = SplitText.create(statementRef.value, {
+      type: 'words',
+      wordsClass: 'statement-word',
+    })
+
+    gsap.fromTo(
+      split.words,
+      {
+        color: '#C7C7C7',
+      },
+      {
+        color: '#000000',
+        stagger: 0.08,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: statementRef.value,
+          start: 'top 85%',
+          end: 'bottom 45%',
+          scrub: 1,
+        },
+      }
+    )
+  })
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+  split?.revert()
+})
+</script>
+
 <template>
-  <section class="accountability-section" aria-labelledby="accountability-intro-heading">
+  <section
+    class="accountability-section"
+    aria-labelledby="accountability-intro-heading"
+  >
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
-    <div class="container accountability-inner">
+    <div
+      class="container accountability-inner"
+      data-aos="fade-up"
+      data-aos-duration="800"
+    >
       <p id="accountability-intro-heading" class="eyebrow">
         One Contract. One Accountability Chain.
       </p>
 
-      <p class="statement">
+      <p ref="statementRef" class="statement">
         Most industrial schedules die in the hand-offs: the steel sub waiting on
         the civil sub, the pipe crew waiting on both, three companies pointing at
         each other. We took the hand-offs out. SOLC crews pour the foundations,
@@ -60,7 +116,7 @@
 }
 
 .statement {
-  color: var(--color-text-dark);
+  color: #C7C7C7;
   font-size: clamp(1.15rem, 2.15vw, 1.5rem);
   font-weight: 400;
   line-height: 1.5;
@@ -79,11 +135,26 @@
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  transition: background-color 0.2s ease;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s ease;
 }
 
-.cta-btn:hover {
+.cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-color: var(--color-red-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  z-index: -1;
+}
+
+.cta-btn:hover::before {
+  transform: scaleX(1);
 }
 
 @media (min-width: 1600px) {

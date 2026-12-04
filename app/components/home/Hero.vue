@@ -1,4 +1,53 @@
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+const heroSection = ref<HTMLElement | null>(null)
+const heroBg = ref<HTMLDivElement | null>(null)
+
+let ctx: gsap.Context | undefined
+let isUnmounted = false
+
+onMounted(async () => {
+  gsap.registerPlugin(ScrollTrigger)
+
+  await nextTick()
+
+  if (isUnmounted || !heroSection.value || !heroBg.value) return
+
+  ctx = gsap.context(() => {
+    gsap.fromTo(
+      heroBg.value,
+      {
+        scale: 1,
+      },
+      {
+        scale: 1.3,
+        ease: 'none',
+        force3D: true,
+        scrollTrigger: {
+          trigger: heroSection.value,
+          start: 'top top',
+          end: 'bottom 25%',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      },
+    )
+  }, heroSection.value)
+
+  ScrollTrigger.refresh()
+  document.fonts?.ready.then(() => {
+    if (!isUnmounted) ScrollTrigger.refresh()
+  })
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  ctx?.revert()
+})
+
 const pillars = [
   {
     id: 'service-excellence',
@@ -25,21 +74,17 @@ const pillars = [
 </script>
 
 <template>
-  <section class="hero-section" aria-labelledby="home-hero-heading">
+  <section ref="heroSection" class="hero-section" aria-labelledby="home-hero-heading">
     <!-- Hero Background Layer -->
-    <div class="hero-bg" aria-hidden="true">
-      <img
-        src="/common/industrial-piping-hero.avif"
-        alt=""
-        class="hero-bg-img"
-      >
+    <div ref="heroBg" class="hero-bg" aria-hidden="true">
+      <img src="/common/industrial-piping-hero.avif" alt="" class="hero-bg-img">
       <div class="hero-bg-overlay" />
     </div>
 
     <div class="container hero-container">
       <!-- Top Two-Column Hero Content -->
       <div class="hero-main">
-        <div class="hero-copy">
+        <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
           <div class="hero-badge">
             <span>INDUSTRIAL GENERAL CONTRACTOR</span>
             <span class="badge-dot" aria-hidden="true">•</span>
@@ -71,28 +116,16 @@ const pillars = [
 
           <ul class="connect-list">
             <li class="connect-item">
-              <img
-                src="/home_page/connect-location.svg"
-                alt=""
-                aria-hidden="true"
-                class="connect-icon"
-                width="16"
-                height="24"
-              >
+              <img src="/home_page/connect-location.svg" alt="" aria-hidden="true" class="connect-icon" width="16"
+                height="24">
               <span class="connect-text">
                 1337 W 43rd St., Unit #1182,<br>
                 Houston, TX 77018
               </span>
             </li>
             <li class="connect-item">
-              <img
-                src="/home_page/connect-phone.svg"
-                alt=""
-                aria-hidden="true"
-                class="connect-icon"
-                width="16"
-                height="16"
-              >
+              <img src="/home_page/connect-phone.svg" alt="" aria-hidden="true" class="connect-icon" width="16"
+                height="16">
               <a href="tel:+19019791563" class="connect-text connect-link">
                 +1 901-979-1563
               </a>
@@ -102,7 +135,7 @@ const pillars = [
       </div>
 
       <!-- Centered Critical Path Statement -->
-      <p class="hero-statement">
+      <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
         We self-perform the steel, piping, civil and fabrication that drive the
         critical path, and we run everything else under one contract. 600+ craft,
         owners on every job, 24/7 when the schedule says so.
@@ -110,11 +143,7 @@ const pillars = [
 
       <!-- Bottom 3-Pillar White Card -->
       <div class="pillars-card">
-        <div
-          v-for="pillar in pillars"
-          :key="pillar.id"
-          class="pillar-item"
-        >
+        <div v-for="pillar in pillars" :key="pillar.id" class="pillar-item" data-aos="zoom-in" data-aos-duration="800">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <img :src="pillar.icon" alt="" class="pillar-icon">
           </div>
@@ -140,6 +169,9 @@ const pillars = [
   inset: 0;
   z-index: 0;
   background-color: var(--color-navy-900);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform;
 }
 
 .hero-bg-img {
@@ -155,12 +187,10 @@ const pillars = [
   inset: 0;
   background:
     linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(7, 29, 47, 0) 34.51%,
       #071d2f 70.45%,
-      #071d2f 100%
-    );
+      #071d2f 100%);
 }
 
 .hero-container {
@@ -214,6 +244,14 @@ const pillars = [
   gap: 10px;
 }
 
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Primary Button */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -226,13 +264,26 @@ const pillars = [
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
-.btn-primary:hover {
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: var(--color-red-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+.btn-primary:hover::before {
+  transform: scaleX(1);
+}
+
+
+/* Secondary Button */
 .btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -248,13 +299,29 @@ const pillars = [
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.3s ease;
+}
+
+.btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.btn-secondary:hover::before {
+  transform: scaleX(1);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--color-navy-900);
+  border-color: var(--color-white);
 }
+
 
 .connect-card {
   width: 100%;
@@ -333,7 +400,7 @@ const pillars = [
   padding: 28px 24px;
 }
 
-.pillar-item + .pillar-item {
+.pillar-item+.pillar-item {
   border-top: 1px solid var(--color-border-light);
 }
 
@@ -353,7 +420,7 @@ const pillars = [
 }
 
 .pillar-title {
-  color: var(--color-navy-900);
+  color: #000;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 400;
@@ -362,7 +429,7 @@ const pillars = [
 
 .pillar-description {
   max-width: 265px;
-  color: var(--color-text-muted);
+  color: #767676;
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -399,7 +466,7 @@ const pillars = [
     padding: 18px 28px;
   }
 
-  .pillar-item + .pillar-item {
+  .pillar-item+.pillar-item {
     border-top: none;
     border-left: 1px solid var(--color-border-light);
   }
@@ -467,13 +534,13 @@ const pillars = [
 
   .btn-primary,
   .btn-secondary {
-    padding: 17px 34px;
-    font-size: 15.5px;
+    padding: 20px 37px;
+    font-size: 16px;
   }
 
   .connect-card {
     max-width: 370px;
-    padding: 40px 34px;
+    padding: 60px;
     border-radius: 22px;
   }
 
@@ -489,7 +556,7 @@ const pillars = [
   .hero-statement {
     max-width: 860px;
     margin: 112px auto 68px;
-    font-size: 24px;
+    font-size: 33px;
   }
 
   .pillars-card {

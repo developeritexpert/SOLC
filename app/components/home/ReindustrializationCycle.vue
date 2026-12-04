@@ -78,22 +78,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    ref="sectionRef"
-    class="cycle-section"
-    aria-labelledby="reindustrialization-heading"
-  >
+  <section ref="sectionRef" class="cycle-section" aria-labelledby="reindustrialization-heading">
     <div class="container">
       <div class="cycle-card">
-        <img
-          src="/home_page/reindustrialization-plant-sky.avif"
-          alt=""
-          aria-hidden="true"
-          class="cycle-bg-img"
-        >
+        <img src="/home_page/reindustrialization-plant-sky.avif" alt="" aria-hidden="true" class="cycle-bg-img">
         <div class="cycle-overlay" aria-hidden="true" />
 
-        <div class="cycle-grid">
+        <div class="cycle-grid" data-aos="zoom-in" data-aos-duration="800">
           <div class="cycle-copy">
             <h2 id="reindustrialization-heading" class="cycle-title">
               The Re-industrialization<br>
@@ -107,21 +98,9 @@ onBeforeUnmount(() => {
             </p>
           </div>
 
-          <div
-            ref="viewportRef"
-            class="sectors-viewport"
-            :class="{ 'is-scrolled': scrollProgress > 0.6 }"
-          >
-            <ul
-              ref="listRef"
-              class="sectors-list"
-              :style="{ transform: `translate3d(0, ${translateY}px, 0)` }"
-            >
-              <li
-                v-for="sector in sectors"
-                :key="sector.title"
-                class="sector-item"
-              >
+          <div ref="viewportRef" class="sectors-viewport" :class="{ 'is-scrolled': scrollProgress > 0.6 }">
+            <ul ref="listRef" class="sectors-list" :style="{ transform: `translate3d(0, ${translateY}px, 0)` }">
+              <li v-for="sector in sectors" :key="sector.title" class="sector-item">
                 <h3 class="sector-title">{{ sector.title }}</h3>
                 <p class="sector-description">{{ sector.description }}</p>
               </li>
@@ -162,18 +141,14 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(2, 28, 58, 0.82) 0%,
       rgba(3, 45, 92, 0.36) 50%,
-      rgba(2, 32, 68, 0.22) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(2, 32, 68, 0.22) 100%),
+    linear-gradient(180deg,
       rgba(2, 24, 52, 0.14) 0%,
       rgba(2, 24, 52, 0.06) 60%,
-      rgba(2, 22, 48, 0.88) 100%
-    );
+      rgba(2, 22, 48, 0.88) 100%);
 }
 
 .cycle-grid {
