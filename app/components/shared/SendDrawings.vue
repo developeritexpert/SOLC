@@ -366,4 +366,24 @@ function handleSubmit() {
     height: 18px;
   }
 }
+
+@media(max-width:575px) {
+  .drawings-title {
+    font-size: 50px;
+  }
+
+  .drawings-copy {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:375px) {
+  .drawings-title {
+    font-size: 30px;
+  }
+
+  .drawings-copy {
+    font-size: 15px;
+  }
+}
 </style>

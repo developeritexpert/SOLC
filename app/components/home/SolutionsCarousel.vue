@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
 
 .solutions-intro {
   max-width: 470px;
-  color: #475569;
+  color: #767676;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -499,6 +499,34 @@ onBeforeUnmount(() => {
 @media(max-width:991px) {
   .solutions-section {
     padding-top: 0;
+  }
+}
+
+@media(max-width:575px) {
+  .solutions-title {
+    font-size: 50px;
+  }
+
+  .solutions-intro {
+    font-size: 17px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .card-description {
+    font-size: 14px;
+  }
+}
+
+@media(max-width:375px) {
+  .solutions-title {
+    font-size: 36px;
+  }
+
+  .solutions-intro {
+    font-size: 15px;
   }
 }
 </style>

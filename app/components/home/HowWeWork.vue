@@ -307,4 +307,33 @@ const steps = [
     font-size: 14px;
   }
 }
+
+@media(max-width:575px) {
+
+  .how-title {
+    font-size: 50px;
+  }
+
+  .how-section {
+    padding-top: 50px;
+  }
+
+  .how-subtitle {
+    font-size: 18px;
+  }
+
+  .step-title {
+    font-size: 22px;
+  }
+}
+
+@media(max-width:375px) {
+  .how-title {
+    font-size: 30px;
+  }
+
+  .how-subtitle {
+    font-size: 16px;
+  }
+}
 </style>

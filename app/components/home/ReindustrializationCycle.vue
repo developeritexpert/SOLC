@@ -386,4 +386,54 @@ onBeforeUnmount(() => {
     font-size: 19px;
   }
 }
+
+@media(max-width:575px) {
+  .cycle-section {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .cycle-title {
+    font-size: 50px;
+  }
+
+  .cycle-description {
+    font-size: 18px;
+  }
+
+  .sectors-list {
+    transform: unset !important;
+  }
+
+  .sector-title {
+    font-size: 30px;
+  }
+
+  .sector-description {
+    font-size: 18px;
+  }
+
+  .sectors-viewport {
+    height: unset;
+    max-height: unset;
+  }
+}
+
+@media(max-width:575px) {
+  .cycle-title {
+    font-size: 30px;
+  }
+
+  .cycle-description {
+    font-size: 15px;
+  }
+
+  .sector-title {
+    font-size: 22px;
+  }
+
+  .sector-description {
+    font-size: 16px;
+  }
+}
 </style>

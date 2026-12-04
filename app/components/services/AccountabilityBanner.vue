@@ -7,7 +7,7 @@
           <span>SONS OF LIBERTY CONSTRUCTION</span>
         </div>
 
-        <div class="banner-grid">
+        <div class="banner-grid" data-aos="fade-up" data-aos-duration="800">
           <div class="banner-left">
             <h2 id="services-accountability-heading" class="banner-heading">
               One Contract. One<br>
@@ -43,7 +43,8 @@
         </div>
 
         <div class="banner-bottom-rule" aria-hidden="true" />
-        <span class="banner-watermark" aria-hidden="true">OPERATING SINCE 2000</span>
+        <span class="banner-watermark" aria-hidden="true" data-aos="fade-right" data-aos-duration="800">OPERATING SINCE
+          2000</span>
       </div>
     </div>
   </section>

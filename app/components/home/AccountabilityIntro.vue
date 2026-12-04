@@ -208,4 +208,26 @@ onUnmounted(() => {
     font-size: 18px;
   }
 }
+
+@media(max-width:575px) {
+  .accountability-section {
+    padding-block: 60px;
+  }
+
+  .eyebrow {
+    font-size: 24px;
+    max-width: 250px;
+    margin-inline: auto;
+  }
+
+  .statement {
+    font-size: 24px;
+  }
+}
+
+@media(max-width:375px) {
+  .statement[data-v-b2054654] {
+    font-size: 18px;
+  }
+}
 </style>
