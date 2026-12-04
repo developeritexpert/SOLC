@@ -351,5 +351,9 @@ const serviceLinks = [
   .legal-links .footer-link {
     font-size: 14px;
   }
+
+  .footer-heading {
+    font-size: 19px;
+  }
 }
 </style>

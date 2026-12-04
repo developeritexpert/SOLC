@@ -1,6 +1,6 @@
 <template>
   <section class="equity-section" aria-label="Leadership accountability">
-    <div class="container equity-inner">
+    <div class="container equity-inner" data-aos="fade-up" data-aos-duration="800">
       <p class="equity-statement">
         Our best managers and sub-principals earn real equity and are paid on
         results. When you call about your schedule, the person who answers owns

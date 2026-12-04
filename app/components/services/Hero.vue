@@ -1,15 +1,11 @@
 <template>
   <section class="services-hero" aria-labelledby="services-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img
-        src="/service_page/services-hero-bg.avif"
-        alt=""
-        class="hero-bg-img"
-      >
+      <img src="/service_page/services-hero-bg.avif" alt="" class="hero-bg-img">
       <div class="hero-overlay" />
     </div>
     <div class="container hero-container">
-      <div class="hero-copy">
+      <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
         <span class="hero-eyebrow">OUR SERVICES</span>
         <h1 id="services-hero-heading" class="hero-title">
           Take The Whole Project,<br>
@@ -17,7 +13,7 @@
           Killing Your Schedule.
         </h1>
       </div>
-      <p class="hero-subcopy">
+      <p class="hero-subcopy" data-aos="fade-up" data-aos-duration="800">
         We hold the prime on ground-up industrial builds and work as a subcontractor
         on steel and piping packages just as readily. Lump sum, GMP, cost-plus,
         design-build, CM at risk, or T&amp;M for outage and surge work.
@@ -63,12 +59,10 @@
   inset: 0;
   background:
     linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(7, 29, 47, 0) 34.51%,
       #071d2f 70.45%,
-      #071d2f 100%
-    );
+      #071d2f 100%);
 }
 
 .hero-container {

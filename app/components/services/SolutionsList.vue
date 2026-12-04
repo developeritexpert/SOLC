@@ -257,25 +257,15 @@ async function toggleItem(index: number) {
         Solutions We Provide
       </h2>
 
-      <div class="disciplines-list">
-        <article
-          v-for="(item, index) in disciplines"
-          :id="item.id"
-          :key="item.number"
-          :ref="(el) => setRowRef(el, index)"
-          class="discipline-row"
-          :class="{
+      <div class="disciplines-list" data-aos="fade-up" data-aos-duration="800">
+        <article v-for="(item, index) in disciplines" :id="item.id" :key="item.number"
+          :ref="(el) => setRowRef(el, index)" class="discipline-row" :class="{
             'is-open': openIndex === index,
             'is-centered': centeredIndex === index,
             'is-faded': item.isFaded && openIndex !== index,
-          }"
-        >
-          <button
-            type="button"
-            class="discipline-trigger"
-            :aria-expanded="openIndex === index"
-            @click="toggleItem(index)"
-          >
+          }">
+          <button type="button" class="discipline-trigger" :aria-expanded="openIndex === index"
+            @click="toggleItem(index)">
             <span class="discipline-num">{{ item.number }}</span>
             <span class="discipline-header-copy">
               <span class="discipline-title">{{ item.title }}</span>
@@ -289,31 +279,15 @@ async function toggleItem(index: number) {
           <div v-if="openIndex === index" class="discipline-body">
             <ul v-if="item.bullets?.length" class="bullets-grid">
               <li v-for="(bullet, bIndex) in item.bullets" :key="`${item.number}-${bIndex}`" class="bullet-item">
-                <img
-                  src="/common/checkmark.svg"
-                  alt=""
-                  aria-hidden="true"
-                  class="check-icon"
-                  width="12"
-                  height="10"
-                >
+                <img src="/common/checkmark.svg" alt="" aria-hidden="true" class="check-icon" width="12" height="10">
                 <span>{{ bullet }}</span>
               </li>
             </ul>
 
-            <img
-              v-if="item.image"
-              :src="item.image"
-              :alt="item.alt || item.title"
-              class="discipline-img"
-            >
+            <img v-if="item.image" :src="item.image" :alt="item.alt || item.title" class="discipline-img">
           </div>
 
-          <div
-            v-if="item.isFaded && openIndex !== index"
-            class="row-fade-overlay"
-            aria-hidden="true"
-          />
+          <div v-if="item.isFaded && openIndex !== index" class="row-fade-overlay" aria-hidden="true" />
         </article>
       </div>
 
