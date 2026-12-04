@@ -2,28 +2,16 @@
   <section class="results-banner-section" aria-label="Reliable Services. Exceptional Results.">
     <div class="container">
       <div class="results-banner-card">
-        <img
-          src="/common/results-banner-bg.avif"
-          alt=""
-          aria-hidden="true"
-          class="banner-bg-img"
-        >
+        <img src="/common/results-banner-bg.avif" alt="" aria-hidden="true" class="banner-bg-img">
         <div class="banner-overlay" aria-hidden="true" />
 
-        <h2 class="banner-title">
+        <h2 class="banner-title" data-aos="fade-up" data-aos-duration="800">
           RELIABLE SERVICES.<br>
           EXCEPTIONAL<br>
           <em>RESULTS.</em>
         </h2>
 
-        <img
-          src="/common/results-sparkle.svg"
-          alt=""
-          aria-hidden="true"
-          class="banner-sparkle"
-          width="48"
-          height="52"
-        >
+        <img src="/common/results-sparkle.svg" alt="" aria-hidden="true" class="banner-sparkle" width="48" height="52">
       </div>
     </div>
   </section>

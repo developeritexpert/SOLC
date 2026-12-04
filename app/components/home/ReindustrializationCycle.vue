@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section ref="sectionRef" class="cycle-section" aria-labelledby="reindustrialization-heading">
-    <div class="container">
+    <div class="container-fluid">
       <div class="cycle-card">
         <img src="/home_page/reindustrialization-plant-sky.avif" alt="" aria-hidden="true" class="cycle-bg-img">
         <div class="cycle-overlay" aria-hidden="true" />

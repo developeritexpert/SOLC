@@ -141,8 +141,15 @@ const pillars = [
         owners on every job, 24/7 when the schedule says so.
       </p>
 
+
+
+
+
+    </div>
+
+    <div class="container-fluid">
       <!-- Bottom 3-Pillar White Card -->
-      <div class="pillars-card">
+      <div class="pillars-card relative" style="background-color: #fff;">
         <div v-for="pillar in pillars" :key="pillar.id" class="pillar-item" data-aos="zoom-in" data-aos-duration="800">
           <div class="pillar-icon-wrap" aria-hidden="true">
             <img :src="pillar.icon" alt="" class="pillar-icon">
@@ -152,6 +159,7 @@ const pillars = [
         </div>
       </div>
     </div>
+
   </section>
 </template>
 
@@ -162,6 +170,10 @@ const pillars = [
   background-color: var(--color-navy-950);
   padding-top: 136px;
   padding-bottom: 40px;
+}
+
+.relative {
+  position: relative;
 }
 
 .hero-bg {
@@ -200,7 +212,7 @@ const pillars = [
 
 .hero-main {
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   gap: 36px;
 }
 
@@ -448,7 +460,7 @@ const pillars = [
   }
 
   .hero-title {
-    font-size: clamp(2.85rem, 5vw, 4.15rem);
+    font-size: clamp(2.65rem, 5vw, 4.15rem);
     line-height: 1.08;
     margin-bottom: 30px;
   }
@@ -666,6 +678,52 @@ const pillars = [
   .pillar-description {
     max-width: 410px;
     font-size: 18px;
+  }
+}
+
+@media(max-width:991px) {
+  .pillar-item {
+    padding: 11px 23px;
+  }
+
+  .pillars-card {
+    padding: 20px;
+  }
+}
+
+@media(max-width:767px) {
+  .hero-main {
+    flex-direction: column;
+  }
+
+  .hero-title {
+    font-size: 50px;
+  }
+}
+
+@media(max-width:575px) {
+  .hero-title {
+    font-size: 60px;
+  }
+}
+
+@media(max-width:767px) {
+  .connect-card {
+    max-width: 100%;
+  }
+
+  .pillars-card {
+    padding-inline: 0;
+  }
+
+  .pillar-item {
+    padding: 20px 23px;
+  }
+}
+
+@media(max-width:575px) {
+  .hero-badge {
+    font-size: 10px;
   }
 }
 </style>

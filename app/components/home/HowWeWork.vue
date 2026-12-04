@@ -87,8 +87,8 @@ const steps = [
 
 .how-subtitle {
   text-align: center;
-  color: var(--color-text-muted);
-  font-size: 14px;
+  color: #000;
+  font-size: 20px;
   letter-spacing: -0.02em;
   margin-bottom: 48px;
 }
@@ -173,17 +173,17 @@ const steps = [
 }
 
 .step-title {
-  color: var(--color-navy-900);
+  color: #000;
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 400;
   letter-spacing: 0.01em;
   margin-bottom: 12px;
 }
 
 .step-description {
-  color: #64748b;
-  font-size: 13.5px;
+  color: #767676;
+  font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.015em;
 }
@@ -232,7 +232,7 @@ const steps = [
   }
 
   .step-description {
-    font-size: 16.5px;
+    font-size: 18px;
   }
 }
 
@@ -279,6 +279,32 @@ const steps = [
 
   .step-description {
     font-size: 20px;
+  }
+}
+
+@media(max-width:1199px) {
+  .step-title {
+    font-size: 20px;
+  }
+
+  .step-description {
+    font-size: 15px;
+  }
+}
+
+@media(max-width:991px) {
+  .how-subtitle {
+    font-size: 16px;
+  }
+
+  .step-card {
+    padding: 20px;
+  }
+}
+
+@media(max-width:767px) {
+  .how-subtitle {
+    font-size: 14px;
   }
 }
 </style>

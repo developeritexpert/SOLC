@@ -93,7 +93,7 @@
 }
 
 .commitment-text {
-  color: #475569;
+  color: #767676;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -186,6 +186,12 @@
 
   .commitment-img {
     border-radius: 22px;
+  }
+}
+
+@media(max-width:767px) {
+  .commitments-section {
+    padding-bottom: 0;
   }
 }
 </style>

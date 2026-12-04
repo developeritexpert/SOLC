@@ -118,3 +118,27 @@ html::-webkit-scrollbar {
     padding-inline: 80px;
   }
 }
+
+@media(max-width:1599px) {
+  .container-fluid {
+    padding-inline: 30px;
+  }
+}
+
+@media(max-width:1023px) {
+  br {
+    display: none;
+  }
+
+  .container-fluid {
+    padding-inline: 24px;
+  }
+}
+
+@media(max-width:575px) {
+
+  .container-fluid,
+  .container {
+    padding-inline: 12px;
+  }
+}

@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import gsap from 'gsap'
@@ -48,17 +47,10 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section
-    class="accountability-section"
-    aria-labelledby="accountability-intro-heading"
-  >
+  <section class="accountability-section" aria-labelledby="accountability-intro-heading">
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
-    <div
-      class="container accountability-inner"
-      data-aos="fade-up"
-      data-aos-duration="800"
-    >
+    <div class="container accountability-inner" data-aos="fade-up" data-aos-duration="800">
       <p id="accountability-intro-heading" class="eyebrow">
         One Contract. One Accountability Chain.
       </p>
@@ -171,7 +163,7 @@ onUnmounted(() => {
   }
 
   .eyebrow {
-    font-size: 20px;
+    font-size: 26px;
     margin-bottom: 22px;
   }
 
@@ -181,8 +173,8 @@ onUnmounted(() => {
   }
 
   .cta-btn {
-    padding: 16px 36px;
-    font-size: 15px;
+    padding: 20px 37px;
+    font-size: 16px;
   }
 }
 
