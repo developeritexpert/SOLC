@@ -272,7 +272,7 @@ const pillars = [
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: #113251;
+  background-color: var(--color-red-700);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
@@ -420,7 +420,7 @@ const pillars = [
 }
 
 .pillar-title {
-  color: var(--color-navy-900);
+  color: #000;
   font-family: var(--font-display);
   font-size: 18px;
   font-weight: 400;
@@ -429,7 +429,7 @@ const pillars = [
 
 .pillar-description {
   max-width: 265px;
-  color: var(--color-text-muted);
+  color: #767676;
   font-size: 12.5px;
   line-height: 1.55;
 }
@@ -540,7 +540,7 @@ const pillars = [
 
   .connect-card {
     max-width: 370px;
-    padding: 40px 34px;
+    padding: 60px;
     border-radius: 22px;
   }
 
@@ -556,7 +556,7 @@ const pillars = [
   .hero-statement {
     max-width: 860px;
     margin: 112px auto 68px;
-    font-size: 24px;
+    font-size: 33px;
   }
 
   .pillars-card {
