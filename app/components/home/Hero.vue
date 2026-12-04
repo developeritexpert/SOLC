@@ -1,4 +1,53 @@
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+const heroSection = ref<HTMLElement | null>(null)
+const heroBg = ref<HTMLDivElement | null>(null)
+
+let ctx: gsap.Context | undefined
+let isUnmounted = false
+
+onMounted(async () => {
+  gsap.registerPlugin(ScrollTrigger)
+
+  await nextTick()
+
+  if (isUnmounted || !heroSection.value || !heroBg.value) return
+
+  ctx = gsap.context(() => {
+    gsap.fromTo(
+      heroBg.value,
+      {
+        scale: 1,
+      },
+      {
+        scale: 1.3,
+        ease: 'none',
+        force3D: true,
+        scrollTrigger: {
+          trigger: heroSection.value,
+          start: 'top top',
+          end: 'bottom 25%',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      },
+    )
+  }, heroSection.value)
+
+  ScrollTrigger.refresh()
+  document.fonts?.ready.then(() => {
+    if (!isUnmounted) ScrollTrigger.refresh()
+  })
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  ctx?.revert()
+})
+
 const pillars = [
   {
     id: 'service-excellence',
@@ -25,9 +74,9 @@ const pillars = [
 </script>
 
 <template>
-  <section class="hero-section" aria-labelledby="home-hero-heading">
+  <section ref="heroSection" class="hero-section" aria-labelledby="home-hero-heading">
     <!-- Hero Background Layer -->
-    <div class="hero-bg" aria-hidden="true">
+    <div ref="heroBg" class="hero-bg" aria-hidden="true">
       <img src="/common/industrial-piping-hero.avif" alt="" class="hero-bg-img">
       <div class="hero-bg-overlay" />
     </div>
@@ -120,6 +169,9 @@ const pillars = [
   inset: 0;
   z-index: 0;
   background-color: var(--color-navy-900);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform;
 }
 
 .hero-bg-img {
