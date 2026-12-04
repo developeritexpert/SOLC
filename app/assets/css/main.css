@@ -68,7 +68,13 @@ button {
 }
 
 .container-fluid {
-  padding-inline: 80px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .container-fluid {
+    padding-inline: 80px;
+  }
 }
 
 /* Lenis smooth scroll */

@@ -2,6 +2,7 @@
 import type { ComponentPublicInstance } from 'vue'
 
 interface ServiceDiscipline {
+  id: string
   number: string
   title: string
   summary: string
@@ -14,6 +15,7 @@ interface ServiceDiscipline {
 
 const disciplines: ServiceDiscipline[] = [
   {
+    id: 'construction',
     number: '01',
     title: 'Construction',
     summary:
@@ -40,6 +42,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial construction plant towers and pipe racks',
   },
   {
+    id: 'maintenance',
     number: '02',
     title: 'Maintenance',
     summary:
@@ -48,6 +51,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial rooftop mechanical ductwork and maintenance equipment',
   },
   {
+    id: 'decommissioning',
     number: '03',
     title: 'Decommissioning',
     summary:
@@ -56,6 +60,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial facility complex during decommissioning scope',
   },
   {
+    id: 'electric-power',
     number: '04',
     title: 'Electric Power',
     summary: 'Building the electric infrastructure that powers modern life',
@@ -65,6 +70,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial power and process piping infrastructure',
   },
   {
+    id: 'underground-utility',
     number: '05',
     title: 'Underground Utility',
     summary:
@@ -73,6 +79,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial underground utility and process piping manifold',
   },
   {
+    id: 'renewables',
     number: '06',
     title: 'Renewables',
     summary:
@@ -81,6 +88,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial power and renewable energy generation structures',
   },
   {
+    id: 'broadband',
     number: '07',
     title: 'Broadband',
     summary:
@@ -89,6 +97,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
   },
   {
+    id: 'specialty',
     number: '08',
     title: 'Specialty',
     summary:
@@ -97,6 +106,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'SOLC specialty craft engineers inspecting plant equipment',
   },
   {
+    id: 'utility-performance-solutions',
     number: '09',
     title: 'Utility Performance Solutions',
     summary:
@@ -105,6 +115,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'High-efficiency industrial facility operations and utility systems',
   },
   {
+    id: 'engineering',
     number: '10',
     title: 'Engineering',
     summary:
@@ -113,6 +124,7 @@ const disciplines: ServiceDiscipline[] = [
     alt: 'Engineered steel structures and piping systems in the field',
   },
   {
+    id: 'concrete-solutions',
     number: '11',
     title: 'Concrete Solutions',
     summary:
@@ -162,11 +174,26 @@ function scheduleCenteredUpdate() {
   rafId = window.requestAnimationFrame(updateCenteredRow)
 }
 
+const route = useRoute()
+
 onMounted(() => {
   updateCenteredRow()
   window.addEventListener('scroll', scheduleCenteredUpdate, { passive: true })
   window.addEventListener('resize', scheduleCenteredUpdate, { passive: true })
+
+  if (route.hash) {
+    window.setTimeout(() => scrollToDisciplineByHash(route.hash), 120)
+  }
 })
+
+watch(
+  () => route.hash,
+  (newHash) => {
+    if (newHash) {
+      scrollToDisciplineByHash(newHash)
+    }
+  },
+)
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', scheduleCenteredUpdate)
@@ -177,27 +204,47 @@ onBeforeUnmount(() => {
   }
 })
 
+async function scrollToRow(index: number) {
+  await nextTick()
+  const rowEl = rowRefs.value[index]
+  if (!rowEl) return
+
+  const rect = rowEl.getBoundingClientRect()
+  const vh = window.innerHeight
+  const topPad = 88
+  const targetY = Math.max(
+    0,
+    rect.height <= vh - topPad * 2
+      ? window.scrollY + rect.top - (vh - rect.height) / 2
+      : window.scrollY + rect.top - topPad,
+  )
+
+  const lenis = (window as Window & { __lenis?: { scrollTo: (y: number) => void } }).__lenis
+  if (lenis) {
+    lenis.scrollTo(targetY)
+  } else {
+    window.scrollTo({
+      top: targetY,
+      behavior: 'smooth',
+    })
+  }
+}
+
+function scrollToDisciplineByHash(hash: string) {
+  const slug = hash.replace(/^#/, '')
+  const index = disciplines.findIndex((item) => item.id === slug)
+  if (index === -1) return
+
+  openIndex.value = index
+  scrollToRow(index)
+}
+
 async function toggleItem(index: number) {
   const nextIndex = openIndex.value === index ? -1 : index
   openIndex.value = nextIndex
   if (nextIndex === -1) return
 
-  await nextTick()
-  const rowEl = rowRefs.value[nextIndex]
-  if (!rowEl) return
-
-  const rect = rowEl.getBoundingClientRect()
-  const vh = window.innerHeight
-  const topPad = 40
-  const targetY =
-    rect.height <= vh - topPad * 2
-      ? window.scrollY + rect.top - (vh - rect.height) / 2
-      : window.scrollY + rect.top - topPad
-
-  window.scrollTo({
-    top: Math.max(0, targetY),
-    behavior: 'smooth',
-  })
+  await scrollToRow(nextIndex)
 }
 </script>
 
@@ -213,6 +260,7 @@ async function toggleItem(index: number) {
       <div class="disciplines-list">
         <article
           v-for="(item, index) in disciplines"
+          :id="item.id"
           :key="item.number"
           :ref="(el) => setRowRef(el, index)"
           class="discipline-row"
