@@ -194,4 +194,24 @@
     padding-bottom: 0;
   }
 }
+
+@media(max-width:575px) {
+  .commitment-title {
+    font-size: 40px;
+  }
+
+  .commitment-text {
+    font-size: 17px;
+  }
+}
+
+@media(max-width:375px) {
+  .commitment-title {
+    font-size: 30px;
+  }
+
+  .commitment-text {
+    font-size: 15px;
+  }
+}
 </style>

@@ -29,13 +29,8 @@ const serviceLinks = [
         <!-- Brand Column -->
         <div class="footer-brand">
           <NuxtLink to="/" aria-label="Sons of Liberty Construction Home" class="footer-logo-link">
-            <img
-              src="/common/solc-logo.png"
-              alt="Sons of Liberty Construction"
-              class="footer-logo-img"
-              width="74"
-              height="68"
-            >
+            <img src="/common/solc-logo.png" alt="Sons of Liberty Construction" class="footer-logo-img" width="74"
+              height="68">
           </NuxtLink>
 
           <p class="footer-summary">
@@ -74,36 +69,16 @@ const serviceLinks = [
           <h3 class="footer-heading">Contact Us</h3>
           <ul class="footer-contact-list">
             <li class="footer-contact-item">
-              <img
-                src="/common/footer-phone.svg"
-                alt=""
-                aria-hidden="true"
-                class="footer-icon"
-                width="14"
-                height="15"
-              >
+              <img src="/common/footer-phone.svg" alt="" aria-hidden="true" class="footer-icon" width="14" height="15">
               <a href="tel:+19019791563" class="footer-link">+1 901-979-1563</a>
             </li>
             <li class="footer-contact-item">
-              <img
-                src="/common/footer-email.svg"
-                alt=""
-                aria-hidden="true"
-                class="footer-icon"
-                width="16"
-                height="12"
-              >
+              <img src="/common/footer-email.svg" alt="" aria-hidden="true" class="footer-icon" width="16" height="12">
               <a href="mailto:info@solc.co" class="footer-link">info@solc.co</a>
             </li>
             <li class="footer-contact-item">
-              <img
-                src="/common/footer-location.svg"
-                alt=""
-                aria-hidden="true"
-                class="footer-icon"
-                width="14"
-                height="18"
-              >
+              <img src="/common/footer-location.svg" alt="" aria-hidden="true" class="footer-icon" width="14"
+                height="18">
               <span class="footer-address">
                 1337 W 43rd St., Unit #1182<br>
                 Houston, TX 77018
@@ -337,4 +312,44 @@ const serviceLinks = [
   }
 }
 
+@media(max-width:575px) {
+  .footer-logo-img {
+    width: 145px;
+  }
+
+  .footer-summary {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .footer-heading {
+    font-size: 20px;
+  }
+
+  .footer-link,
+  .footer-address,
+  .copyright,
+  .legal-links .footer-link {
+    font-size: 16px;
+  }
+
+  .footer-bottom {
+    align-items: center;
+    justify-content: center;
+
+  }
+}
+
+@media(max-width:375px) {
+  .footer-logo-img {
+    width: 98px;
+  }
+
+  .footer-link,
+  .footer-address,
+  .copyright,
+  .legal-links .footer-link {
+    font-size: 14px;
+  }
+}
 </style>

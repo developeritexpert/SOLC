@@ -130,4 +130,29 @@
     width: 66px;
   }
 }
+
+@media(max-width:575px) {
+  .banner-title {
+    font-size: 50px;
+    line-height: 1.2;
+  }
+
+  .banner-title br {
+    display: block;
+  }
+
+  .results-banner-card {
+    height: 450px;
+  }
+
+  .results-banner-section {
+    padding-bottom: 50px;
+  }
+}
+
+@media(max-width:375px) {
+  .banner-title {
+    font-size: 40px;
+  }
+}
 </style>

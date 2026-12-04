@@ -569,5 +569,9 @@ onBeforeUnmount(() => {
   .site-header {
     padding-block: 10px;
   }
+
+  .mobile-nav-link {
+    font-size: 20px;
+  }
 }
 </style>

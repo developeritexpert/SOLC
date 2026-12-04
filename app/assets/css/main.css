@@ -139,6 +139,6 @@ html::-webkit-scrollbar {
 
   .container-fluid,
   .container {
-    padding-inline: 13px;
+    padding-inline: 20px;
   }
 }

@@ -347,4 +347,32 @@
     max-width: 100%;
   }
 }
+
+@media(max-width:575px) {
+  .owners-title {
+    font-size: 50px;
+  }
+
+  .owners-paragraph {
+    font-size: 17px;
+  }
+
+  .owners-section {
+    padding-bottom: 0;
+  }
+
+  .owners-section::after {
+    display: none;
+  }
+}
+
+@media(max-width:375px) {
+  .owners-title {
+    font-size: 30px;
+  }
+
+  .owners-paragraph {
+    font-size: 15px;
+  }
+}
 </style>

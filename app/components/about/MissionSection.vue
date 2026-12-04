@@ -105,4 +105,10 @@
     font-size: 37px;
   }
 }
+
+@media(max-width:575px) {
+  .statement {
+    font-size: 24px;
+  }
+}
 </style>

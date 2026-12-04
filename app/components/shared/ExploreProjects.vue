@@ -580,4 +580,35 @@ onBeforeUnmount(() => {
     gap: 12px;
   }
 }
+
+
+@media(max-width:575px) {
+  .section-heading {
+    font-size: 50px;
+    line-height: 1.2;
+  }
+
+  .slide-title {
+    font-size: 25px;
+  }
+
+  .slide-meta {
+    font-size: 15px;
+  }
+
+  .explore-projects {
+    padding-bottom: 50px;
+  }
+}
+
+@media(max-width:375px) {
+  .section-heading {
+    font-size: 30px;
+  }
+
+  .slide-meta {
+    font-size: 13px;
+    line-height: 1;
+  }
+}
 </style>

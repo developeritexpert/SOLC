@@ -701,12 +701,6 @@ const pillars = [
   }
 }
 
-@media(max-width:575px) {
-  .hero-title {
-    font-size: 60px;
-  }
-}
-
 @media(max-width:767px) {
   .connect-card {
     max-width: 100%;
@@ -724,6 +718,75 @@ const pillars = [
 @media(max-width:575px) {
   .hero-badge {
     font-size: 10px;
+  }
+
+  .hero-title {
+    font-size: 60px;
+  }
+
+  .connect-title {
+    max-width: 150px;
+    font-size: 32px;
+  }
+
+  .btn-primary {
+    padding: 16px 30px;
+  }
+
+  .connect-text[data-v-2ffab164] {
+    font-size: 15px;
+    max-width: 200px;
+  }
+
+  .hero-statement {
+    font-size: 25px;
+    margin-bottom: 60px;
+  }
+
+  .pillar-title {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .pillar-description {
+    font-size: 14px;
+  }
+}
+
+@media(max-width:375px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .hero-badge {
+    font-size: 8px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .connect-title {
+    font-size: 28px;
+  }
+
+  .hero-statement {
+    font-size: 16px;
+    margin-bottom: 30px;
+  }
+
+  .pillar-title {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+
+  .pillar-description {
+    font-size: 13px;
   }
 }
 </style>

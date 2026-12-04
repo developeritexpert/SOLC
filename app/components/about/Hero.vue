@@ -219,10 +219,4 @@ onBeforeUnmount(() => {
     font-size: 25px;
   }
 }
-
-@media(max-width:575px) {
-  .hero-title {
-    font-size: 60px;
-  }
-}
 </style>
