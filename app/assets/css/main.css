@@ -67,6 +67,10 @@ button {
   padding-inline: 24px;
 }
 
+.container-fluid {
+  padding-inline: 80px;
+}
+
 /* Lenis smooth scroll */
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
