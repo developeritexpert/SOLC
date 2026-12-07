@@ -535,12 +535,12 @@ const pillars = [
 
   .hero-badge {
     padding: 8px 18px;
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 28px;
   }
 
   .hero-title {
-    font-size: 76px;
+    font-size: 90px;
     margin-bottom: 36px;
   }
 

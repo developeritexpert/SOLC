@@ -35,10 +35,18 @@ const solutions: SolutionCard[] = [
 ]
 
 const scrollerRef = ref<HTMLElement | null>(null)
+const trackRef = ref<HTMLElement | null>(null)
 
 const scrollProgress = ref(0)
+const canScroll = ref(true)
 const isDragging = ref(false)
 const activeCardId = ref<string | null>(null)
+
+const slideCount = computed(() => Math.max(1, solutions.length))
+const baseFill = computed(() => (canScroll.value ? 1 / slideCount.value : 1))
+const fillProgress = computed(() =>
+  Math.min(1, Math.max(0, baseFill.value + (1 - baseFill.value) * scrollProgress.value)),
+)
 
 let isPointerDown = false
 let pointerId = -1
@@ -47,23 +55,35 @@ let dragStartY = 0
 let dragStartScrollLeft = 0
 let hasDragged = false
 let suppressNextClick = false
+let resizeObserver: ResizeObserver | null = null
 
 function updateProgressBarFromScroller() {
   const el = scrollerRef.value
   if (!el) return
 
-  const maxScroll = el.scrollWidth - el.clientWidth
+  const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
+  canScroll.value = maxScroll > 1
 
-  scrollProgress.value =
-    maxScroll > 0
-      ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll))
-      : 0
+  if (!canScroll.value) {
+    if (el.scrollLeft !== 0) {
+      el.scrollLeft = 0
+    }
+    scrollProgress.value = 0
+    return
+  }
+
+  const clampedScrollLeft = Math.min(maxScroll, Math.max(0, el.scrollLeft))
+  if (Math.abs(clampedScrollLeft - el.scrollLeft) > 0.5) {
+    el.scrollLeft = clampedScrollLeft
+  }
+
+  scrollProgress.value = Math.min(1, Math.max(0, clampedScrollLeft / maxScroll))
 }
 
 function onPointerDown(event: PointerEvent) {
   const el = scrollerRef.value
 
-  if (!el || event.button !== 0) return
+  if (!el || event.button !== 0 || !canScroll.value) return
 
   isPointerDown = true
   hasDragged = false
@@ -95,7 +115,8 @@ function onPointerMove(event: PointerEvent) {
     }
   }
 
-  el.scrollLeft = dragStartScrollLeft - deltaX
+  const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth)
+  el.scrollLeft = Math.min(maxScroll, Math.max(0, dragStartScrollLeft - deltaX))
   updateProgressBarFromScroller()
 }
 
@@ -127,8 +148,19 @@ function onCardClick(id: string) {
   activeCardId.value = activeCardId.value === id ? null : id
 }
 
-onMounted(() => {
+onMounted(async () => {
+  await nextTick()
   updateProgressBarFromScroller()
+
+  if (typeof ResizeObserver !== 'undefined' && scrollerRef.value) {
+    resizeObserver = new ResizeObserver(() => {
+      updateProgressBarFromScroller()
+    })
+    resizeObserver.observe(scrollerRef.value)
+    if (trackRef.value) {
+      resizeObserver.observe(trackRef.value)
+    }
+  }
 
   window.addEventListener('resize', updateProgressBarFromScroller, {
     passive: true,
@@ -136,6 +168,8 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
   window.removeEventListener('resize', updateProgressBarFromScroller)
 })
 </script>
@@ -158,10 +192,10 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="btm-slider" data-aos="fade-up" data-aos-duration="800">
-      <div ref="scrollerRef" class="solutions-scroller" :class="{ 'is-dragging': isDragging }" role="region"
-        aria-label="Solutions carousel" tabindex="0" @scroll.passive="updateProgressBarFromScroller"
+      <div ref="scrollerRef" class="solutions-scroller" :class="{ 'is-dragging': isDragging, 'is-static': !canScroll }"
+        role="region" aria-label="Solutions carousel" tabindex="0" @scroll.passive="updateProgressBarFromScroller"
         @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp">
-        <div class="solutions-track">
+        <div ref="trackRef" class="solutions-track">
           <article v-for="item in solutions" :key="item.id" class="solution-card"
             :class="{ 'is-active': activeCardId === item.id }" @click="onCardClick(item.id)">
             <img :src="item.image" :alt="item.alt" draggable="false" class="card-img">
@@ -181,7 +215,8 @@ onBeforeUnmount(() => {
 
       <div class="container">
         <div class="progress-track" aria-hidden="true">
-          <span class="progress-fill" :style="{ transform: `translateX(${scrollProgress * 200}%)` }" />
+          <span class="progress-fill" :class="{ 'is-dragging': isDragging }"
+            :style="{ transform: `scaleX(${fillProgress})` }" />
         </div>
       </div>
     </div>
@@ -224,8 +259,7 @@ onBeforeUnmount(() => {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-inline: 0;
   cursor: grab;
   user-select: none;
   scrollbar-width: none;
@@ -233,6 +267,10 @@ onBeforeUnmount(() => {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-x pan-y;
   outline: none;
+}
+
+.solutions-scroller.is-static {
+  cursor: default;
 }
 
 .solutions-scroller:focus {
@@ -248,14 +286,18 @@ onBeforeUnmount(() => {
 }
 
 .solutions-track {
-  display: flex;
+  display: inline-flex;
+  vertical-align: top;
   gap: 24px;
-  width: max-content;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .solution-card {
   position: relative;
-  flex: 0 0 min(82vw, 490px);
+  flex: 0 0 auto;
+  width: min(82vw, 490px);
+  min-width: 0;
   aspect-ratio: 583 / 512;
   overflow: hidden;
   border-radius: 20px;
@@ -296,6 +338,8 @@ onBeforeUnmount(() => {
 .card-content {
   position: relative;
   z-index: 1;
+  width: 100%;
+  min-width: 0;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -355,13 +399,17 @@ onBeforeUnmount(() => {
 
 .progress-fill {
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: calc(100% / 3);
-  background-color: var(--color-red-600);
+  inset: 0;
+  width: 100%;
+  background-color: #ff0000;
   border-radius: 9999px;
-  transition: transform 0.08s linear;
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
+.progress-fill.is-dragging {
+  transition: none;
 }
 
 @media (min-width: 768px) {
@@ -371,22 +419,19 @@ onBeforeUnmount(() => {
   }
 
   .solution-card {
-    flex: 0 0 clamp(380px, 40vw, 520px);
+    width: clamp(380px, 40vw, 520px);
   }
 }
 
 @media (min-width: 1024px) {
-  .solutions-scroller {
+  .solutions-track {
+    gap: 30px;
     padding-left: max(48px, calc((100vw - var(--container-max)) / 2 + 48px));
     padding-right: 48px;
   }
 
-  .solutions-track {
-    gap: 30px;
-  }
-
   .solution-card {
-    flex: 0 0 clamp(440px, 38vw, 560px);
+    width: clamp(440px, 38vw, 560px);
   }
 }
 
@@ -408,17 +453,14 @@ onBeforeUnmount(() => {
     font-size: 20px;
   }
 
-  .solutions-scroller {
+  .solutions-track {
+    gap: 36px;
     padding-left: max(64px, calc((100vw - var(--container-max)) / 2 + 64px));
     padding-right: 64px;
   }
 
-  .solutions-track {
-    gap: 36px;
-  }
-
   .solution-card {
-    flex: 0 0 640px;
+    width: 640px;
     border-radius: 24px;
   }
 
@@ -458,17 +500,14 @@ onBeforeUnmount(() => {
     font-size: 19.5px;
   }
 
-  .solutions-scroller {
+  .solutions-track {
+    gap: 44px;
     padding-left: max(80px, calc((100vw - var(--container-max)) / 2 + 80px));
     padding-right: 80px;
   }
 
-  .solutions-track {
-    gap: 44px;
-  }
-
   .solution-card {
-    flex: 0 0 780px;
+    width: 780px;
     border-radius: 28px;
   }
 

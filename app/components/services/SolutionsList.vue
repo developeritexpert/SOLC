@@ -399,7 +399,7 @@ async function toggleItem(index: number) {
 }
 
 .discipline-summary {
-  color: #334155;
+  color: #000;
   font-size: 14.5px;
   line-height: 1.65;
   max-width: 720px;
@@ -477,11 +477,27 @@ async function toggleItem(index: number) {
   color: var(--color-white);
   font-size: 13px;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  transition: color 0.3s ease;
 }
 
-.view-all-cta:hover {
+.view-all-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: var(--color-red-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.view-all-cta:hover::before {
+  transform: scaleX(1);
 }
 
 @media (min-width: 640px) {
@@ -525,7 +541,7 @@ async function toggleItem(index: number) {
   }
 
   .section-heading {
-    font-size: 62px;
+    font-size: 82px;
     margin-bottom: 64px;
   }
 
@@ -538,21 +554,21 @@ async function toggleItem(index: number) {
   }
 
   .discipline-num {
-    font-size: 74px;
+    font-size: 94px;
   }
 
   .discipline-title {
-    font-size: 32px;
+    font-size: 45px;
   }
 
   .discipline-summary {
     max-width: 860px;
-    font-size: 17px;
+    font-size: 22px;
   }
 
   .discipline-secondary {
     max-width: 860px;
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .discipline-body {
@@ -561,7 +577,7 @@ async function toggleItem(index: number) {
   }
 
   .bullet-item {
-    font-size: 15.5px;
+    font-size: 20px;
   }
 
   .check-icon {
@@ -654,6 +670,46 @@ async function toggleItem(index: number) {
     padding: 22px 48px;
     border-radius: 8px;
     font-size: 18.5px;
+  }
+}
+
+@media(max-width:767px) {
+  .solutions-list-section {
+    padding-bottom: 0;
+  }
+}
+
+@media(max-width:575px) {
+  .section-heading {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  .discipline-num {
+    font-size: 66px;
+  }
+
+  .discipline-title {
+    font-size: 34px;
+  }
+}
+
+@media(max-width:375px) {
+  .discipline-trigger {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .discipline-num {
+    font-size: 50px;
+  }
+
+  .discipline-title {
+    font-size: 30px;
+  }
+
+  .discipline-row {
+    padding-block: 26px;
   }
 }
 </style>

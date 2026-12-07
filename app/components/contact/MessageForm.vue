@@ -20,7 +20,7 @@ function handleSubmit() {
 
 <template>
   <section class="message-form-section" aria-labelledby="send-message-heading">
-    <div class="container">
+    <div class="container-fluid">
       <div class="form-card">
         <div class="form-grid">
           <div class="form-left">
@@ -38,58 +38,24 @@ function handleSubmit() {
 
             <form class="contact-form" @submit.prevent="handleSubmit">
               <div class="field-row">
-                <input
-                  v-model="form.firstName"
-                  type="text"
-                  required
-                  aria-label="First Name"
-                  placeholder="First Name*"
-                  class="field-input"
-                >
-                <input
-                  v-model="form.lastName"
-                  type="text"
-                  required
-                  aria-label="Last Name"
-                  placeholder="Last Name*"
-                  class="field-input"
-                >
+                <input v-model="form.firstName" type="text" required aria-label="First Name" placeholder="First Name*"
+                  class="field-input">
+                <input v-model="form.lastName" type="text" required aria-label="Last Name" placeholder="Last Name*"
+                  class="field-input">
               </div>
 
               <div class="field-row">
-                <input
-                  v-model="form.phone"
-                  type="tel"
-                  required
-                  aria-label="Phone"
-                  placeholder="Phone*"
-                  class="field-input"
-                >
-                <input
-                  v-model="form.email"
-                  type="email"
-                  required
-                  aria-label="Email"
-                  placeholder="Email*"
-                  class="field-input"
-                >
+                <input v-model="form.phone" type="tel" required aria-label="Phone" placeholder="Phone*"
+                  class="field-input">
+                <input v-model="form.email" type="email" required aria-label="Email" placeholder="Email*"
+                  class="field-input">
               </div>
 
-              <input
-                v-model="form.companyName"
-                type="text"
-                aria-label="Company Name"
-                placeholder="Company Name"
-                class="field-input"
-              >
+              <input v-model="form.companyName" type="text" aria-label="Company Name" placeholder="Company Name"
+                class="field-input">
 
-              <textarea
-                v-model="form.message"
-                rows="6"
-                aria-label="Message"
-                placeholder="Message"
-                class="field-input field-textarea"
-              />
+              <textarea v-model="form.message" rows="6" aria-label="Message" placeholder="Message"
+                class="field-input field-textarea" />
 
               <div class="submit-row">
                 <button type="submit" class="submit-btn">
@@ -115,7 +81,7 @@ function handleSubmit() {
 }
 
 .form-card {
-  max-width: 960px;
+  max-width: 100%;
   margin-inline: auto;
   background-color: #f4f6f9;
   border: 1px solid #e2e8f0;
@@ -241,18 +207,18 @@ function handleSubmit() {
   }
 
   .form-card {
-    max-width: 1280px;
+    max-width: 100%;
     padding: 72px 68px;
     border-radius: 26px;
   }
 
   .form-grid {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 540px 1fr;
     gap: 64px;
   }
 
   .form-heading {
-    font-size: 38px;
+    font-size: 50px;
   }
 
   .form-intro {
@@ -291,7 +257,7 @@ function handleSubmit() {
   }
 
   .form-card {
-    max-width: 1600px;
+    max-width: 100%;
     padding: 88px 84px;
     border-radius: 32px;
   }

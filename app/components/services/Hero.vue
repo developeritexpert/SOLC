@@ -1,6 +1,57 @@
+<script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+const heroSection = ref<HTMLElement | null>(null)
+const heroBg = ref<HTMLDivElement | null>(null)
+
+let ctx: gsap.Context | undefined
+let isUnmounted = false
+
+onMounted(async () => {
+  gsap.registerPlugin(ScrollTrigger)
+
+  await nextTick()
+
+  if (isUnmounted || !heroSection.value || !heroBg.value) return
+
+  ctx = gsap.context(() => {
+    gsap.fromTo(
+      heroBg.value,
+      {
+        scale: 1,
+      },
+      {
+        scale: 1.3,
+        ease: 'none',
+        force3D: true,
+        scrollTrigger: {
+          trigger: heroSection.value,
+          start: 'top top',
+          end: 'bottom 25%',
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      },
+    )
+  }, heroSection.value)
+
+  ScrollTrigger.refresh()
+  document.fonts?.ready.then(() => {
+    if (!isUnmounted) ScrollTrigger.refresh()
+  })
+})
+
+onBeforeUnmount(() => {
+  isUnmounted = true
+  ctx?.revert()
+})
+</script>
+
 <template>
-  <section class="services-hero" aria-labelledby="services-hero-heading">
-    <div class="hero-bg" aria-hidden="true">
+  <section ref="heroSection" class="services-hero" aria-labelledby="services-hero-heading">
+    <div ref="heroBg" class="hero-bg" aria-hidden="true">
       <img src="/service_page/services-hero-bg.avif" alt="" class="hero-bg-img">
       <div class="hero-overlay" />
     </div>
@@ -44,6 +95,9 @@
   inset: 0;
   z-index: 0;
   background-color: var(--color-navy-950);
+  overflow: hidden;
+  transform-origin: center top;
+  will-change: transform;
 }
 
 .hero-bg-img {
@@ -68,7 +122,6 @@
 .hero-container {
   position: relative;
   z-index: 1;
-  padding-bottom: 52px;
 }
 
 .hero-copy {
@@ -111,15 +164,14 @@
 .hero-bottom-bar {
   position: relative;
   z-index: 1;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background-color: rgba(4, 15, 31, 0.8);
-  padding-block: 16px;
+  padding-block: 45px;
 }
 
 .hero-footnote {
   text-align: center;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 11.5px;
+  color: #fff;
+  font-size: 14px;
+  font-size: 400;
 }
 
 @media (min-width: 1024px) {
@@ -142,9 +194,6 @@
     padding-inline: 64px;
   }
 
-  .hero-container {
-    padding-bottom: 68px;
-  }
 
   .hero-copy {
     max-width: 920px;
@@ -153,25 +202,25 @@
 
   .hero-eyebrow {
     padding: 8px 20px;
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 22px;
   }
 
   .hero-title {
-    font-size: 68px;
+    font-size: 82px;
   }
 
   .hero-subcopy {
     max-width: 860px;
-    font-size: 21px;
+    font-size: 34px;
   }
 
   .hero-bottom-bar {
-    padding-block: 20px;
+    padding-block: 45px;
   }
 
   .hero-footnote {
-    font-size: 14px;
+    font-size: 21px;
   }
 }
 
@@ -183,10 +232,6 @@
   .container {
     max-width: 1840px;
     padding-inline: 80px;
-  }
-
-  .hero-container {
-    padding-bottom: 84px;
   }
 
   .hero-copy {
@@ -216,6 +261,41 @@
 
   .hero-footnote {
     font-size: 16.5px;
+  }
+}
+
+@media(max-width:991px) {
+  .discipline-trigger {
+    grid-template-columns: 170px 1fr;
+  }
+
+  .discipline-body {
+    padding-left: 190px;
+  }
+}
+
+@media(max-width:575px) {
+  .hero-title {
+    font-size: 43px;
+    line-height: 1.2;
+  }
+
+  .hero-subcopy {
+    font-size: 23px;
+  }
+
+  .hero-footnote {
+    font-size: 16px;
+  }
+}
+
+@media(max-width:375px) {
+  .hero-title {
+    font-size: 38px;
+  }
+
+  .hero-subcopy {
+    font-size: 18px;
   }
 }
 </style>
