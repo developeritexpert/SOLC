@@ -4,7 +4,7 @@
     <span class="watermark-bottom" aria-hidden="true">LIBERTY</span>
 
     <div class="container who-inner">
-      <div class="who-header">
+      <div class="who-header" data-aos="fade-up" data-aos-duration="800">
         <div class="who-heading-wrap">
           <p class="eyebrow">WHO WE ARE</p>
           <h2 id="tec-who-heading" class="who-title">
@@ -15,17 +15,12 @@
         </div>
 
         <div class="seal-wrap">
-          <img
-            src="/TEC/tec-solc-seal.avif"
-            alt="Sons of Liberty Construction Seal"
-            class="seal-img"
-            width="108"
-            height="108"
-          >
+          <img src="/TEC/tec-solc-seal.avif" alt="Sons of Liberty Construction Seal" class="seal-img" width="108"
+            height="108">
         </div>
       </div>
 
-      <div class="who-grid">
+      <div class="who-grid" data-aos="fade-up" data-aos-duration="800">
         <div class="who-copy">
           <span class="accent-bar" aria-hidden="true" />
 
@@ -47,12 +42,9 @@
         </div>
 
         <div class="who-media">
-          <img
-            src="/TEC/tec-pond-tower.avif"
-            alt="Tonopah Energy Center central solar receiver tower and evaporation pond"
-            class="who-img"
-            loading="lazy"
-          >
+          <img src="/TEC/tec-pond-tower.avif"
+            alt="Tonopah Energy Center central solar receiver tower and evaporation pond" class="who-img"
+            loading="lazy">
         </div>
       </div>
     </div>
@@ -109,7 +101,7 @@
 
 .eyebrow {
   color: var(--color-red-600);
-  font-size: 11px;
+  font-size: 25px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -153,11 +145,11 @@
 
 .who-paragraph {
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.68;
 }
 
-.who-paragraph + .who-paragraph {
+.who-paragraph+.who-paragraph {
   margin-top: 16px;
 }
 
@@ -236,12 +228,13 @@
   }
 
   .eyebrow {
-    font-size: 13px;
+    font-size: 28px;
     margin-bottom: 16px;
   }
 
   .who-title {
-    font-size: 62px;
+    font-size: 80px;
+    line-height: 1.2;
   }
 
   .seal-img {
@@ -254,7 +247,7 @@
   }
 
   .who-paragraph {
-    font-size: 16.5px;
+    font-size: 23px;
   }
 }
 
@@ -264,7 +257,7 @@
   }
 
   .eyebrow {
-    font-size: 15px;
+    font-size: 20px;
   }
 
   .who-title {
@@ -278,6 +271,36 @@
 
   .who-paragraph {
     font-size: 19.5px;
+  }
+}
+
+@media(max-width:575px) {
+  .who-title {
+    font-size: 44px;
+    line-height: 1.2;
+  }
+
+  .who-paragraph {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:375px) {
+  .who-title {
+    font-size: 35px;
+    line-height: 1.2;
+  }
+
+  .who-paragraph {
+    font-size: 15px;
+  }
+
+  .eyebrow {
+    font-size: 18px;
+  }
+
+  .who-section {
+    padding-block: 50px;
   }
 }
 </style>

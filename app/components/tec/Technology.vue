@@ -30,7 +30,7 @@ const steps = [
 <template>
   <section class="tech-section" aria-labelledby="tec-tech-heading">
     <div class="container">
-      <header class="tech-header">
+      <header class="tech-header" data-aos="fade-up" data-aos-duration="800">
         <p class="eyebrow">THE TECHNOLOGY</p>
         <h2 id="tec-tech-heading" class="tech-title">
           Turning Sunlight Into Stored<br>
@@ -42,7 +42,7 @@ const steps = [
         </p>
       </header>
 
-      <div class="tech-grid">
+      <div class="tech-grid" data-aos="zoom-in" data-aos-duration="800">
         <article v-for="step in steps" :key="step.number" class="tech-card">
           <span class="step-number">{{ step.number }}</span>
           <h3 class="step-title">{{ step.title }}</h3>
@@ -55,8 +55,9 @@ const steps = [
 
 <style scoped>
 .tech-section {
-  background-color: #f7f8fa;
   padding-block: 72px;
+  background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 124.62%);
+
 }
 
 .tech-header {
@@ -106,7 +107,7 @@ const steps = [
   display: block;
   color: var(--color-red-600);
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 40px;
   line-height: 1;
   margin-bottom: 16px;
 }
@@ -114,14 +115,14 @@ const steps = [
 .step-title {
   color: #000;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 400;
   margin-bottom: 10px;
 }
 
 .step-description {
-  color: var(--color-text-muted);
-  font-size: 13px;
+  color: #767676;
+  font-size: 16px;
   line-height: 1.6;
 }
 
@@ -153,20 +154,20 @@ const steps = [
   }
 
   .tech-header {
-    max-width: 740px;
+    max-width: 980px;
     margin-bottom: 58px;
   }
 
   .eyebrow {
-    font-size: 13px;
+    font-size: 28px;
   }
 
   .tech-title {
-    font-size: 56px;
+    font-size: 80px;
   }
 
   .tech-subtitle {
-    font-size: 16px;
+    font-size: 24px;
   }
 
   .tech-grid {
@@ -179,16 +180,16 @@ const steps = [
   }
 
   .step-number {
-    font-size: 24px;
+    font-size: 52px;
     margin-bottom: 20px;
   }
 
   .step-title {
-    font-size: 21px;
+    font-size: 25px;
   }
 
   .step-description {
-    font-size: 15px;
+    font-size: 20px;
   }
 }
 
@@ -198,7 +199,7 @@ const steps = [
   }
 
   .tech-header {
-    max-width: 900px;
+    max-width: 1080px;
     margin-bottom: 70px;
   }
 
@@ -228,6 +229,26 @@ const steps = [
   }
 
   .step-description {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:575px) {
+  .tech-title {
+    font-size: 48px;
+  }
+}
+
+@media(max-width:375px) {
+  .tech-title {
+    font-size: 38px;
+  }
+
+  .tech-subtitle {
+    font-size: 15px;
+  }
+
+  .eyebrow {
     font-size: 18px;
   }
 }

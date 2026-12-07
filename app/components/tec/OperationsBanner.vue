@@ -2,20 +2,13 @@
   <section class="operations-section" aria-labelledby="tec-operations-heading">
     <div class="container">
       <div class="operations-card">
-        <img
-          src="/TEC/tec-operations-field.avif"
-          alt="Heliostat mirror field and central tower at Tonopah Energy Center"
-          class="operations-bg"
-          loading="lazy"
-        >
+        <img src="/TEC/tec-operations-field.avif"
+          alt="Heliostat mirror field and central tower at Tonopah Energy Center" class="operations-bg" loading="lazy">
         <div class="operations-overlay" aria-hidden="true" />
 
-        <div class="operations-content">
+        <div class="operations-content " data-aos="fade-up" data-aos-duration="800">
           <h2 id="tec-operations-heading" class="operations-title">
-            Reliable<br>
-            Operations.<br>
-            Uncompromising<br>
-            Safety.
+            Reliable Operations. <br> Uncompromising <br> Safety.
           </h2>
 
           <p class="operations-copy">
@@ -58,18 +51,14 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      90deg,
+    linear-gradient(90deg,
       rgba(4, 24, 48, 0.88) 0%,
       rgba(4, 24, 48, 0.56) 44%,
-      rgba(4, 24, 48, 0.08) 100%
-    ),
-    linear-gradient(
-      180deg,
+      rgba(4, 24, 48, 0.08) 100%),
+    linear-gradient(180deg,
       rgba(4, 24, 48, 0.55) 0%,
       rgba(4, 24, 48, 0.08) 45%,
-      rgba(4, 24, 48, 0.68) 100%
-    );
+      rgba(4, 24, 48, 0.68) 100%);
 }
 
 .operations-content {
@@ -96,7 +85,7 @@
   align-self: flex-end;
   text-align: left;
   color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
@@ -116,7 +105,7 @@
 
   .operations-copy {
     max-width: 390px;
-    font-size: 13.5px;
+    font-size: 20px;
   }
 }
 
@@ -151,12 +140,12 @@
   }
 
   .operations-title {
-    font-size: 56px;
+    font-size: 70px;
   }
 
   .operations-copy {
-    max-width: 470px;
-    font-size: 16.5px;
+    max-width: 580px;
+    font-size: 36px;
   }
 }
 
@@ -182,6 +171,24 @@
   .operations-copy {
     max-width: 560px;
     font-size: 19.5px;
+  }
+}
+
+
+@media(max-width:575px) {
+  .operations-title {
+    font-size: 45px
+  }
+
+  .operations-copy[data-v-b62bf7cf] {
+    max-width: 280px;
+    font-size: 18px;
+  }
+}
+
+@media(max-width:375px) {
+  .operations-title {
+    font-size: 30px;
   }
 }
 </style>

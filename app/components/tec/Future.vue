@@ -1,24 +1,16 @@
 <template>
   <section class="future-section" aria-labelledby="tec-future-heading">
-    <img
-      src="/common/owners-swirl-watermark.png"
-      alt=""
-      aria-hidden="true"
-      class="future-watermark"
-    >
+    <img src="/common/owners-swirl-watermark.png" alt="" aria-hidden="true" class="future-watermark">
 
     <div class="container future-inner">
       <div class="future-grid">
-        <div class="future-media">
-          <img
-            src="/TEC/tec-aerial-array.avif"
-            alt="Aerial view of Tonopah Energy Center concentric heliostat mirror array"
-            class="future-img"
-            loading="lazy"
-          >
+        <div class="future-media" data-aos="fade-up" data-aos-duration="800">
+          <img src="/TEC/tec-aerial-array.avif"
+            alt="Aerial view of Tonopah Energy Center concentric heliostat mirror array" class="future-img"
+            loading="lazy">
         </div>
 
-        <div class="future-copy">
+        <div class="future-copy" data-aos="fade-up" data-aos-duration="800">
           <h2 id="tec-future-heading" class="future-title">
             Building a<br>
             Stronger Future
@@ -106,8 +98,8 @@
 }
 
 .future-paragraph {
-  color: var(--color-text-muted);
-  font-size: 14px;
+  color: #767676;
+  font-size: 16px;
   line-height: 1.7;
 }
 
@@ -147,11 +139,11 @@
   }
 
   .future-title {
-    font-size: 58px;
+    font-size: 75px;
   }
 
   .future-paragraph {
-    font-size: 16.5px;
+    font-size: 24px;
   }
 }
 
@@ -175,6 +167,27 @@
 
   .future-paragraph {
     font-size: 19.5px;
+  }
+}
+
+@media(max-width:575px) {
+  .future-title {
+    font-size: 44px;
+    line-height: 1.2;
+  }
+
+  .future-paragraph {
+    font-size: 18px;
+  }
+}
+
+@media(max-width:375px) {
+  .future-title {
+    font-size: 37px;
+  }
+
+  .future-paragraph {
+    font-size: 16px;
   }
 }
 </style>

@@ -149,11 +149,8 @@ onBeforeUnmount(() => {
           <div class="capability-wrapper">
             <!-- Left Photo Card -->
             <div class="capability-media-card">
-              <img
-                src="/common/construction-plant-towers.avif"
-                alt="Industrial process towers and piping"
-                class="capability-bg-img"
-              >
+              <img src="/common/construction-plant-towers.avif" alt="Industrial process towers and piping"
+                class="capability-bg-img">
               <div class="capability-media-overlay" aria-hidden="true" />
               <h2 id="capability-heading" class="capability-media-title">
                 Our<br>
@@ -161,30 +158,17 @@ onBeforeUnmount(() => {
               </h2>
 
               <div class="media-progress" role="group" aria-label="Capability progress">
-                <button
-                  v-for="(item, index) in capabilities"
-                  :key="item.number"
-                  type="button"
-                  class="media-bar"
-                  :aria-label="`Jump to ${item.number} ${item.titleLines.join(' ')}`"
-                  @click="scrollToStep(index)"
-                >
-                  <span
-                    class="media-bar-fill"
-                    :style="{ width: getBarFillWidth(index) }"
-                  />
+                <button v-for="(item, index) in capabilities" :key="item.number" type="button" class="media-bar"
+                  :aria-label="`Jump to ${item.number} ${item.titleLines.join(' ')}`" @click="scrollToStep(index)">
+                  <span class="media-bar-fill" :style="{ width: getBarFillWidth(index) }" />
                 </button>
               </div>
             </div>
 
             <!-- Right Stacked Cards -->
             <div class="capability-stack">
-              <article
-                v-for="(item, index) in capabilities"
-                :key="item.number"
-                class="capability-detail-card"
-                :style="getCardStyle(index)"
-              >
+              <article v-for="(item, index) in capabilities" :key="item.number" class="capability-detail-card"
+                :style="getCardStyle(index)">
                 <div class="detail-header">
                   <span class="detail-num">{{ item.number }}</span>
                   <h3 class="detail-title">
@@ -199,14 +183,8 @@ onBeforeUnmount(() => {
 
                 <ul class="detail-list">
                   <li v-for="point in item.points" :key="point" class="detail-item">
-                    <img
-                      src="/common/checkmark.svg"
-                      alt=""
-                      aria-hidden="true"
-                      class="check-icon"
-                      width="14"
-                      height="12"
-                    >
+                    <img src="/common/checkmark.svg" alt="" aria-hidden="true" class="check-icon" width="14"
+                      height="12">
                     <span>{{ point }}</span>
                   </li>
                 </ul>
@@ -290,12 +268,10 @@ onBeforeUnmount(() => {
 .capability-media-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(13, 56, 110, 0.88) 0%,
-    rgba(13, 56, 110, 0.35) 60%,
-    rgba(6, 20, 40, 0.65) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(13, 56, 110, 0.88) 0%,
+      rgba(13, 56, 110, 0.35) 60%,
+      rgba(6, 20, 40, 0.65) 100%);
 }
 
 .capability-media-title {
@@ -390,7 +366,7 @@ onBeforeUnmount(() => {
 }
 
 .detail-summary {
-  color: #334155;
+  color: #000;
   font-size: 12.5px;
   line-height: 1.58;
   margin-bottom: 20px;
@@ -408,7 +384,7 @@ onBeforeUnmount(() => {
   gap: 10px;
   color: #64748b;
   font-size: 11.5px;
-  line-height: 1.48;
+  line-height: 1.5;
 }
 
 .check-icon {
@@ -525,15 +501,15 @@ onBeforeUnmount(() => {
   }
 
   .detail-num {
-    font-size: 60px;
+    font-size: 100px;
   }
 
   .detail-title {
-    font-size: 27px;
+    font-size: 44px;
   }
 
   .detail-summary {
-    font-size: 15.5px;
+    font-size: 21px;
     margin-bottom: 26px;
   }
 
@@ -542,7 +518,7 @@ onBeforeUnmount(() => {
   }
 
   .detail-item {
-    font-size: 14.5px;
+    font-size: 18px;
     gap: 12px;
   }
 
@@ -633,6 +609,18 @@ onBeforeUnmount(() => {
     width: 18px;
     height: 15px;
     margin-top: 5px;
+  }
+}
+
+@media(max-width:575px) {
+  .capability-media-title {
+    font-size: 45px;
+  }
+}
+
+@media(max-width:375px) {
+  .capability-media-title[data-v-c6725e28] {
+    font-size: 37px;
   }
 }
 </style>

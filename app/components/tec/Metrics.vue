@@ -10,17 +10,13 @@ const metrics = [
 <template>
   <section class="metrics-section" aria-labelledby="tec-metrics-heading">
     <div class="container">
-      <header class="metrics-header">
+      <header class="metrics-header" data-aos="fade-up" data-aos-duration="800">
         <p class="eyebrow">IN THE NUMBERS</p>
         <h2 id="tec-metrics-heading" class="metrics-title">Built at Desert Scale</h2>
       </header>
 
-      <div class="metrics-grid">
-        <div
-          v-for="metric in metrics"
-          :key="metric.label"
-          class="metric-item"
-        >
+      <div class="metrics-grid" data-aos="fade-up" data-aos-duration="800">
+        <div v-for="metric in metrics" :key="metric.label" class="metric-item">
           <p class="metric-value">{{ metric.value }}</p>
           <p class="metric-label">{{ metric.label }}</p>
         </div>
@@ -80,7 +76,7 @@ const metrics = [
 }
 
 .metric-value {
-  color: var(--color-navy-900);
+  color: #000;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 400;
@@ -130,7 +126,7 @@ const metrics = [
   }
 
   .eyebrow {
-    font-size: 13px;
+    font-size: 28px;
   }
 
   .metrics-title {
@@ -142,11 +138,11 @@ const metrics = [
   }
 
   .metric-value {
-    font-size: 42px;
+    font-size: 56px;
   }
 
   .metric-label {
-    font-size: 15px;
+    font-size: 20px;
   }
 }
 
@@ -160,7 +156,7 @@ const metrics = [
   }
 
   .metrics-title {
-    font-size: 68px;
+    font-size: 82px;
   }
 
   .metric-item {
@@ -173,6 +169,19 @@ const metrics = [
 
   .metric-label {
     font-size: 18px;
+  }
+}
+
+@media(max-width:575px) {
+  .metric-label[data-v-7b977cd2] {
+    color: #767676;
+    font-size: 14px;
+  }
+}
+
+@media(max-width:375px) {
+  .metric-value {
+    font-size: 23px;
   }
 }
 </style>

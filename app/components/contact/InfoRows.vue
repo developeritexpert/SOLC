@@ -107,11 +107,12 @@
   }
 
   .info-label {
-    font-size: 16px;
+    font-size: 25px;
   }
 
   .info-value {
-    font-size: 38px;
+    font-size: 56px;
+    line-height: 1.2;
   }
 }
 

@@ -1,11 +1,7 @@
 <template>
   <section class="contact-hero" aria-labelledby="contact-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img
-        src="/contact_page/contact-hero-bg.avif"
-        alt=""
-        class="hero-bg-img"
-      >
+      <img src="/contact_page/contact-hero-bg.avif" alt="" class="hero-bg-img">
       <div class="hero-overlay" />
     </div>
 
@@ -56,12 +52,10 @@
   inset: 0;
   background:
     linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(7, 29, 47, 0) 34.51%,
       #071d2f 70.45%,
-      #071d2f 100%
-    );
+      #071d2f 100%);
 }
 
 .hero-container {
@@ -135,12 +129,12 @@
   }
 
   .hero-title {
-    font-size: 68px;
+    font-size: 80px;
   }
 
   .hero-subcopy {
-    max-width: 780px;
-    font-size: 20.5px;
+    max-width: 892px;
+    font-size: 28px;
   }
 }
 
