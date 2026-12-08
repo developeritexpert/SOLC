@@ -54,16 +54,32 @@ const capabilities: CapabilityItem[] = [
 
 const trackRef = ref<HTMLElement | null>(null)
 const stickyRef = ref<HTMLElement | null>(null)
+const sliderRef = ref<HTMLElement | null>(null)
+
 const scrollProgress = ref(0)
 
 const total = capabilities.length
-const segmentProgress = computed(() => scrollProgress.value * (total - 1))
+
+const segmentProgress = computed(
+  () => scrollProgress.value * (total - 1),
+)
+
+function isMobile() {
+  return window.matchMedia('(max-width: 575px)').matches
+}
 
 function getCardStyle(index: number) {
   const seg = segmentProgress.value
-  const enter = index === 0 ? 1 : Math.min(1, Math.max(0, seg - (index - 1)))
+
+  const enter =
+    index === 0
+      ? 1
+      : Math.min(1, Math.max(0, seg - (index - 1)))
+
   const exit =
-    index === total - 1 ? 0 : Math.min(1, Math.max(0, seg - index))
+    index === total - 1
+      ? 0
+      : Math.min(1, Math.max(0, seg - index))
 
   const translateYPercent = (1 - enter) * 104
   const scale = 0.86 + 0.14 * enter - 0.14 * exit
@@ -73,14 +89,18 @@ function getCardStyle(index: number) {
     transform: `translate3d(0, ${translateYPercent}%, 0) scale(${scale.toFixed(4)})`,
     opacity: opacity.toFixed(4),
     zIndex: index + 1,
-    pointerEvents: (enter > 0.5 && exit < 0.5 ? 'auto' : 'none') as 'auto' | 'none',
+    pointerEvents: (enter > 0.5 && exit < 0.5 ? 'auto' : 'none') as
+      | 'auto'
+      | 'none',
   }
 }
 
 function getBarFillWidth(barIndex: number) {
   if (barIndex === 0) return '100%'
+
   const seg = segmentProgress.value
   const fill = Math.min(1, Math.max(0, seg - (barIndex - 1)))
+
   return `${(fill * 100).toFixed(2)}%`
 }
 
@@ -90,6 +110,19 @@ function getStickyTopPx(stickyEl: HTMLElement) {
 }
 
 function updateScroll() {
+  // Mobile: use horizontal slider position instead of page scroll.
+  if (isMobile()) {
+    if (!sliderRef.value) return
+
+    const slider = sliderRef.value
+    const maxScroll = slider.scrollWidth - slider.clientWidth
+
+    scrollProgress.value =
+      maxScroll > 0 ? slider.scrollLeft / maxScroll : 0
+
+    return
+  }
+
   if (!trackRef.value || !stickyRef.value) {
     scrollProgress.value = 0
     return
@@ -99,16 +132,41 @@ function updateScroll() {
   const stickyH = stickyRef.value.offsetHeight
   const span = Math.max(1, trackRef.value.offsetHeight - stickyH)
   const stickyTopPx = getStickyTopPx(stickyRef.value)
+
   const raw = (stickyTopPx - trackRect.top) / span
+
   scrollProgress.value = Math.min(1, Math.max(0, raw))
 }
 
 function scrollToStep(index: number) {
+  // Mobile: navigate horizontally to the selected card.
+  if (isMobile()) {
+    if (!sliderRef.value) return
+
+    const slider = sliderRef.value
+
+    slider.scrollTo({
+      left: index * slider.clientWidth,
+      behavior: 'smooth',
+    })
+
+    return
+  }
+
+  // Desktop/tablet: retain the original vertical scroll behavior.
   if (!trackRef.value || !stickyRef.value) return
-  const trackTop = window.scrollY + trackRef.value.getBoundingClientRect().top
-  const span = Math.max(1, trackRef.value.offsetHeight - stickyRef.value.offsetHeight)
+
+  const trackTop =
+    window.scrollY + trackRef.value.getBoundingClientRect().top
+
+  const span = Math.max(
+    1,
+    trackRef.value.offsetHeight - stickyRef.value.offsetHeight,
+  )
+
   const stickyTopPx = getStickyTopPx(stickyRef.value)
   const targetRatio = total > 1 ? index / (total - 1) : 0
+
   const targetY = trackTop - stickyTopPx + targetRatio * span
 
   window.scrollTo({
@@ -118,8 +176,19 @@ function scrollToStep(index: number) {
 }
 
 let rafId = 0
+
 function onScrollOrResize() {
   if (rafId) return
+
+  rafId = window.requestAnimationFrame(() => {
+    rafId = 0
+    updateScroll()
+  })
+}
+
+function onSliderScroll() {
+  if (!isMobile() || rafId) return
+
   rafId = window.requestAnimationFrame(() => {
     rafId = 0
     updateScroll()
@@ -128,12 +197,19 @@ function onScrollOrResize() {
 
 onMounted(() => {
   updateScroll()
-  window.addEventListener('scroll', onScrollOrResize, { passive: true })
-  window.addEventListener('resize', onScrollOrResize, { passive: true })
+
+  window.addEventListener('scroll', onScrollOrResize, {
+    passive: true,
+  })
+
+  window.addEventListener('resize', onScrollOrResize, {
+    passive: true,
+  })
 })
 
 onBeforeUnmount(() => {
   if (rafId) window.cancelAnimationFrame(rafId)
+
   window.removeEventListener('scroll', onScrollOrResize)
   window.removeEventListener('resize', onScrollOrResize)
 })
@@ -147,11 +223,14 @@ onBeforeUnmount(() => {
       <div ref="trackRef" class="capability-scroll-track">
         <div ref="stickyRef" class="capability-sticky">
           <div class="capability-wrapper">
+
             <!-- Left Photo Card -->
             <div class="capability-media-card">
               <img src="/common/construction-plant-towers.avif" alt="Industrial process towers and piping"
                 class="capability-bg-img">
+
               <div class="capability-media-overlay" aria-hidden="true" />
+
               <h2 id="capability-heading" class="capability-media-title">
                 Our<br>
                 Capability
@@ -165,12 +244,15 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- Right Stacked Cards -->
-            <div class="capability-stack">
+            <!-- Right Cards / Mobile Slider -->
+            <div ref="sliderRef" class="capability-stack" @scroll.passive="onSliderScroll">
               <article v-for="(item, index) in capabilities" :key="item.number" class="capability-detail-card"
                 :style="getCardStyle(index)">
                 <div class="detail-header">
-                  <span class="detail-num">{{ item.number }}</span>
+                  <span class="detail-num">
+                    {{ item.number }}
+                  </span>
+
                   <h3 class="detail-title">
                     {{ item.titleLines[0] }}<br>
                     {{ item.titleLines[1] }}
@@ -185,11 +267,13 @@ onBeforeUnmount(() => {
                   <li v-for="point in item.points" :key="point" class="detail-item">
                     <img src="/common/checkmark.svg" alt="" aria-hidden="true" class="check-icon" width="14"
                       height="12">
+
                     <span>{{ point }}</span>
                   </li>
                 </ul>
               </article>
             </div>
+
           </div>
         </div>
       </div>
@@ -233,7 +317,8 @@ onBeforeUnmount(() => {
 
 .capability-sticky {
   position: sticky;
-  top: min(76px, calc(100vh - var(--cap-media-h) - 18px - var(--cap-stack-h) - 16px));
+  top: min(76px,
+      calc(100vh - var(--cap-media-h) - 18px - var(--cap-stack-h) - 16px));
 }
 
 .capability-wrapper {
@@ -395,6 +480,7 @@ onBeforeUnmount(() => {
   object-fit: contain;
 }
 
+/* TABLET + DESKTOP: ORIGINAL SCROLL ANIMATION */
 @media (min-width: 768px) {
   .capability-scroll-track {
     --cap-card-h: 530px;
@@ -612,15 +698,137 @@ onBeforeUnmount(() => {
   }
 }
 
-@media(max-width:575px) {
+/* MOBILE: HORIZONTAL SWIPE SLIDER, NO STICKY PINNING */
+@media (max-width: 575px) {
+  .capability-section {
+    padding-block: 32px 48px;
+  }
+
+  .capability-scroll-track {
+    min-height: 0;
+  }
+
+  .capability-sticky {
+    position: relative;
+    top: auto;
+  }
+
+  .capability-wrapper {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .capability-media-card {
+    height: 240px;
+    min-height: 240px;
+    padding: 28px 24px 22px;
+  }
+
   .capability-media-title {
     font-size: 45px;
   }
+
+  .capability-stack {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 16px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .capability-stack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .capability-detail-card {
+    position: relative;
+    inset: auto;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    min-height: 500px;
+    padding: 28px 24px;
+    overflow-y: visible;
+    overflow-x: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: auto !important;
+    pointer-events: auto !important;
+    will-change: auto;
+  }
+
+  .capability-detail-card:first-child {
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: auto !important;
+  }
+
+  .detail-header {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .detail-num {
+    font-size: 48px;
+  }
+
+  .detail-title {
+    font-size: 22px;
+  }
+
+  .detail-summary {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+
+  .detail-list {
+    gap: 12px;
+  }
+
+  .detail-item {
+    font-size: 12px;
+    line-height: 1.55;
+    gap: 10px;
+  }
+
+  .check-icon {
+    width: 12px;
+    height: 10px;
+    margin-top: 3px;
+  }
+
+  .media-progress {
+    gap: 8px;
+  }
+
+  .media-bar {
+    width: 40px;
+    height: 3px;
+  }
 }
 
-@media(max-width:375px) {
-  .capability-media-title[data-v-c6725e28] {
+@media (max-width: 375px) {
+  .capability-media-title {
     font-size: 37px;
+  }
+
+  .capability-detail-card {
+    padding: 24px 20px;
+  }
+
+  .detail-title {
+    font-size: 20px;
   }
 }
 </style>
