@@ -36,38 +36,41 @@ function handleSubmit() {
               so we can better assist you.
             </p>
 
-            <form class="contact-form" @submit.prevent="handleSubmit">
-              <div class="field-row">
-                <input v-model="form.firstName" type="text" required aria-label="First Name" placeholder="First Name*"
-                  class="field-input">
-                <input v-model="form.lastName" type="text" required aria-label="Last Name" placeholder="Last Name*"
-                  class="field-input">
-              </div>
 
-              <div class="field-row">
-                <input v-model="form.phone" type="tel" required aria-label="Phone" placeholder="Phone*"
-                  class="field-input">
-                <input v-model="form.email" type="email" required aria-label="Email" placeholder="Email*"
-                  class="field-input">
-              </div>
-
-              <input v-model="form.companyName" type="text" aria-label="Company Name" placeholder="Company Name"
-                class="field-input">
-
-              <textarea v-model="form.message" rows="6" aria-label="Message" placeholder="Message"
-                class="field-input field-textarea" />
-
-              <div class="submit-row">
-                <button type="submit" class="submit-btn">
-                  Send A Request
-                </button>
-              </div>
-
-              <p v-if="submitted" class="form-status" role="status">
-                Thank you. Your message has been received and our team will reach out shortly.
-              </p>
-            </form>
           </div>
+        </div>
+        <div class="bottom-form-wrap">
+          <form class="contact-form" @submit.prevent="handleSubmit">
+            <div class="field-row">
+              <input v-model="form.firstName" type="text" required aria-label="First Name" placeholder="First Name*"
+                class="field-input">
+              <input v-model="form.lastName" type="text" required aria-label="Last Name" placeholder="Last Name*"
+                class="field-input">
+            </div>
+
+            <div class="field-row">
+              <input v-model="form.phone" type="tel" required aria-label="Phone" placeholder="Phone*"
+                class="field-input">
+              <input v-model="form.email" type="email" required aria-label="Email" placeholder="Email*"
+                class="field-input">
+            </div>
+
+            <input v-model="form.companyName" type="text" aria-label="Company Name" placeholder="Company Name"
+              class="field-input">
+
+            <textarea v-model="form.message" rows="6" aria-label="Message" placeholder="Message"
+              class="field-input field-textarea" />
+
+            <div class="submit-row">
+              <button type="submit" class="submit-btn">
+                Send A Request
+              </button>
+            </div>
+
+            <p v-if="submitted" class="form-status" role="status">
+              Thank you. Your message has been received and our team will reach out shortly.
+            </p>
+          </form>
         </div>
       </div>
     </div>
@@ -75,6 +78,11 @@ function handleSubmit() {
 </template>
 
 <style scoped>
+.bottom-form-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
 .message-form-section {
   background-color: var(--color-white);
   padding-block: 32px 84px;
@@ -108,6 +116,7 @@ function handleSubmit() {
   color: #64748b;
   font-size: 12.5px;
   line-height: 1.62;
+  max-width: 600px;
   margin-bottom: 34px;
 }
 
@@ -126,28 +135,27 @@ function handleSubmit() {
 .field-input {
   width: 100%;
   background-color: var(--color-white);
-  border: 1.5px solid #cbd5e1;
+  border: unset;
   border-radius: 8px;
-  padding: 15px 18px;
+  padding: 30px 18px;
   font-family: inherit;
   font-size: 13px;
   color: var(--color-text-dark);
   outline: none;
-  box-shadow: 0 1px 2px rgba(17, 50, 81, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field-input::placeholder {
-  color: #64748b;
+  color: #818B93;
 }
 
 .field-input:hover {
-  border-color: #94a3b8;
+  border-color: #94a3b800;
 }
 
 .field-input:focus {
-  border-color: var(--color-navy-900);
-  box-shadow: 0 0 0 3px rgba(17, 50, 81, 0.1);
+  border-color: unset;
+  box-shadow: unset;
 }
 
 .field-textarea {
@@ -222,7 +230,7 @@ function handleSubmit() {
   }
 
   .form-intro {
-    font-size: 15.5px;
+    font-size: 20px;
     margin-bottom: 42px;
   }
 
@@ -232,9 +240,9 @@ function handleSubmit() {
   }
 
   .field-input {
-    padding: 18px 22px;
+    padding: 30px 22px;
     border-radius: 10px;
-    font-size: 15.5px;
+    font-size: 20px;
   }
 
   .field-textarea {

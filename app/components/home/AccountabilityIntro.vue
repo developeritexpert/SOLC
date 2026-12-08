@@ -226,8 +226,8 @@ onUnmounted(() => {
 }
 
 @media(max-width:375px) {
-  .statement[data-v-b2054654] {
-    font-size: 18px;
+  .statement {
+    font-size: 17px;
   }
 }
 </style>
