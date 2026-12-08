@@ -57,7 +57,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="container hero-container">
-      <div class="hero-copy">
+      <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
         <span class="hero-eyebrow">ABOUT US</span>
 
         <h1 id="about-hero-heading" class="hero-title">
@@ -67,7 +67,7 @@ onBeforeUnmount(() => {
         </h1>
       </div>
 
-      <p class="hero-subcopy">
+      <p class="hero-subcopy" data-aos="fade-up" data-aos-duration="800">
         SOLC is a top-tier team that provides turn-key construction, maintenance,
         and decommissioning services for industrial sectors.
       </p>
@@ -179,17 +179,17 @@ onBeforeUnmount(() => {
 
   .hero-eyebrow {
     padding: 8px 20px;
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 22px;
   }
 
   .hero-title {
-    font-size: 68px;
+    font-size: 80px;
   }
 
   .hero-subcopy {
     max-width: 820px;
-    font-size: 21px;
+    font-size: 32px;
   }
 }
 
@@ -217,6 +217,16 @@ onBeforeUnmount(() => {
   .hero-subcopy {
     max-width: 980px;
     font-size: 25px;
+  }
+}
+
+@media(max-width:575px) {
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .hero-subcopy {
+    font-size: 16px;
   }
 }
 </style>

@@ -44,7 +44,11 @@ const steps = [
 
       <div class="tech-grid" data-aos="zoom-in" data-aos-duration="800">
         <article v-for="step in steps" :key="step.number" class="tech-card">
-          <span class="step-number">{{ step.number }}</span>
+          <div class="arti-top">
+            <span class="step-number">{{ step.number }}</span>
+            <img src="/common/poly-cap.png" alt="Poly Cap" class="arti-img" />
+          </div>
+
           <h3 class="step-title">{{ step.title }}</h3>
           <p class="step-description">{{ step.description }}</p>
         </article>
@@ -54,6 +58,16 @@ const steps = [
 </template>
 
 <style scoped>
+.arti-top {
+  position: relative;
+}
+
+.arti-img {
+  position: absolute;
+  top: -12px;
+  left: -6px;
+}
+
 .tech-section {
   padding-block: 72px;
   background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 124.62%);
@@ -98,7 +112,7 @@ const steps = [
 
 .tech-card {
   background-color: var(--color-white);
-  border: 1px solid var(--color-border-light);
+  border: 1px solid #FF00001A;
   border-radius: 14px;
   padding: 26px 24px;
 }

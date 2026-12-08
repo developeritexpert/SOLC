@@ -733,7 +733,7 @@ const pillars = [
     padding: 16px 30px;
   }
 
-  .connect-text[data-v-2ffab164] {
+  .connect-text {
     font-size: 15px;
     max-width: 200px;
   }

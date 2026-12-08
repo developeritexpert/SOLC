@@ -1,15 +1,11 @@
 <template>
   <section class="owners-team-section" aria-labelledby="about-owners-heading">
     <div class="owners-navy-backdrop" aria-hidden="true">
-      <img
-        src="/common/owners-swirl-watermark.png"
-        alt=""
-        class="owners-watermark"
-      >
+      <img src="/common/owners-swirl-watermark.png" alt="" class="owners-watermark">
     </div>
 
     <div class="container owners-inner">
-      <div class="owners-header-grid">
+      <div class="owners-header-grid" data-aos="fade-up" data-aos-duration="800">
         <h2 id="about-owners-heading" class="owners-title">
           Owners Run Your<br>
           Work.
@@ -37,11 +33,8 @@
       </div>
 
       <div class="owners-feature-media">
-        <img
-          src="/aboutus_page/owners-field-leadership.avif"
-          alt="SOLC field engineers reviewing plans on site"
-          class="owners-feature-img"
-        >
+        <img src="/aboutus_page/owners-field-leadership.avif" alt="SOLC field engineers reviewing plans on site"
+          class="owners-feature-img">
       </div>
     </div>
   </section>
@@ -106,22 +99,38 @@
   margin-bottom: 16px;
 }
 
+
+
 .owners-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 6px;
-  padding: 12px 26px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 13px 28px;
   border-radius: 5px;
   background-color: var(--color-red-600);
   color: var(--color-white);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
-.owners-cta:hover {
+.owners-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: var(--color-red-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.owners-cta:hover::before {
+  transform: scaleX(1);
 }
 
 .owners-feature-media {
@@ -139,6 +148,11 @@
   box-shadow: 0 24px 60px rgba(7, 29, 47, 0.14);
 }
 
+.owners-intro {
+  padding-top: 120px;
+  margin-left: -100px;
+}
+
 @media (min-width: 768px) {
   .owners-team-section {
     padding-top: 84px;
@@ -150,7 +164,7 @@
   }
 
   .owners-header-grid {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 1.2fr 1.1fr;
     gap: 48px;
     align-items: start;
   }
@@ -176,12 +190,12 @@
   }
 
   .owners-title {
-    font-size: 64px;
+    font-size: 80px;
   }
 
   .owners-paragraph {
-    max-width: 640px;
-    font-size: 16px;
+    max-width: 1200px;
+    font-size: 20px;
     margin-bottom: 20px;
   }
 
@@ -191,7 +205,7 @@
   }
 
   .owners-feature-media {
-    max-width: 1040px;
+    max-width: 1200px;
   }
 
   .owners-feature-img {
@@ -241,5 +255,15 @@
   .owners-feature-img {
     border-radius: 26px;
   }
+}
+
+
+@media(max-width:991px) {
+  .owners-intro {
+    padding-top: 0;
+    margin-left: 0;
+  }
+
+
 }
 </style>
