@@ -218,6 +218,7 @@ onUnmounted(() => {
     font-size: 24px;
     max-width: 250px;
     margin-inline: auto;
+    line-height: 1.2;
   }
 
   .statement {

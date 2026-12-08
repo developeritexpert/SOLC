@@ -468,6 +468,10 @@ onBeforeUnmount(() => {
   transform: scaleX(1);
 }
 
+.nav-item:has(.nav-link.is-active)::after {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .brand-logo-img {
     width: 80px;

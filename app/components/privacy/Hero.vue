@@ -1,11 +1,7 @@
 <template>
   <section class="privacy-hero" aria-labelledby="privacy-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img
-        src="/privacy_page/privacy-hero-bg.avif"
-        alt=""
-        class="hero-bg-img"
-      >
+      <img src="/privacy_page/privacy-hero-bg.avif" alt="" class="hero-bg-img">
       <div class="hero-overlay" />
     </div>
 
@@ -44,12 +40,10 @@
   inset: 0;
   background:
     linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
-    linear-gradient(
-      180deg,
+    linear-gradient(180deg,
       rgba(7, 29, 47, 0) 34.51%,
       #071d2f 70.45%,
-      #071d2f 100%
-    );
+      #071d2f 100%);
 }
 
 .hero-container {
@@ -79,7 +73,7 @@
   }
 
   .hero-title {
-    font-size: 66px;
+    font-size: 78px;
   }
 }
 
@@ -91,6 +85,12 @@
 
   .hero-title {
     font-size: 82px;
+  }
+}
+
+@media(max-width:575px) {
+  .hero-title {
+    font-size: 45px;
   }
 }
 </style>

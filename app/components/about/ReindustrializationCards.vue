@@ -328,7 +328,7 @@ onBeforeUnmount(() => {
   border: 1px solid #eef2f6;
   border-radius: 14px;
   padding: 28px 24px;
-  box-shadow: 0 12px 36px rgba(8, 27, 51, 0.05);
+  box-shadow: 0 0px 36px rgba(8, 27, 51, 0.05);
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease,

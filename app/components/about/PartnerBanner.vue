@@ -24,8 +24,8 @@
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  min-height: 100vh;
+  align-items: end;
+  min-height: 85vh;
   padding: 44px 32px;
   border-radius: 20px;
   background-color: #081e3a;
@@ -73,7 +73,7 @@
 
   .partner-card {
     /* min-height: 440px; */
-    padding: 72px;
+    padding: 112px 150px;
     border-radius: 26px;
   }
 

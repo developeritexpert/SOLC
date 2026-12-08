@@ -45,7 +45,8 @@
 
           <ul class="policy-list">
             <li>To respond to inquiries and communicate about projects, bids, and services.</li>
-            <li>To perform contracts, manage projects, and administer client, vendor, and subcontractor relationships.</li>
+            <li>To perform contracts, manage projects, and administer client, vendor, and subcontractor relationships.
+            </li>
             <li>To evaluate job applications and manage recruiting.</li>
             <li>To operate, secure, and improve the Site.</li>
             <li>To meet legal, regulatory, safety, licensing, insurance, and audit obligations.</li>
@@ -214,7 +215,7 @@
 .policy-heading {
   color: var(--color-navy-900);
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
   font-weight: 400;
   line-height: 1.25;
   margin-bottom: 12px;
@@ -222,7 +223,7 @@
 
 .policy-paragraph {
   color: #475569;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.65;
   margin-bottom: 14px;
 }
@@ -281,13 +282,13 @@
   }
 
   .policy-heading {
-    font-size: 27px;
+    font-size: 32px;
     margin-bottom: 16px;
   }
 
   .policy-paragraph,
   .policy-list {
-    font-size: 16px;
+    font-size: 20px;
   }
 }
 
@@ -317,6 +318,16 @@
   .policy-list {
     font-size: 19.5px;
     gap: 10px;
+  }
+}
+
+@media(max-width:575px) {
+  .policy-heading {
+    font-size: 23px;
+  }
+
+  .policy-paragraph {
+    font-size: 15px;
   }
 }
 </style>
