@@ -12,7 +12,9 @@ const metrics = [
     <div class="container">
       <header class="metrics-header" data-aos="fade-up" data-aos-duration="800">
         <p class="eyebrow">IN THE NUMBERS</p>
-        <h2 id="tec-metrics-heading" class="metrics-title">Built at Desert Scale</h2>
+        <h2 id="tec-metrics-heading" class="metrics-title">
+          Built at Desert Scale
+        </h2>
       </header>
 
       <div class="metrics-grid" data-aos="fade-up" data-aos-duration="800">
@@ -61,18 +63,77 @@ const metrics = [
 }
 
 .metric-item {
-  padding: 28px 16px;
+  position: relative;
+  padding: 36px 16px 48px;
   text-align: center;
   border-right: 1px solid #edf0f4;
   border-bottom: 1px solid #edf0f4;
 }
 
+/* Remove borders between the last items */
 .metric-item:nth-child(2n) {
   border-right: 0;
 }
 
 .metric-item:nth-child(n + 3) {
   border-bottom: 0;
+}
+
+/* Common plus icon styles */
+.metric-item::before,
+.metric-item::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  background-image: url("/common/plus-icon.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+  animation: metricPlusBlink 1.4s ease-in-out infinite;
+}
+
+/* Top plus icon */
+.metric-item::before {
+  top: -7px;
+}
+
+/* Bottom plus icon */
+.metric-item::after {
+  bottom: -7px;
+}
+
+/* Staggered blinking */
+.metric-item:nth-child(2)::before,
+.metric-item:nth-child(2)::after {
+  animation-delay: 0.35s;
+}
+
+.metric-item:nth-child(3)::before,
+.metric-item:nth-child(3)::after {
+  animation-delay: 0.7s;
+}
+
+.metric-item:nth-child(4)::before,
+.metric-item:nth-child(4)::after {
+  animation-delay: 1.05s;
+}
+
+/* Blink without changing position */
+@keyframes metricPlusBlink {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.2);
+  }
 }
 
 .metric-value {
@@ -90,13 +151,14 @@ const metrics = [
   line-height: 1.4;
 }
 
+/* Tablet and desktop */
 @media (min-width: 768px) {
   .metrics-grid {
     grid-template-columns: repeat(4, 1fr);
   }
 
   .metric-item {
-    padding: 36px 20px;
+    padding: 36px 20px 48px;
     border-bottom: 0;
     border-right: 1px solid #edf0f4;
   }
@@ -134,7 +196,7 @@ const metrics = [
   }
 
   .metric-item {
-    padding: 44px 24px;
+    padding: 44px 24px 54px;
   }
 
   .metric-value {
@@ -160,7 +222,7 @@ const metrics = [
   }
 
   .metric-item {
-    padding: 54px 30px;
+    padding: 54px 30px 64px;
   }
 
   .metric-value {
@@ -172,16 +234,25 @@ const metrics = [
   }
 }
 
-@media(max-width:575px) {
-  .metric-label[data-v-7b977cd2] {
+@media (max-width: 575px) {
+  .metric-label {
     color: #767676;
     font-size: 14px;
   }
 }
 
-@media(max-width:375px) {
+@media (max-width: 375px) {
   .metric-value {
     font-size: 23px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .metric-item::before,
+  .metric-item::after {
+    animation: none;
   }
 }
 </style>

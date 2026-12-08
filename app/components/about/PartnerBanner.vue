@@ -1,15 +1,11 @@
 <template>
   <section class="partner-banner-section" aria-label="Our partnership commitment">
-    <div class="container">
+    <div class="container-fluid">
       <div class="partner-card">
-        <img
-          src="/aboutus_page/partner-banner-offshore.avif"
-          alt="Illuminated industrial offshore facility at dusk"
-          class="partner-bg-img"
-        >
+        <img src="/common/text-bg.png" alt="Illuminated industrial offshore facility at dusk" class="partner-bg-img">
         <div class="partner-overlay" aria-hidden="true" />
 
-        <p class="partner-statement">
+        <p class="partner-statement" data-aos="fade-up" data-aos-duration="800">
           We partner with clients to deliver reliable industrial services,
           exceptional workmanship, and safe, efficient solutions built to last.
         </p>
@@ -29,7 +25,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: 300px;
+  min-height: 100vh;
   padding: 44px 32px;
   border-radius: 20px;
   background-color: #081e3a;
@@ -47,12 +43,10 @@
 .partner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(6, 20, 40, 0.85) 0%,
-    rgba(6, 20, 40, 0.45) 55%,
-    rgba(6, 20, 40, 0.25) 100%
-  );
+  /* background: linear-gradient(90deg,
+      rgba(6, 20, 40, 0.85) 0%,
+      rgba(6, 20, 40, 0.45) 55%,
+      rgba(6, 20, 40, 0.25) 100%); */
 }
 
 .partner-statement {
@@ -67,7 +61,7 @@
 
 @media (min-width: 768px) {
   .partner-card {
-    min-height: 360px;
+    /* min-height: 360px; */
     padding: 56px 56px;
   }
 }
@@ -78,14 +72,14 @@
   }
 
   .partner-card {
-    min-height: 440px;
+    /* min-height: 440px; */
     padding: 72px;
     border-radius: 26px;
   }
 
   .partner-statement {
-    max-width: 560px;
-    font-size: 29px;
+    max-width: 671px;
+    font-size: 42px;
   }
 }
 
@@ -95,7 +89,7 @@
   }
 
   .partner-card {
-    min-height: 540px;
+    min-height: 100vh;
     padding: 92px;
     border-radius: 32px;
   }
@@ -103,6 +97,18 @@
   .partner-statement {
     max-width: 680px;
     font-size: 36px;
+  }
+}
+
+@media(max-width:991px) {
+  .partner-statement {
+    font-size: 26px;
+  }
+}
+
+@media(max-width:575px) {
+  .partner-statement {
+    font-size: 20px;
   }
 }
 </style>

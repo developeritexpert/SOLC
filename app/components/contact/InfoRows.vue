@@ -2,7 +2,7 @@
   <section class="info-rows-section" aria-label="Contact information">
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
-    <div class="container info-rows-inner">
+    <div class="container info-rows-inner" data-aos="fade-up" data-aos-duration="800">
       <div class="info-row">
         <span class="info-label">Address</span>
         <div class="info-value">
@@ -137,6 +137,20 @@
 
   .info-value {
     font-size: 48px;
+  }
+}
+
+@media(max-width:575px) {
+  .info-value {
+    font-size: 26px;
+  }
+
+  .info-label {
+    font-size: 17px;
+  }
+
+  .info-rows-section {
+    padding-block: 20px;
   }
 }
 </style>

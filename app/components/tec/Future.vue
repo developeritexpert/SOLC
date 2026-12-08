@@ -1,7 +1,7 @@
 <template>
   <section class="future-section" aria-labelledby="tec-future-heading">
     <img src="/common/owners-swirl-watermark.png" alt="" aria-hidden="true" class="future-watermark">
-
+    <img src="/common/curved-vector.png" alt="" class="curved-vector">
     <div class="container future-inner">
       <div class="future-grid">
         <div class="future-media" data-aos="fade-up" data-aos-duration="800">
@@ -37,6 +37,13 @@
   background-color: var(--color-white);
   padding-top: 24px;
   padding-bottom: 84px;
+}
+
+.curved-vector {
+  position: absolute;
+  right: -20px;
+  height: 500px;
+  top: 0;
 }
 
 .future-watermark {
@@ -178,6 +185,13 @@
 
   .future-paragraph {
     font-size: 18px;
+  }
+
+  .curved-vector {
+    right: -20px;
+    height: 450px;
+    top: unset;
+    bottom: 0;
   }
 }
 

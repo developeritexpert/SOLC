@@ -22,7 +22,7 @@ function handleSubmit() {
   <section class="message-form-section" aria-labelledby="send-message-heading">
     <div class="container-fluid">
       <div class="form-card">
-        <div class="form-grid">
+        <div class="form-grid" data-aos="fade-up" data-aos-duration="800">
           <div class="form-left">
             <h2 id="send-message-heading" class="form-heading">
               Send Us a Message
@@ -39,7 +39,7 @@ function handleSubmit() {
 
           </div>
         </div>
-        <div class="bottom-form-wrap">
+        <div class="bottom-form-wrap" data-aos="fade-up" data-aos-duration="800">
           <form class="contact-form" @submit.prevent="handleSubmit">
             <div class="field-row">
               <input v-model="form.firstName" type="text" required aria-label="First Name" placeholder="First Name*"
@@ -114,7 +114,7 @@ function handleSubmit() {
 
 .form-intro {
   color: #64748b;
-  font-size: 12.5px;
+  font-size: 18px;
   line-height: 1.62;
   max-width: 600px;
   margin-bottom: 34px;
@@ -137,9 +137,9 @@ function handleSubmit() {
   background-color: var(--color-white);
   border: unset;
   border-radius: 8px;
-  padding: 30px 18px;
+  padding: 22px 18px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--color-text-dark);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -168,21 +168,35 @@ function handleSubmit() {
 }
 
 .submit-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 0;
-  padding: 12px 24px;
+  padding: 15px 27px;
   border-radius: 5px;
   background-color: var(--color-red-600);
   color: var(--color-white);
   font-size: 12px;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
-.submit-btn:hover {
+.submit-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: var(--color-red-700);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.submit-btn:hover::before {
+  transform: scaleX(1);
 }
 
 .form-status {
@@ -307,6 +321,66 @@ function handleSubmit() {
 
   .form-status {
     font-size: 18.5px;
+  }
+}
+
+@media(max-width:1599px) {
+  .form-heading {
+    font-size: 40px;
+  }
+
+  .form-grid {
+    grid-template-columns: 460px 1fr;
+  }
+
+  .bottom-form-wrap {
+    max-width: 900px;
+    margin-inline: auto;
+  }
+}
+
+@media(max-width:1199px) {
+  .form-grid {
+    grid-template-columns: 340px 1fr;
+  }
+
+  .form-intro {
+    font-size: 15px;
+  }
+
+  .form-heading {
+    font-size: 34px;
+  }
+}
+
+@media(max-width:991px) {
+  .form-grid {
+    grid-template-columns: 170px 1fr;
+  }
+
+  .form-heading {
+    font-size: 32px;
+  }
+}
+
+@media(max-width:575px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .form-heading {
+    font-size: 35px;
+  }
+
+  .field-input {
+    padding: 19px 18px;
+    font-size: 13px;
+  }
+
+  .form-card {
+    padding: 35px 14px;
+
   }
 }
 </style>

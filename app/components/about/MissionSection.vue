@@ -1,11 +1,59 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
+
+const statementRef = ref<HTMLElement | null>(null)
+
+let ctx: gsap.Context | undefined
+let split: SplitText | undefined
+
+onMounted(() => {
+  gsap.registerPlugin(ScrollTrigger, SplitText)
+
+  ctx = gsap.context(() => {
+    if (!statementRef.value) return
+
+    split = SplitText.create(statementRef.value, {
+      type: 'words',
+      wordsClass: 'statement-word',
+    })
+
+    gsap.fromTo(
+      split.words,
+      {
+        color: '#C7C7C7',
+      },
+      {
+        color: '#000000',
+        stagger: 0.08,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: statementRef.value,
+          start: 'top 85%',
+          end: 'bottom 45%',
+          scrub: 1,
+        },
+      }
+    )
+  })
+})
+
+onUnmounted(() => {
+  ctx?.revert()
+  split?.revert()
+})
+</script>
+
 <template>
   <section class="mission-section" aria-labelledby="about-mission-heading">
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
-    <div class="container mission-inner">
+    <div class="container mission-inner" data-aos="fade-up" data-aos-duration="800">
       <p id="about-mission-heading" class="eyebrow">OUR MISSION</p>
 
-      <p class="statement">
+      <p ref="statementRef" class="statement">
         SOLC is more than a service provider, we're your trusted partner that
         is committed to delivering excellence in every aspect of construction. We
         are dedicated to fully understanding your needs and exceeding expectations.
@@ -54,7 +102,7 @@
 }
 
 .statement {
-  color: #162032;
+  color: #C7C7C7;
   font-size: clamp(1.2rem, 2.2vw, 1.55rem);
   font-weight: 400;
   line-height: 1.52;
@@ -74,12 +122,12 @@
   }
 
   .eyebrow {
-    font-size: 16px;
+    font-size: 26px;
     margin-bottom: 20px;
   }
 
   .statement {
-    font-size: 30px;
+    font-size: 29px;
   }
 }
 
@@ -106,9 +154,16 @@
   }
 }
 
-@media(max-width:575px) {
+@media (max-width: 1599px) {
+
+  .eyebrow {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 575px) {
   .statement {
-    font-size: 24px;
+    font-size: 18px;
   }
 }
 </style>

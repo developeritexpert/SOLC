@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+
 interface CapabilityItem {
   number: string
   titleLines: [string, string]
@@ -62,6 +64,10 @@ const total = capabilities.length
 
 const segmentProgress = computed(
   () => scrollProgress.value * (total - 1),
+)
+
+const activeSlide = computed(() =>
+  Math.min(total - 1, Math.round(segmentProgress.value)),
 )
 
 function isMobile() {
@@ -175,6 +181,19 @@ function scrollToStep(index: number) {
   })
 }
 
+// Mobile: Previous / Next navigation.
+function moveSlide(direction: 'prev' | 'next') {
+  const nextIndex = Math.max(
+    0,
+    Math.min(
+      total - 1,
+      activeSlide.value + (direction === 'next' ? 1 : -1),
+    ),
+  )
+
+  scrollToStep(nextIndex)
+}
+
 let rafId = 0
 
 function onScrollOrResize() {
@@ -222,6 +241,7 @@ onBeforeUnmount(() => {
     <div class="container capability-inner">
       <div ref="trackRef" class="capability-scroll-track">
         <div ref="stickyRef" class="capability-sticky">
+
           <div class="capability-wrapper">
 
             <!-- Left Photo Card -->
@@ -275,6 +295,20 @@ onBeforeUnmount(() => {
             </div>
 
           </div>
+
+          <!-- Mobile Navigation: Outside capability-wrapper -->
+          <div class="mobile-slide-controls">
+            <button type="button" class="slide-arrow" :disabled="activeSlide === 0" aria-label="Previous capability"
+              @click="moveSlide('prev')">
+              <span aria-hidden="true">&larr;</span>
+            </button>
+
+            <button type="button" class="slide-arrow" :disabled="activeSlide === total - 1" aria-label="Next capability"
+              @click="moveSlide('next')">
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
         </div>
       </div>
     </div>
@@ -480,6 +514,11 @@ onBeforeUnmount(() => {
   object-fit: contain;
 }
 
+/* Navigation hidden outside mobile */
+.mobile-slide-controls {
+  display: none;
+}
+
 /* TABLET + DESKTOP: ORIGINAL SCROLL ANIMATION */
 @media (min-width: 768px) {
   .capability-scroll-track {
@@ -516,7 +555,7 @@ onBeforeUnmount(() => {
     position: absolute;
     inset: 0;
     height: 100%;
-    padding: 32px 32px;
+    padding: 32px;
     overflow: hidden;
     transform: translate3d(0, 104%, 0) scale(0.86);
     opacity: 0.45;
@@ -549,7 +588,7 @@ onBeforeUnmount(() => {
   }
 
   .capability-scroll-track {
-    --cap-card-h: 600px;
+    --cap-card-h: 740px;
     --cap-scroll-span: 980px;
   }
 
@@ -698,7 +737,7 @@ onBeforeUnmount(() => {
   }
 }
 
-/* MOBILE: HORIZONTAL SWIPE SLIDER, NO STICKY PINNING */
+/* MOBILE: HORIZONTAL SLIDER, NO STICKY PINNING */
 @media (max-width: 575px) {
   .capability-section {
     padding-block: 32px 48px;
@@ -808,6 +847,46 @@ onBeforeUnmount(() => {
     margin-top: 3px;
   }
 
+  /* Navigation outside capability-wrapper */
+  .mobile-slide-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    max-width: 960px;
+    margin: 16px auto 0;
+  }
+
+  .slide-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--color-navy-900);
+    border-radius: 50%;
+    background: var(--color-navy-900);
+    color: var(--color-white);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .slide-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .slide-arrow:not(:disabled):active {
+    background: transparent;
+    color: var(--color-navy-900);
+  }
+
   .media-progress {
     gap: 8px;
   }
@@ -815,6 +894,12 @@ onBeforeUnmount(() => {
   .media-bar {
     width: 40px;
     height: 3px;
+  }
+
+  .slide-arrow span {
+    height: auto;
+    display: block;
+    margin-top: -7px;
   }
 }
 
