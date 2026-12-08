@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
   text-align: center;
   color: #fff;
   font-size: 14px;
-  font-size: 400;
+  font-weight: 500;
 }
 
 @media (min-width: 1024px) {
