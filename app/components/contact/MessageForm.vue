@@ -92,10 +92,8 @@ function handleSubmit() {
   max-width: 100%;
   margin-inline: auto;
   background-color: #f4f6f9;
-  border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 44px 24px;
-  box-shadow: 0 10px 30px rgba(17, 50, 81, 0.04);
 }
 
 .form-grid {

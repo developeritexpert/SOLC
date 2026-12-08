@@ -253,8 +253,8 @@ onBeforeUnmount(() => {
     font-size: 50px;
   }
 
-  .hero-statement[data-v-ff5b0e77] {
-    font-size: 20px;
+  .hero-statement {
+    font-size: 18px;
     margin-top: 300px;
   }
 }

@@ -47,8 +47,11 @@
 .commitments-section {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%);
+  /* background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%); */
   padding-block: 48px 32px;
+  background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%);
+
+  padding-bottom: 100px;
 }
 
 .watermark-text {

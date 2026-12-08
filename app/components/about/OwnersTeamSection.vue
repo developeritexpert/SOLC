@@ -145,7 +145,7 @@
   object-fit: cover;
   object-position: center 22%;
   border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(7, 29, 47, 0.14);
+  box-shadow: 0 8px 60px rgba(7, 29, 47, 0.14);
 }
 
 .owners-intro {

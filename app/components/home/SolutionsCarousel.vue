@@ -229,6 +229,20 @@ onBeforeUnmount(() => {
   background-color: var(--color-white);
   padding-block: 56px 76px;
   overflow: hidden;
+  position: relative;
+}
+
+.solutions-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.12) 50%,
+      rgba(0, 0, 0, 0) 100%);
 }
 
 .solutions-header {
@@ -537,7 +551,7 @@ onBeforeUnmount(() => {
 
 @media(max-width:991px) {
   .solutions-section {
-    padding-top: 0;
+    padding-top: 50px;
   }
 }
 

@@ -189,7 +189,7 @@
 
   .banner-card {
     border-radius: 26px;
-    padding: 40px 64px 96px;
+    padding: 40px 64px 126px;
   }
 
   .banner-top-meta {

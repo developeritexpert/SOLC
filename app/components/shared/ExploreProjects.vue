@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .explore-projects {
-  background-color: var(--color-white);
+  background-color: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%);
   padding-block: 80px 96px;
   overflow: hidden;
 }
@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   border-radius: 16px;
   background-color: var(--color-navy-900);
-  box-shadow: 0 18px 46px rgba(8, 27, 51, 0.15);
+  box-shadow: 0 0px 46px rgba(8, 27, 51, 0.15);
   transform-origin: center center;
   will-change: transform, opacity;
 }
