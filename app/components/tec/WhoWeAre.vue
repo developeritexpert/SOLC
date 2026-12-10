@@ -25,14 +25,16 @@
           <span class="accent-bar" aria-hidden="true" />
 
           <p class="who-paragraph">
-            Located in Tonopah, Nevada, TEC operates the Crescent Dunes Solar Energy Project,
-            a pioneering utility-scale solar power plant in the heartland of the Mojave Desert.
+            SOLC proudly acquired this $1 billion, 110 MW utility-scale solar power plant
+            in Tonopah, Nevada — stepping in to revitalize the Crescent Dunes Solar Energy
+            Project in the heartland of the Mojave Desert!
           </p>
 
           <p class="who-paragraph">
-            The 110 MW facility generates clean power for nearly 100,000 homes using concentrating
-            solar power (CSP) technology and molten salt thermal storage, delivering reliable
-            electricity even after the sun sets.
+            Built at an original $1B scale with 110 MW of net power capacity, the facility
+            generates clean power for nearly 100,000 homes using concentrating solar power
+            (CSP) technology and molten salt thermal storage — delivering reliable electricity
+            even after the sun sets.
           </p>
 
           <p class="who-paragraph">

@@ -73,9 +73,9 @@ onBeforeUnmount(() => {
       </div>
 
       <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
-        Tonopah Energy Center (TEC) marks SOLC's expansion into energy operations,
-        advancing the Crescent Dunes Solar Energy Project in Nevada's concentrated
-        solar thermal power technology.
+        SOLC acquired a $1B, 110 MW utility-scale power plant — transforming Tonopah
+        Energy Center (Crescent Dunes) into a powerhouse of American concentrated
+        solar thermal generation!
       </p>
     </div>
   </section>

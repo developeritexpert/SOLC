@@ -12,5 +12,6 @@ definePageMeta({
     <TecOperationsBanner />
     <TecMetrics />
     <TecFuture />
+    <TecPressFeature />
   </main>
 </template>
