@@ -2,7 +2,7 @@
   <section class="partner-banner-section" aria-label="Our partnership commitment">
     <div class="container-fluid">
       <div class="partner-card">
-        <img src="/common/text-bg.png" alt="Illuminated industrial offshore facility at dusk" class="partner-bg-img">
+        <img src="/common/text-bg.avif" alt="Illuminated industrial offshore facility at dusk" class="partner-bg-img">
         <div class="partner-overlay" aria-hidden="true" />
 
         <p class="partner-statement" data-aos="fade-up" data-aos-duration="800">
@@ -103,6 +103,18 @@
 @media(max-width:991px) {
   .partner-statement {
     font-size: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .partner-banner-section {
+    padding-block: 12px 36px;
+  }
+
+  .partner-card {
+    min-height: 360px;
+    padding: 28px 22px;
+    border-radius: 16px;
   }
 }
 

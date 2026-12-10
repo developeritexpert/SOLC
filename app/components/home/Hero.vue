@@ -23,7 +23,7 @@ onMounted(async () => {
         scale: 1,
       },
       {
-        scale: 1.3,
+        scale: 1.08,
         ease: 'none',
         force3D: true,
         scrollTrigger: {
@@ -517,9 +517,9 @@ const pillars = [
   }
 
   .connect-card {
-    max-width: 310px;
-    padding: 34px 28px;
-    margin-bottom: -16px;
+    max-width: 330px;
+    padding: 36px 32px;
+    margin-bottom: 0;
   }
 }
 
@@ -551,8 +551,8 @@ const pillars = [
   }
 
   .connect-card {
-    max-width: 370px;
-    padding: 60px;
+    max-width: 380px;
+    padding: 44px 38px;
     border-radius: 22px;
   }
 

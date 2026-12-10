@@ -8,10 +8,10 @@ definePageMeta({
   <main>
     <TecHero />
     <TecWhoWeAre />
+    <TecPressFeature />
     <TecTechnology />
     <TecOperationsBanner />
     <TecMetrics />
     <TecFuture />
-    <TecPressFeature />
   </main>
 </template>

@@ -102,7 +102,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Specialty',
     summary:
       'Rapid-response specialty fabrication, exotic alloy welding, and precision field execution for high-consequence scopes that demand code compliance.',
-    image: '/common/excellence-safety-engineers.avif',
+    image: '/common/excellence-safety-engineers.webp',
     alt: 'SOLC specialty craft engineers inspecting plant equipment',
   },
   {
@@ -137,49 +137,57 @@ const disciplines: ServiceDiscipline[] = [
 const openIndex = ref(-1)
 const centeredIndex = ref(-1)
 const rowRefs = ref<(HTMLElement | null)[]>([])
-let rafId: number | null = null
+const intersectingIndices = new Set<number>()
+let centerObserver: IntersectionObserver | null = null
 
 function setRowRef(el: Element | ComponentPublicInstance | null, index: number) {
   rowRefs.value[index] = el instanceof HTMLElement ? el : null
 }
 
-function updateCenteredRow() {
-  rafId = null
-  const vh = window.innerHeight
-  const viewportCenter = vh / 2
-  let bestIndex = -1
-  let bestDist = Infinity
-
-  for (let i = 0; i < rowRefs.value.length; i++) {
-    const el = rowRefs.value[i]
-    if (!el) continue
-    const rect = el.getBoundingClientRect()
-    if (rect.bottom <= 0 || rect.top >= vh) continue
-
-    const rowCenter = rect.top + rect.height / 2
-    const dist = Math.abs(rowCenter - viewportCenter)
-    const maxDist = Math.max(rect.height / 2 + 24, vh * 0.18)
-
-    if (dist <= maxDist && dist < bestDist) {
-      bestDist = dist
-      bestIndex = i
-    }
-  }
-
-  centeredIndex.value = bestIndex
-}
-
-function scheduleCenteredUpdate() {
-  if (rafId !== null) return
-  rafId = window.requestAnimationFrame(updateCenteredRow)
-}
-
 const route = useRoute()
 
 onMounted(() => {
-  updateCenteredRow()
-  window.addEventListener('scroll', scheduleCenteredUpdate, { passive: true })
-  window.addEventListener('resize', scheduleCenteredUpdate, { passive: true })
+  centerObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const idx = rowRefs.value.indexOf(entry.target as HTMLElement)
+        if (idx === -1) continue
+        if (entry.isIntersecting) {
+          intersectingIndices.add(idx)
+        } else {
+          intersectingIndices.delete(idx)
+        }
+      }
+
+      if (intersectingIndices.size === 0) {
+        centeredIndex.value = -1
+        return
+      }
+
+      const viewportCenter = window.innerHeight / 2
+      let bestIndex = -1
+      let bestDist = Infinity
+      for (const idx of intersectingIndices) {
+        const el = rowRefs.value[idx]
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        const dist = Math.abs(rect.top + rect.height / 2 - viewportCenter)
+        if (dist < bestDist) {
+          bestDist = dist
+          bestIndex = idx
+        }
+      }
+      centeredIndex.value = bestIndex
+    },
+    {
+      rootMargin: '-40% 0px -40% 0px',
+      threshold: 0,
+    },
+  )
+
+  for (const el of rowRefs.value) {
+    if (el) centerObserver.observe(el)
+  }
 
   if (route.hash) {
     window.setTimeout(() => scrollToDisciplineByHash(route.hash), 120)
@@ -196,12 +204,9 @@ watch(
 )
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', scheduleCenteredUpdate)
-  window.removeEventListener('resize', scheduleCenteredUpdate)
-  if (rafId !== null) {
-    window.cancelAnimationFrame(rafId)
-    rafId = null
-  }
+  centerObserver?.disconnect()
+  centerObserver = null
+  intersectingIndices.clear()
 })
 
 async function scrollToRow(index: number) {

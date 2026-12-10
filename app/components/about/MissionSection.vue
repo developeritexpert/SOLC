@@ -48,8 +48,6 @@ onUnmounted(() => {
 
 <template>
   <section class="mission-section" aria-labelledby="about-mission-heading">
-    <span class="watermark-text" aria-hidden="true">SONS</span>
-
     <div class="container mission-inner" data-aos="fade-up" data-aos-duration="800">
       <p id="about-mission-heading" class="eyebrow">OUR MISSION</p>
 
@@ -68,20 +66,6 @@ onUnmounted(() => {
   overflow: hidden;
   background-color: var(--color-white);
   padding-block: 84px 64px;
-}
-
-.watermark-text {
-  position: absolute;
-  top: -14px;
-  left: -12px;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 11vw, 9.5rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 0.9;
-  color: var(--color-watermark);
-  pointer-events: none;
-  user-select: none;
 }
 
 .mission-inner {

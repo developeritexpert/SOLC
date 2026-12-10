@@ -28,8 +28,9 @@ const items = [
 ]
 
 const activeIndex = ref(0)
-const slidesToShow = ref(3)
+const slidesToShow = ref(3.3)
 const cardsGrid = ref<HTMLElement | null>(null)
+const watermarkRef = ref<HTMLElement | null>(null)
 
 const isDragging = ref(false)
 const dragOffset = ref(0)
@@ -44,9 +45,18 @@ const maxIndex = computed(() =>
   Math.max(0, items.length - slidesToShow.value),
 )
 
-const progressPercent = computed(
-  () => ((activeIndex.value + 1) / (maxIndex.value + 1)) * 100,
-)
+const canSlidePrev = computed(() => activeIndex.value > 0)
+const canSlideNext = computed(() => activeIndex.value < maxIndex.value)
+
+function slidePrev() {
+  activeIndex.value = Math.max(Math.ceil(activeIndex.value) - 1, 0)
+}
+
+function slideNext() {
+  activeIndex.value = Math.min(Math.floor(activeIndex.value) + 1, maxIndex.value)
+}
+
+
 
 const trackStyle = computed(() => ({
   width: `${(items.length / slidesToShow.value) * 100}%`,
@@ -60,11 +70,11 @@ function updateSlidesToShow() {
   const width = window.innerWidth
 
   if (width < 768) {
-    slidesToShow.value = 1
+    slidesToShow.value = 1.15
   } else if (width < 1024) {
-    slidesToShow.value = 2
+    slidesToShow.value = 2.25
   } else {
-    slidesToShow.value = 3
+    slidesToShow.value = 3.3
   }
 
   activeIndex.value = Math.min(activeIndex.value, maxIndex.value)
@@ -124,9 +134,9 @@ function onPointerUp(event: PointerEvent) {
 
   if (hasMoved) {
     if (difference < -threshold) {
-      activeIndex.value = Math.min(startIndex + 1, maxIndex.value)
+      activeIndex.value = Math.min(Math.floor(startIndex) + 1, maxIndex.value)
     } else if (difference > threshold) {
-      activeIndex.value = Math.max(startIndex - 1, 0)
+      activeIndex.value = Math.max(Math.ceil(startIndex) - 1, 0)
     }
   }
 
@@ -145,6 +155,52 @@ function onPointerCancel(event: PointerEvent) {
   hasMoved = false
 }
 
+function onCardMouseMove(event: MouseEvent) {
+  const card = event.currentTarget as HTMLElement | null
+  if (!card) return
+
+  const rect = card.getBoundingClientRect()
+  const ratioFromBottom = Math.min(
+    1,
+    Math.max(0, (rect.bottom - event.clientY) / rect.height),
+  )
+  const level = 0.25 + 0.75 * Math.pow(ratioFromBottom, 1.1)
+  card.style.setProperty('--flash-level', level.toFixed(3))
+}
+
+function onCardMouseLeave(event: MouseEvent) {
+  const card = event.currentTarget as HTMLElement | null
+  if (!card) return
+
+  card.style.setProperty('--flash-level', '0')
+}
+
+function onSectionMouseMove(event: MouseEvent) {
+  const wm = watermarkRef.value
+  if (!wm) return
+
+  const rect = wm.getBoundingClientRect()
+  const x = event.clientX - rect.left
+  const y = event.clientY - rect.top
+  const isNear =
+    x >= -40 &&
+    x <= rect.width + 40 &&
+    y >= -30 &&
+    y <= rect.height + 30
+
+  if (isNear) {
+    wm.style.setProperty('--wm-x', `${x}px`)
+    wm.style.setProperty('--wm-y', `${y}px`)
+    wm.classList.add('is-lit')
+  } else {
+    wm.classList.remove('is-lit')
+  }
+}
+
+function onSectionMouseLeave() {
+  watermarkRef.value?.classList.remove('is-lit')
+}
+
 onMounted(() => {
   updateSlidesToShow()
 
@@ -159,8 +215,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="reind-cards-section" aria-labelledby="about-reind-heading">
-    <span class="watermark-text" aria-hidden="true">LIBERTY</span>
+  <section
+    class="reind-cards-section"
+    aria-labelledby="about-reind-heading"
+    @mousemove="onSectionMouseMove"
+    @mouseleave="onSectionMouseLeave"
+  >
+    <span ref="watermarkRef" class="watermark-text" aria-hidden="true">SONS  OF  LIBERTY</span>
 
     <div class="container reind-inner" data-aos="fade-up" data-aos-duration="800">
 
@@ -179,14 +240,33 @@ onBeforeUnmount(() => {
       <!-- Draggable Slider -->
       <div class="slider-wrapper">
 
-        <div ref="cardsGrid" class="cards-grid" :class="{ 'is-dragging': isDragging }" @pointerdown="onPointerDown"
-          @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerCancel"
-          @lostpointercapture="onPointerCancel">
+        <div
+          ref="cardsGrid"
+          class="cards-grid"
+          :class="{
+            'is-dragging': isDragging,
+            'has-prev': canSlidePrev,
+            'has-next': canSlideNext,
+          }"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove"
+          @pointerup="onPointerUp"
+          @pointercancel="onPointerCancel"
+          @lostpointercapture="onPointerCancel"
+        >
           <div class="cards-track" :style="trackStyle">
 
-            <div v-for="item in items" :key="item.number" class="reind-slide"
-              :style="{ flex: `0 0 ${100 / items.length}%` }">
-              <article class="reind-card">
+            <div
+              v-for="item in items"
+              :key="item.number"
+              class="reind-slide"
+              :style="{ flex: `0 0 ${100 / items.length}%` }"
+            >
+              <article
+                class="reind-card"
+                @mousemove="onCardMouseMove"
+                @mouseleave="onCardMouseLeave"
+              >
 
                 <div class="arti-top">
                   <span class="card-num">{{ item.number }}</span>
@@ -208,9 +288,29 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Progress Indicator -->
-        <div class="progress-track" aria-hidden="true">
-          <span class="progress-fill" :style="{ width: `${progressPercent}%` }" />
+        <div class="slider-controls">
+          <button
+            type="button"
+            class="slider-arrow"
+            :disabled="!canSlidePrev"
+            aria-label="Previous card"
+            @click="slidePrev"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="slider-arrow"
+            :disabled="!canSlideNext"
+            aria-label="Next card"
+            @click="slideNext"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
 
       </div>
@@ -234,21 +334,43 @@ onBeforeUnmount(() => {
   position: relative;
   overflow: hidden;
   background-color: var(--color-white);
-  padding-block: 28px 56px;
+  padding-block: 28px 104px;
 }
 
 .watermark-text {
   position: absolute;
-  bottom: -14px;
-  right: -24px;
+  bottom: 18px;
+  left: clamp(16px, 3vw, 48px);
+  right: auto;
+  transform: none;
+  text-align: left;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-size: clamp(3.2rem, 8.5vw, 8.5rem);
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 0.9;
-  color: var(--color-watermark);
+  white-space: nowrap;
+  color: transparent;
+  background-image: radial-gradient(
+    ellipse 260px 240px at var(--wm-x, -999px) 50%,
+    #e2e8f0 0%,
+    #e2e8f0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
   pointer-events: none;
   user-select: none;
+}
+
+.watermark-text.is-lit {
+  background-image: radial-gradient(
+    ellipse 260px 240px at var(--wm-x, 0px) 50%,
+    #94a3b8 0%,
+    #b4c1d1 32%,
+    #cbd5e1 60%,
+    #dbe3ec 84%,
+    #e2e8f0 100%
+  );
 }
 
 .reind-inner {
@@ -296,11 +418,63 @@ onBeforeUnmount(() => {
 .cards-grid {
   width: 100%;
   overflow: hidden;
-  padding: 10px 0 20px;
+  padding: 14px 0 20px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.cards-grid.has-next:not(.has-prev) {
+  -webkit-mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, black 0%, black 90%, transparent 100%);
+}
+
+.cards-grid.has-prev:not(.has-next) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 100%);
+}
+
+.cards-grid.has-prev.has-next {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 92%, transparent 100%);
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-inline: 14px;
+  margin-top: 6px;
+}
+
+.slider-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.slider-arrow:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.slider-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .cards-grid.is-dragging {
@@ -315,12 +489,14 @@ onBeforeUnmount(() => {
 
 .reind-slide {
   min-width: 0;
-  padding-inline: 10px;
+  padding-inline: 14px;
   box-sizing: border-box;
   display: flex;
 }
 
 .reind-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: 100%;
   box-sizing: border-box;
@@ -335,9 +511,42 @@ onBeforeUnmount(() => {
     transform 0.3s ease;
 }
 
+.reind-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.reind-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92%;
+  background: linear-gradient(
+    to top,
+    rgba(191, 219, 254, 0.55) 0%,
+    rgba(219, 234, 254, 0.42) 45%,
+    rgba(224, 242, 254, 0.2) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform-origin: bottom center;
+  transform: scaleY(var(--flash-level, 0));
+  opacity: 0;
+  transition:
+    transform 0.18s ease-out,
+    opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .reind-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 18px 44px rgba(8, 27, 51, 0.085);
+  transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(8, 27, 51, 0.085);
+}
+
+.reind-card:hover::before {
+  opacity: 1;
 }
 
 .cards-grid.is-dragging .reind-card {
@@ -371,34 +580,9 @@ onBeforeUnmount(() => {
   line-height: 1.55;
 }
 
-/* Progress */
-
-.progress-track {
-  position: relative;
-  width: min(100%, 340px);
-  height: 4px;
-  margin: 28px auto 0;
-  background-color: #e2e8f0;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  background-color: var(--color-navy-900);
-  border-radius: 9999px;
-  transition: width 0.45s ease;
-}
-
 /* Tablet */
 
 @media (max-width: 1023px) {
-  .progress-track {
-    width: min(100%, 260px);
-  }
 }
 
 /* Mobile */
@@ -415,23 +599,19 @@ onBeforeUnmount(() => {
   .reind-card {
     padding: 28px 24px;
   }
-
-  .progress-track {
-    width: min(100%, 180px);
-  }
 }
 
 /* Large desktop */
 
 @media (min-width: 768px) {
   .reind-cards-section {
-    padding-block: 36px 88px;
+    padding-block: 36px 140px;
   }
 }
 
 @media (min-width: 1600px) {
   .reind-cards-section {
-    padding-block: 48px 108px;
+    padding-block: 48px 180px;
   }
 
   .watermark-text {
@@ -476,18 +656,13 @@ onBeforeUnmount(() => {
   .card-description {
     font-size: 20px;
   }
-
-  .progress-track {
-    width: 420px;
-    margin-top: 36px;
-  }
 }
 
 /* Extra large desktop */
 
 @media (min-width: 2200px) {
   .reind-cards-section {
-    padding-block: 64px 128px;
+    padding-block: 64px 210px;
   }
 
   .watermark-text {
@@ -531,12 +706,6 @@ onBeforeUnmount(() => {
 
   .card-description {
     font-size: 18.5px;
-  }
-
-  .progress-track {
-    width: 520px;
-    height: 3px;
-    margin-top: 44px;
   }
 }
 

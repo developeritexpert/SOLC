@@ -101,18 +101,27 @@ function getCardStyle(index: number) {
   }
 }
 
-function getBarFillWidth(barIndex: number) {
-  if (barIndex === 0) return '100%'
+function getBarFillTransform(barIndex: number) {
+  if (barIndex === 0) return 'scaleX(1)'
 
   const seg = segmentProgress.value
   const fill = Math.min(1, Math.max(0, seg - (barIndex - 1)))
 
-  return `${(fill * 100).toFixed(2)}%`
+  return `scaleX(${fill.toFixed(4)})`
 }
+
+let cachedSpan = 1
+let cachedStickyTopPx = 40
 
 function getStickyTopPx(stickyEl: HTMLElement) {
   const top = Number.parseFloat(getComputedStyle(stickyEl).top)
   return Number.isFinite(top) ? top : 40
+}
+
+function measureTrack() {
+  if (!trackRef.value || !stickyRef.value) return
+  cachedSpan = Math.max(1, trackRef.value.offsetHeight - stickyRef.value.offsetHeight)
+  cachedStickyTopPx = getStickyTopPx(stickyRef.value)
 }
 
 function updateScroll() {
@@ -135,11 +144,7 @@ function updateScroll() {
   }
 
   const trackRect = trackRef.value.getBoundingClientRect()
-  const stickyH = stickyRef.value.offsetHeight
-  const span = Math.max(1, trackRef.value.offsetHeight - stickyH)
-  const stickyTopPx = getStickyTopPx(stickyRef.value)
-
-  const raw = (stickyTopPx - trackRect.top) / span
+  const raw = (cachedStickyTopPx - trackRect.top) / cachedSpan
 
   scrollProgress.value = Math.min(1, Math.max(0, raw))
 }
@@ -214,23 +219,35 @@ function onSliderScroll() {
   })
 }
 
+let resizeRafId = 0
+
+function onResize() {
+  if (resizeRafId) return
+  resizeRafId = window.requestAnimationFrame(() => {
+    resizeRafId = 0
+    measureTrack()
+    updateScroll()
+  })
+}
+
 onMounted(() => {
+  measureTrack()
   updateScroll()
 
   window.addEventListener('scroll', onScrollOrResize, {
     passive: true,
   })
 
-  window.addEventListener('resize', onScrollOrResize, {
+  window.addEventListener('resize', onResize, {
     passive: true,
   })
 })
 
 onBeforeUnmount(() => {
   if (rafId) window.cancelAnimationFrame(rafId)
-
+  if (resizeRafId) window.cancelAnimationFrame(resizeRafId)
   window.removeEventListener('scroll', onScrollOrResize)
-  window.removeEventListener('resize', onScrollOrResize)
+  window.removeEventListener('resize', onResize)
 })
 </script>
 
@@ -259,7 +276,7 @@ onBeforeUnmount(() => {
               <div class="media-progress" role="group" aria-label="Capability progress">
                 <button v-for="(item, index) in capabilities" :key="item.number" type="button" class="media-bar"
                   :aria-label="`Jump to ${item.number} ${item.titleLines.join(' ')}`" @click="scrollToStep(index)">
-                  <span class="media-bar-fill" :style="{ width: getBarFillWidth(index) }" />
+                  <span class="media-bar-fill" :style="{ transform: getBarFillTransform(index) }" />
                 </button>
               </div>
             </div>
@@ -425,11 +442,13 @@ onBeforeUnmount(() => {
 
 .media-bar-fill {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0;
+  width: 100%;
   height: 100%;
   border-radius: 9999px;
   background-color: var(--color-white);
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .capability-stack {
