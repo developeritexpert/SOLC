@@ -54,10 +54,20 @@ function updateScroll() {
 }
 
 let rafId = 0
-function onScrollOrResize() {
+let resizeRafId = 0
+
+function onScroll() {
   if (rafId) return
   rafId = window.requestAnimationFrame(() => {
     rafId = 0
+    updateScroll()
+  })
+}
+
+function onResize() {
+  if (resizeRafId) return
+  resizeRafId = window.requestAnimationFrame(() => {
+    resizeRafId = 0
     updateMetrics()
     updateScroll()
   })
@@ -66,14 +76,15 @@ function onScrollOrResize() {
 onMounted(() => {
   updateMetrics()
   updateScroll()
-  window.addEventListener('scroll', onScrollOrResize, { passive: true })
-  window.addEventListener('resize', onScrollOrResize, { passive: true })
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
 })
 
 onBeforeUnmount(() => {
   if (rafId) window.cancelAnimationFrame(rafId)
-  window.removeEventListener('scroll', onScrollOrResize)
-  window.removeEventListener('resize', onScrollOrResize)
+  if (resizeRafId) window.cancelAnimationFrame(resizeRafId)
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onResize)
 })
 </script>
 
@@ -84,7 +95,7 @@ onBeforeUnmount(() => {
         <img src="/home_page/reindustrialization-plant-sky.avif" alt="" aria-hidden="true" class="cycle-bg-img">
         <div class="cycle-overlay" aria-hidden="true" />
 
-        <div class="cycle-grid" data-aos="zoom-in" data-aos-duration="800">
+        <div class="cycle-grid">
           <div class="cycle-copy">
             <h2 id="reindustrialization-heading" class="cycle-title">
               The Re-industrialization<br>
@@ -211,6 +222,13 @@ onBeforeUnmount(() => {
 .sector-item:hover {
   border-color: rgba(255, 255, 255, 0.44);
   background: rgba(6, 24, 48, 0.7);
+}
+
+@media (hover: none) {
+  .sector-item {
+    backdrop-filter: none;
+    background: rgba(6, 24, 48, 0.86);
+  }
 }
 
 .sector-title {

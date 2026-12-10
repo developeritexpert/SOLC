@@ -8,6 +8,7 @@ definePageMeta({
   <main>
     <TecHero />
     <TecWhoWeAre />
+    <TecPressFeature />
     <TecTechnology />
     <TecOperationsBanner />
     <TecMetrics />

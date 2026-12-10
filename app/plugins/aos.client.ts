@@ -5,10 +5,10 @@ import 'aos/dist/aos.css'
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.hook('app:mounted', () => {
         AOS.init({
-            duration: 2000,
-            once: false,
-            offset: 100,
-            easing: 'ease-in-out',
+            duration: 550,
+            once: true,
+            offset: 80,
+            easing: 'ease-out',
         })
 
         AOS.refreshHard()

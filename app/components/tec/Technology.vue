@@ -42,11 +42,11 @@ const steps = [
         </p>
       </header>
 
-      <div class="tech-grid" data-aos="zoom-in" data-aos-duration="800">
+      <div class="tech-grid">
         <article v-for="step in steps" :key="step.number" class="tech-card">
           <div class="arti-top">
+            <span class="arti-triangle" aria-hidden="true" />
             <span class="step-number">{{ step.number }}</span>
-            <img src="/common/poly-cap.png" alt="Poly Cap" class="arti-img" />
           </div>
 
           <h3 class="step-title">{{ step.title }}</h3>
@@ -62,16 +62,22 @@ const steps = [
   position: relative;
 }
 
-.arti-img {
+.arti-triangle {
   position: absolute;
   top: -12px;
-  left: -6px;
+  left: -8px;
+  width: 62px;
+  height: 53px;
+  z-index: 0;
+  pointer-events: none;
+  background-color: rgba(255, 0, 0, 0.14);
+  clip-path: polygon(0 0, 100% 34%, 14% 100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
 }
 
 .tech-section {
   padding-block: 72px;
-  background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 124.62%);
-
+  background: linear-gradient(180deg, #fff6f6 0%, #f8fafc 100%);
 }
 
 .tech-header {
@@ -112,18 +118,39 @@ const steps = [
 
 .tech-card {
   background-color: var(--color-white);
-  border: 1px solid #FF00001A;
+  border: 1px solid rgba(17, 50, 81, 0.14);
   border-radius: 14px;
   padding: 26px 24px;
+  box-shadow: 0 8px 24px rgba(7, 29, 47, 0.06);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.tech-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 0, 0, 0.38);
+  box-shadow: 0 14px 32px rgba(17, 50, 81, 0.08);
+}
+
+.tech-card:hover .arti-triangle {
+  background-color: rgba(255, 0, 0, 0.28);
+  transform: scale(1.1) rotate(-6deg);
 }
 
 .step-number {
+  position: relative;
+  z-index: 1;
   display: block;
   color: var(--color-red-600);
   font-family: var(--font-display);
   font-size: 40px;
   line-height: 1;
   margin-bottom: 16px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-card:hover .step-number {
+  transform: translateX(4px);
 }
 
 .step-title {

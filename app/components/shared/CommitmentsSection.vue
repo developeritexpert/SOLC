@@ -17,14 +17,13 @@
             work in.
           </p>
         </div>
-
         <img src="/common/safety-piping-manifold.avif" alt="Stainless steel industrial piping manifold"
           class="commitment-img">
       </div>
 
       <!-- Right Column: Workers Image on top + Excellence Copy below -->
       <div class="commitment-col commitment-col-right" data-aos="fade-left" data-aos-duration="800">
-        <img src="/common/excellence-safety-engineers.avif" alt="SOLC safety engineers reviewing facility equipment"
+        <img src="/common/excellence-safety-engineers.webp" alt="SOLC safety engineers reviewing facility equipment"
           class="commitment-img">
 
         <div class="commitment-copy commitment-copy-bottom">

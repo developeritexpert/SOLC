@@ -19,18 +19,22 @@ let updateTicker: ((time: number) => void) | null = null
 let onRefresh: (() => void) | null = null
 
 onMounted(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) {
+        return
+    }
+
     gsap.registerPlugin(ScrollTrigger)
 
     lenis = new Lenis({
-        lerp: 0.1,
+        lerp: 0.18,
         smoothWheel: true,
         autoRaf: false,
-        respectReducedMotion: false,
+        respectReducedMotion: true,
         syncTouch: false,
-        wheelMultiplier: 1,
-        touchMultiplier: 2,
+        wheelMultiplier: 1.15,
+        touchMultiplier: 1.5,
         anchors: {
-            duration: 1.2,
+            duration: 0.8,
             easing: (t: number) =>
                 Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         },
@@ -54,7 +58,6 @@ onMounted(() => {
     }
 
     gsap.ticker.add(updateTicker)
-    gsap.ticker.lagSmoothing(0)
 
     // Initial start/stop state
     if (props.start) {
@@ -90,8 +93,6 @@ onUnmounted(() => {
     if (updateTicker) {
         gsap.ticker.remove(updateTicker)
     }
-
-    gsap.ticker.lagSmoothing(500, 33)
 
     lenis.off('scroll', ScrollTrigger.update)
     lenis.destroy()

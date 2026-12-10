@@ -45,7 +45,7 @@
   position: relative;
   overflow: hidden;
   background-color: var(--color-white);
-  padding-top: 80px;
+  padding-top: 56px;
   padding-bottom: 24px;
 }
 
@@ -79,8 +79,8 @@
 .owners-header-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-  margin-bottom: 52px;
+  gap: 24px;
+  margin-bottom: 36px;
 }
 
 .owners-title {
@@ -149,13 +149,13 @@
 }
 
 .owners-intro {
-  padding-top: 120px;
-  margin-left: -100px;
+  padding-top: 0;
+  margin-left: 0;
 }
 
 @media (min-width: 768px) {
   .owners-team-section {
-    padding-top: 84px;
+    padding-top: 64px;
     padding-bottom: 32px;
   }
 
@@ -164,15 +164,19 @@
   }
 
   .owners-header-grid {
-    grid-template-columns: 1.2fr 1.1fr;
-    gap: 48px;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 28px;
     align-items: start;
+  }
+
+  .owners-intro {
+    padding-top: 52px;
   }
 }
 
 @media (min-width: 1600px) {
   .owners-team-section {
-    padding-top: 104px;
+    padding-top: 80px;
     padding-bottom: 40px;
   }
 
@@ -185,8 +189,12 @@
   }
 
   .owners-header-grid {
-    gap: 64px;
-    margin-bottom: 64px;
+    gap: 40px;
+    margin-bottom: 44px;
+  }
+
+  .owners-intro {
+    padding-top: 72px;
   }
 
   .owners-title {
@@ -215,7 +223,7 @@
 
 @media (min-width: 2200px) {
   .owners-team-section {
-    padding-top: 128px;
+    padding-top: 96px;
     padding-bottom: 48px;
   }
 
@@ -229,7 +237,7 @@
 
   .owners-header-grid {
     gap: 80px;
-    margin-bottom: 80px;
+    margin-bottom: 56px;
   }
 
   .owners-title {

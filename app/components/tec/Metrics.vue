@@ -5,6 +5,23 @@ const metrics = [
   { value: '110 MW', label: 'Net Power Capacity' },
   { value: '10 HOURS', label: 'Thermal Energy Storage' },
 ]
+
+const gridRef = ref<HTMLElement | null>(null)
+const hoveredIndex = ref(-1)
+
+function onGridMove(e: MouseEvent) {
+  if (!gridRef.value) return
+  const rect = gridRef.value.getBoundingClientRect()
+  gridRef.value.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  gridRef.value.style.setProperty('--my', `${e.clientY - rect.top}px`)
+  gridRef.value.style.setProperty('--spot-opacity', '1')
+}
+
+function onGridLeave() {
+  hoveredIndex.value = -1
+  if (!gridRef.value) return
+  gridRef.value.style.setProperty('--spot-opacity', '0')
+}
 </script>
 
 <template>
@@ -17,8 +34,26 @@ const metrics = [
         </h2>
       </header>
 
-      <div class="metrics-grid" data-aos="fade-up" data-aos-duration="800">
-        <div v-for="metric in metrics" :key="metric.label" class="metric-item">
+      <div
+        ref="gridRef"
+        class="metrics-grid"
+        data-aos="fade-up"
+        data-aos-duration="800"
+        @mousemove="onGridMove"
+        @mouseleave="onGridLeave"
+      >
+        <div
+          v-for="(metric, index) in metrics"
+          :key="metric.label"
+          class="metric-item"
+          :class="{
+            'is-hovered': hoveredIndex === index,
+            'is-prev-of-hovered': hoveredIndex !== -1 && index === hoveredIndex - 1,
+            'is-neighbor': hoveredIndex !== -1 && Math.abs(hoveredIndex - index) === 1,
+            'is-dimmed': hoveredIndex !== -1 && Math.abs(hoveredIndex - index) > 1,
+          }"
+          @mouseenter="hoveredIndex = index"
+        >
           <p class="metric-value">{{ metric.value }}</p>
           <p class="metric-label">{{ metric.label }}</p>
         </div>
@@ -56,18 +91,66 @@ const metrics = [
 }
 
 .metrics-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid #edf0f4;
-  border-bottom: 1px solid #edf0f4;
+  border-top: 1px solid #e6ebf1;
+  border-bottom: 1px solid #e6ebf1;
+  --mx: 50%;
+  --my: 50%;
+  --spot-opacity: 0;
+  transition: border-color 0.25s ease;
+}
+
+.metrics-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-opacity);
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(17, 50, 81, 0.065),
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
 }
 
 .metric-item {
   position: relative;
   padding: 36px 16px 48px;
   text-align: center;
-  border-right: 1px solid #edf0f4;
-  border-bottom: 1px solid #edf0f4;
+  border-right: 1px solid #e6ebf1;
+  border-bottom: 1px solid #e6ebf1;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.metric-item.is-hovered {
+  z-index: 2;
+  border-right-color: var(--color-navy-900);
+  box-shadow:
+    inset 0 1.5px 0 var(--color-navy-900),
+    inset 0 -1.5px 0 var(--color-navy-900);
+}
+
+.metric-item.is-prev-of-hovered {
+  border-right-color: var(--color-navy-900);
+}
+
+.metric-item.is-neighbor {
+  border-right-color: #94a3b8;
+  border-bottom-color: #94a3b8;
+  box-shadow:
+    inset 0 1px 0 #cbd5e1,
+    inset 0 -1px 0 #cbd5e1;
+}
+
+.metric-item.is-dimmed {
+  opacity: 0.45;
 }
 
 /* Remove borders between the last items */
@@ -84,7 +167,7 @@ const metrics = [
 .metric-item::after {
   content: "";
   position: absolute;
-  right: -7px;
+  right: -7.5px;
   width: 14px;
   height: 14px;
   background-image: url("/common/plus-icon.png");
@@ -92,17 +175,40 @@ const metrics = [
   background-position: center;
   background-size: contain;
   pointer-events: none;
+  transform-origin: center center;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
   animation: metricPlusBlink 1.4s ease-in-out infinite;
+}
+
+.metric-item.is-hovered::before,
+.metric-item.is-hovered::after {
+  opacity: 1;
+}
+
+.metric-item.is-neighbor::before,
+.metric-item.is-neighbor::after {
+  opacity: 0.65;
+}
+
+.metric-item.is-dimmed::before,
+.metric-item.is-dimmed::after {
+  opacity: 0.15;
 }
 
 /* Top plus icon */
 .metric-item::before {
-  top: -7px;
+  top: -7.5px;
 }
 
 /* Bottom plus icon */
 .metric-item::after {
-  bottom: -7px;
+  bottom: -7.5px;
+}
+
+.metric-item:nth-child(2n)::before,
+.metric-item:nth-child(2n)::after {
+  display: none;
 }
 
 /* Staggered blinking */
@@ -127,12 +233,12 @@ const metrics = [
   0%,
   100% {
     opacity: 0.8;
-    transform: translateX(-50%) scale(0.85);
+    transform: scale(0.85);
   }
 
   50% {
     opacity: 1;
-    transform: translateX(-50%) scale(1.2);
+    transform: scale(1.2);
   }
 }
 
@@ -160,15 +266,37 @@ const metrics = [
   .metric-item {
     padding: 36px 20px 48px;
     border-bottom: 0;
-    border-right: 1px solid #edf0f4;
+    border-right: 1px solid #e6ebf1;
   }
 
   .metric-item:nth-child(2n) {
-    border-right: 1px solid #edf0f4;
+    border-right: 1px solid #e6ebf1;
+  }
+
+  .metric-item.is-neighbor,
+  .metric-item.is-neighbor:nth-child(2n) {
+    border-right-color: #94a3b8;
+  }
+
+  .metric-item.is-hovered,
+  .metric-item.is-hovered:nth-child(2n),
+  .metric-item.is-prev-of-hovered,
+  .metric-item.is-prev-of-hovered:nth-child(2n) {
+    border-right-color: var(--color-navy-900);
+  }
+
+  .metric-item:nth-child(2n)::before,
+  .metric-item:nth-child(2n)::after {
+    display: block;
   }
 
   .metric-item:last-child {
     border-right: 0;
+  }
+
+  .metric-item:last-child::before,
+  .metric-item:last-child::after {
+    display: none;
   }
 }
 

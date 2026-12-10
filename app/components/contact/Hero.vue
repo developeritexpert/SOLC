@@ -23,7 +23,7 @@ onMounted(async () => {
         scale: 1,
       },
       {
-        scale: 1.3,
+        scale: 1.08,
         ease: 'none',
         force3D: true,
         scrollTrigger: {
