@@ -27,19 +27,19 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap',
-          media: 'print',
-          onload: "this.media='all'",
+          rel: 'preload',
+          href: '/fonts/cal-sans-regular.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
         },
-      ],
-      noscript: [
         {
-          innerHTML:
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap">',
+          rel: 'preload',
+          href: '/fonts/inter-var.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
         },
       ],
     },
