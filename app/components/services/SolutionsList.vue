@@ -66,7 +66,7 @@ const disciplines: ServiceDiscipline[] = [
     summary: 'Building the electric infrastructure that powers modern life',
     secondaryText:
       'SOLC has the expertise and capabilities to design and implement end-to-end solutions for the electric power sector.',
-    image: '/common/industrial-piping-hero.avif',
+    image: '/common/industrial-piping-hero.webp',
     alt: 'Industrial power and process piping infrastructure',
   },
   {
@@ -84,7 +84,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Renewables',
     summary:
       'Self-performed structural, mechanical, and balance-of-plant construction for utility-scale solar, CSP restoration, turbine systems, and bridge power.',
-    image: '/common/project-tennessee-plant.avif',
+    image: '/common/project-tennessee-plant.webp',
     alt: 'Industrial power and renewable energy generation structures',
   },
   {
@@ -93,7 +93,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Broadband',
     summary:
       'High-capacity fiber backbone construction, conduit placement, and data-campus connectivity engineered for hyperscale and regional network schedules.',
-    image: '/common/project-nevada-plant.avif',
+    image: '/common/project-nevada-plant.webp',
     alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
   },
   {
@@ -129,7 +129,7 @@ const disciplines: ServiceDiscipline[] = [
     title: 'Concrete Solutions',
     summary:
       'Heavy industrial civil construction from deep mat foundations and equipment pads to structural slabs built on compressed project schedules.',
-    image: '/common/project-texas-plant.avif',
+    image: '/common/project-texas-plant.webp',
     alt: 'Large-scale industrial site foundations and civil concrete works',
   },
 ]

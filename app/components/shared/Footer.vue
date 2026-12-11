@@ -92,7 +92,7 @@ const serviceLinks = [
         <p class="copyright">Copyright SOLC © 2026 All Rights Reserved.</p>
         <nav class="legal-links" aria-label="Legal">
           <NuxtLink to="/privacy-policy" class="footer-link">Privacy Policy</NuxtLink>
-          <NuxtLink to="/privacy-policy" class="footer-link">Terms of Service</NuxtLink>
+          <NuxtLink to="/terms-of-service" class="footer-link">Terms of Service</NuxtLink>
         </nav>
       </div>
     </div>

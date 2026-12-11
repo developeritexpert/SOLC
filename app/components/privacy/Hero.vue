@@ -31,7 +31,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 52%;
   display: block;
 }
 
@@ -42,8 +42,8 @@
     linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
     linear-gradient(180deg,
       rgba(7, 29, 47, 0) 34.51%,
-      #071d2f 70.45%,
-      #071d2f 100%);
+      #071d2f 75.45%,
+      #071d2f 50%);
 }
 
 .hero-container {
