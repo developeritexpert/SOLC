@@ -108,5 +108,5 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <!-- Lenis controller -->
+  <span hidden aria-hidden="true" />
 </template>

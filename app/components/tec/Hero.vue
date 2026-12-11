@@ -53,12 +53,12 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="tec-hero" aria-labelledby="tec-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/TEC/tec-hero-bg.avif" alt="" class="hero-bg-img">
+      <img src="/TEC/tec-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-bg-overlay" />
     </div>
 
     <div class="container hero-container">
-      <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
+      <div class="hero-copy">
         <div class="hero-badge">
           <span>TONOPAH ENERGY CENTER</span>
           <span class="badge-dot" aria-hidden="true">•</span>

@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
             @mousemove="slot.offset === 0 ? onCenterMouseMove($event) : undefined"
             @mouseleave="slot.offset === 0 ? onCenterMouseLeave() : undefined">
             <img :src="slot.slide.image" :alt="slot.slide.alt" draggable="false" class="slide-img"
-              :style="getSlotImageStyle(slot.offset)">
+              loading="lazy" decoding="async" :style="getSlotImageStyle(slot.offset)">
 
             <button v-if="slot.offset === 0" type="button" class="drag-badge" :style="dragBadgeStyle"
               aria-label="Drag or click for next project slide" @click.stop="goNext">

@@ -6,7 +6,9 @@ import SmoothScroll from '~/components/SmoothScroll.vue'
   <div>
     <NuxtRouteAnnouncer />
 
-    <SmoothScroll />
+    <ClientOnly>
+      <SmoothScroll />
+    </ClientOnly>
 
     <NuxtLayout>
       <NuxtPage />

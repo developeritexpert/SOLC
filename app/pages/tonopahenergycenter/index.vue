@@ -2,6 +2,12 @@
 definePageMeta({
   hideExploreProjects: true,
 })
+
+useSeoMeta({
+  title: 'Tonopah Energy Center (TEC) | Sons of Liberty Construction',
+  description:
+    'SOLC acquired the 110 MW, 1,100 MWh Tonopah Energy Center molten-salt solar power plant in Nevada, restoring American industrial craftsmanship to 24/7 clean power.',
+})
 </script>
 
 <template>
