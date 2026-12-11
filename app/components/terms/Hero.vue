@@ -1,7 +1,7 @@
 <template>
   <section class="terms-hero" aria-labelledby="terms-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img src="/tos_page/bg-img.jpg" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <img src="/tos_page/bg-img.webp" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-overlay" />
     </div>
 
