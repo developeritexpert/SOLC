@@ -28,14 +28,14 @@ const pillars = [
   <section class="hero-section" aria-labelledby="home-hero-heading">
     <!-- Hero Background Layer -->
     <div class="hero-bg" aria-hidden="true">
-      <img src="/common/industrial-piping-hero.webp" alt="" class="hero-bg-img">
+      <img src="/common/industrial-piping-hero.webp" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-bg-overlay" />
     </div>
 
     <div class="container hero-container">
       <!-- Top Two-Column Hero Content -->
       <div class="hero-main">
-        <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
+        <div class="hero-copy">
           <div class="hero-badge">
             <span>INDUSTRIAL GENERAL CONTRACTOR</span>
             <span class="badge-dot" aria-hidden="true">•</span>
@@ -103,7 +103,7 @@ const pillars = [
       <div class="pillars-card relative" style="background-color: #fff;">
         <div v-for="pillar in pillars" :key="pillar.id" class="pillar-item" data-aos="zoom-in" data-aos-duration="800">
           <div class="pillar-icon-wrap" aria-hidden="true">
-            <img :src="pillar.icon" alt="" class="pillar-icon">
+            <img :src="pillar.icon" alt="" class="pillar-icon" width="48" height="48">
           </div>
           <h3 class="pillar-title">{{ pillar.title }}</h3>
           <p class="pillar-description">{{ pillar.description }}</p>

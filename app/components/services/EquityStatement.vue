@@ -18,6 +18,7 @@ onMounted(() => {
     split = SplitText.create(statementRef.value, {
       type: 'words',
       wordsClass: 'equity-word',
+      aria: 'none',
     })
 
     gsap.fromTo(

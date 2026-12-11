@@ -69,7 +69,10 @@
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 0.9;
-  color: var(--color-watermark);
+  color: transparent;
+  background: linear-gradient(var(--color-watermark), var(--color-watermark));
+  -webkit-background-clip: text;
+  background-clip: text;
   pointer-events: none;
   user-select: none;
 }

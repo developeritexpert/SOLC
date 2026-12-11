@@ -18,6 +18,7 @@ onMounted(() => {
     split = SplitText.create(statementRef.value, {
       type: 'words',
       wordsClass: 'statement-word',
+      aria: 'none',
     })
 
     gsap.fromTo(
@@ -76,7 +77,7 @@ onUnmounted(() => {
 }
 
 .eyebrow {
-  color: var(--color-red-600);
+  color: #dc2626;
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 400;

@@ -52,12 +52,12 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="about-hero" aria-labelledby="about-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/aboutus_page/about-hero-bg.avif" alt="" class="hero-bg-img">
+      <img src="/aboutus_page/about-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-overlay" />
     </div>
 
     <div class="container hero-container">
-      <div class="hero-copy" data-aos="fade-up" data-aos-duration="800">
+      <div class="hero-copy">
         <span class="hero-eyebrow">ABOUT US</span>
 
         <h1 id="about-hero-heading" class="hero-title">

@@ -12,7 +12,7 @@ function handleSubmit() {
 <template>
   <section id="send-drawings" class="drawings-section" aria-labelledby="send-drawings-heading">
     <!-- Subtle left-side geometric pattern from Figma -->
-    <img src="/common/drawings-card-pattern.png" alt="" aria-hidden="true" class="drawings-pattern">
+    <img src="/common/drawings-card-pattern.png" alt="" aria-hidden="true" class="drawings-pattern" loading="lazy" decoding="async">
 
     <div class="container drawings-inner" data-aos="fade-up" data-aos-duration="800">
       <div class="drawings-header">

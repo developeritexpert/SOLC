@@ -53,7 +53,7 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="contact-hero" aria-labelledby="contact-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/contact_page/contact-hero-bg.avif" alt="" class="hero-bg-img">
+      <img src="/contact_page/contact-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-overlay" />
     </div>
 
@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
       <div class="hero-copy">
         <span class="hero-eyebrow">CONTACT US</span>
 
-        <h1 id="contact-hero-heading" class="hero-title" data-aos="fade-up" data-aos-duration="800">
+        <h1 id="contact-hero-heading" class="hero-title">
           Let's Talk<br>
           About Your<br>
           Needs

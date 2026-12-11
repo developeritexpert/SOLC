@@ -520,7 +520,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #64748b;
+  color: #475569;
   font-size: 11.5px;
   line-height: 1.5;
 }
