@@ -1,7 +1,14 @@
 <template>
   <section class="future-section" aria-labelledby="tec-future-heading">
-    <img src="/common/owners-swirl-watermark.png" alt="" aria-hidden="true" class="future-watermark">
-    <img src="/common/curved-vector.png" alt="" class="curved-vector">
+    <img
+      src="/common/owners-swirl-watermark.png"
+      alt=""
+      aria-hidden="true"
+      class="future-watermark"
+      loading="lazy"
+      decoding="async"
+    >
+    <img src="/common/curved-vector.png" alt="" aria-hidden="true" class="curved-vector" loading="lazy" decoding="async">
     <div class="container future-inner">
       <div class="future-grid">
         <div class="future-media" data-aos="fade-up" data-aos-duration="800">

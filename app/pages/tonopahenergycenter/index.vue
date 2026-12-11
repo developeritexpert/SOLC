@@ -3,6 +3,17 @@ definePageMeta({
   hideExploreProjects: true,
 })
 
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: '/TEC/tec-hero-bg.avif',
+      fetchpriority: 'high',
+    },
+  ],
+})
+
 useSeoMeta({
   title: 'Tonopah Energy Center (TEC) | Sons of Liberty Construction',
   description:

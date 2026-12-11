@@ -15,8 +15,15 @@
         </div>
 
         <div class="seal-wrap">
-          <img src="/TEC/tec-solc-seal.avif" alt="Sons of Liberty Construction Seal" class="seal-img" width="108"
-            height="108">
+          <img
+            src="/TEC/tec-solc-seal.avif"
+            alt="Sons of Liberty Construction Seal"
+            class="seal-img"
+            width="108"
+            height="108"
+            loading="lazy"
+            decoding="async"
+          >
         </div>
       </div>
 

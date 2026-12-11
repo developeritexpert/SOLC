@@ -234,7 +234,7 @@
 }
 
 .policy-email {
-  color: var(--color-red-600);
+  color: #dc2626;
   font-weight: 600;
 }
 
