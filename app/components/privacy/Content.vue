@@ -1,6 +1,5 @@
 <template>
   <section class="policy-section" aria-label="Privacy Policy Details">
-    <span class="watermark-text" aria-hidden="true">SONS</span>
 
     <div class="container policy-inner">
       <div class="policy-body">
@@ -185,20 +184,6 @@
   padding-block: 64px 96px;
 }
 
-.watermark-text {
-  position: absolute;
-  top: -12px;
-  left: -12px;
-  font-family: var(--font-display);
-  font-size: clamp(5rem, 11vw, 9.5rem);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  line-height: 0.9;
-  color: var(--color-watermark);
-  pointer-events: none;
-  user-select: none;
-}
-
 .policy-inner {
   position: relative;
   z-index: 1;
@@ -269,10 +254,6 @@
     padding-block: 80px 116px;
   }
 
-  .watermark-text {
-    font-size: 11.5rem;
-  }
-
   .policy-body {
     max-width: 1240px;
   }
@@ -295,10 +276,6 @@
 @media (min-width: 2200px) {
   .policy-section {
     padding-block: 96px 136px;
-  }
-
-  .watermark-text {
-    font-size: 14rem;
   }
 
   .policy-body {
