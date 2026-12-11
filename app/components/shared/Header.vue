@@ -110,6 +110,11 @@ onBeforeUnmount(() => {
                 Privacy Policy
               </NuxtLink>
             </li>
+            <li>
+              <NuxtLink to="/terms-of-service" class="mobile-meta-link" @click="isMobileMenuOpen = false">
+                Terms of Service
+              </NuxtLink>
+            </li>
           </ul>
 
           <div class="mobile-drawer-footer">
