@@ -23,17 +23,20 @@
           <div class="owners-divider" aria-hidden="true" />
 
           <p class="owners-paragraph">
-            We push our people to the edge of their performance and pay them with
-            ownership. Superintendents, general foremen and managers who earn
-            equity answer faster, push harder and protect your schedule like their
-            own investment, because it is.
+            Sons of Liberty takes pride in our employees owning stock in our
+            companies, giving them the same incentives for success as the
+            founders. Decisions get made faster, problems get solved on site,
+            and your schedule gets protected like an investment, because it is
+            one.
           </p>
 
           <p class="owners-paragraph">
-            Behind them is a bench that has run refinery turnarounds for BP and
-            Shell, launched Ford's Blue Oval campus with 350 people on site, and
-            kept Nissan and GM lines running. 150+ years of combined field
-            leadership in power, data, refining, steel and aerospace.
+            Our leadership has run refinery turnarounds for major oil producers,
+            launched a new EV and battery manufacturing campus with 500+ craft on
+            site, and kept automotive assembly lines running for leading
+            manufacturers. That adds up to 150+ years of combined field
+            leadership across power, data centers, refining, steel and
+            aerospace.
           </p>
 
           <NuxtLink to="/contact-us" class="owners-cta">
@@ -42,7 +45,7 @@
         </div>
 
         <div class="owners-media">
-          <img src="/home_page/reindustrialization-plant.avif" alt="SOLC Leadership" class="owners-portrait">
+          <img src="/home_page/reindustrialization-plant.avif" alt="Industrial process plant and structural steel facility" class="owners-portrait" loading="lazy" decoding="async">
         </div>
       </div>
     </div>

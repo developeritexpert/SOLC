@@ -23,8 +23,8 @@
 
       <!-- Right Column: Workers Image on top + Excellence Copy below -->
       <div class="commitment-col commitment-col-right" data-aos="fade-left" data-aos-duration="800">
-        <img src="/common/excellence-safety-engineers.webp" alt="SOLC safety engineers reviewing facility equipment"
-          class="commitment-img">
+        <img src="/common/solc-safety-team.webp" alt="SOLC safety personnel in high-visibility safety vests reviewing plans in fabrication shop"
+          class="commitment-img" loading="lazy" decoding="async">
 
         <div class="commitment-copy commitment-copy-bottom">
           <h2 class="commitment-title">

@@ -57,12 +57,14 @@ onUnmounted(() => {
       </p>
 
       <p ref="statementRef" class="statement">
-        Most industrial schedules die in the hand-offs: the steel sub waiting on
-        the civil sub, the pipe crew waiting on both, three companies pointing at
-        each other. We took the hand-offs out. SOLC crews pour the foundations,
-        erect the steel, run the pipe and fabricate the spools, and the same
-        people who signed the contract supervise the trades we buy.
+        SOLC self-performs the trades on your critical path, one company owning
+        the schedule, the quality and the safety record from first dirt to
+        turnover. Our crews pour the foundations, erect the steel, run the pipe,
+        pull and terminate the cable, set equipment, and fabricate in our own
+        shops.
       </p>
+
+      <p class="cta-substrip">One Contract · One Schedule · One Call</p>
 
       <NuxtLink to="/about" class="cta-btn">
         Meet the owners who run your work
@@ -117,7 +119,16 @@ onUnmounted(() => {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: -0.02em;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
+}
+
+.cta-substrip {
+  color: var(--color-navy-900);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
 }
 
 .cta-btn {

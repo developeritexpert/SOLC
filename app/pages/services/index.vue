@@ -9,8 +9,8 @@ useSeoMeta({
 <template>
   <main>
     <ServicesHero />
-    <ServicesEquityStatement />
     <ServicesCapabilitySection />
+    <ServicesSiteSupportSection />
     <ServicesAccountabilityBanner />
     <ServicesSolutionsList />
   </main>

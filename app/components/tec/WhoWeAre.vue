@@ -34,12 +34,14 @@
           <p class="who-paragraph">
             SOLC proudly acquired this $1 billion, 110 MW utility-scale solar power plant
             in Tonopah, Nevada — stepping in to revitalize the Crescent Dunes Solar Energy
-            Project in the heartland of the Mojave Desert!
+            Project in the heartland of the Mojave Desert! Sons of Liberty Energy acquired
+            Crescent Dunes through its project company, Tonopah Energy Center LLC. Sons of
+            Liberty Energy is wholly owned by Sons of Liberty Construction.
           </p>
 
           <p class="who-paragraph">
             Built at an original $1B scale with 110 MW of net power capacity, the facility
-            generates clean power for nearly 100,000 homes using concentrating solar power
+            generates clean power for 75,000 homes using concentrating solar power
             (CSP) technology and molten salt thermal storage — delivering reliable electricity
             even after the sun sets.
           </p>

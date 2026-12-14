@@ -1,18 +1,37 @@
+<script setup lang="ts">
+const contractModels = [
+  {
+    number: '01',
+    title: 'Prime Contract',
+    copy: 'Ground-up industrial builds under one contract. We self-perform the critical path and manage every other trade.',
+  },
+  {
+    number: '02',
+    title: 'Trade Package',
+    copy: 'The steel, piping, civil or electrical package under your GC or owner team. SOLC crews and supervises it, with electrical delivered through licensed partners.',
+  },
+  {
+    number: '03',
+    title: 'Surge & T&M',
+    copy: 'Crews mobilized fast for outages, turnarounds and schedule recovery, billed time and material.',
+  },
+]
+</script>
+
 <template>
   <section class="accountability-banner-section" aria-labelledby="services-accountability-heading">
     <div class="container">
       <div class="banner-card">
         <div class="banner-top-meta">
-          <span>WHY US?</span>
+          <span>HOW WE CONTRACT</span>
           <span>SONS OF LIBERTY CONSTRUCTION</span>
         </div>
 
         <div class="banner-grid" data-aos="fade-up" data-aos-duration="800">
           <div class="banner-left">
             <h2 id="services-accountability-heading" class="banner-heading">
-              One Contract. One<br>
-              Accountability<br>
-              Chain.
+              Three Ways To Put<br>
+              Us To Work
             </h2>
 
             <a href="tel:+19019791563" class="banner-pill-btn">
@@ -21,30 +40,23 @@
           </div>
 
           <div class="banner-right">
-            <div class="commitment-block">
-              <h3 class="commitment-heading">Our Commitment To Safety</h3>
-              <p class="commitment-copy">
-                Our depth of habitual safety is a core value, not a box to be
-                checked. Keeping personnel safe extends further than a zero
-                incident report, we strive to enhance the overall safety of every
-                facility we work in.
-              </p>
+            <div class="contract-cards-grid">
+              <article v-for="card in contractModels" :key="card.number" class="contract-card">
+                <span class="contract-num">{{ card.number }}</span>
+                <h3 class="commitment-heading">{{ card.title }}</h3>
+                <p class="commitment-copy">{{ card.copy }}</p>
+              </article>
             </div>
 
-            <div class="commitment-block">
-              <h3 class="commitment-heading">Our Commitment To Excellence</h3>
-              <p class="commitment-copy">
-                We provide a world class experience for our customers through
-                decades of technical experience, radical ownership, extra-mile
-                customer support, and fast responding adaptability to your needs.
-              </p>
-            </div>
+            <p class="contract-types-note">
+              Contract types: lump sum, GMP, cost-plus, design-build, CM at risk and T&amp;M.
+            </p>
           </div>
         </div>
 
         <div class="banner-bottom-rule" aria-hidden="true" />
         <span class="banner-watermark" aria-hidden="true" data-aos="fade-right" data-aos-duration="800">OPERATING SINCE
-          2000</span>
+          2024</span>
       </div>
     </div>
   </section>
@@ -116,7 +128,42 @@
 .banner-right {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 18px;
+}
+
+.contract-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.contract-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 18px 18px 20px;
+}
+
+.contract-num {
+  display: block;
+  color: #ef4444;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.contract-types-note {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .contract-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .commitment-heading {

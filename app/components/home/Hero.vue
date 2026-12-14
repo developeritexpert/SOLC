@@ -1,6 +1,13 @@
 <script setup lang="ts">
 const pillars = [
   {
+    id: 'uncompromising-safety',
+    title: 'Uncompromising Safety',
+    icon: '/home_page/pillar-uncompromising-safety.svg',
+    description:
+      'Safety is our core value. We go beyond compliance to protect our people and every facility we serve.',
+  },
+  {
     id: 'service-excellence',
     title: 'Service Excellence',
     icon: '/home_page/pillar-service-excellence.svg',
@@ -13,13 +20,6 @@ const pillars = [
     icon: '/home_page/pillar-long-term-partnership.svg',
     description:
       'Your success comes first. We deliver reliable services, fair pricing, and quality work done right the first time.',
-  },
-  {
-    id: 'uncompromising-safety',
-    title: 'Uncompromising Safety',
-    icon: '/home_page/pillar-uncompromising-safety.svg',
-    description:
-      'Safety is our core value. We go beyond compliance to protect our people and every facility we serve.',
   },
 ]
 </script>
@@ -53,7 +53,7 @@ const pillars = [
               Start a project
             </NuxtLink>
             <NuxtLink to="/services" class="btn-secondary">
-              See what we self-perform
+              Our Capabilities
             </NuxtLink>
           </div>
         </div>
@@ -87,9 +87,10 @@ const pillars = [
 
       <!-- Centered Critical Path Statement -->
       <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
-        We self-perform the steel, piping, civil and fabrication that drive the
-        critical path, and we run everything else under one contract. 600+ craft,
-        owners on every job, 24/7 when the schedule says so.
+        We self-perform structural steel, process piping, civil, fabrication and
+        electrical, with power and control cable from pull through termination,
+        and we run everything else under one contract. 2,000+ craft, owners on
+        every job, 24/7 when the schedule says so.
       </p>
 
 

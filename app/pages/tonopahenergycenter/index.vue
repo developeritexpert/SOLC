@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
   hideExploreProjects: true,
+  hideSendDrawings: true,
 })
 
 useHead({
@@ -8,7 +9,7 @@ useHead({
     {
       rel: 'preload',
       as: 'image',
-      href: '/TEC/tec-hero-bg.avif',
+      href: '/TEC/TEC_BG.webp',
       fetchpriority: 'high',
     },
   ],
@@ -30,5 +31,6 @@ useSeoMeta({
     <TecOperationsBanner />
     <TecMetrics />
     <TecFuture />
+    <TecPowerCta />
   </main>
 </template>

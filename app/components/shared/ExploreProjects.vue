@@ -31,23 +31,9 @@ const slides: ProjectSlide[] = [
   },
 ]
 
-const slotOffsets = [-2, -1, 0, 1, 2] as const
-
 const activeIndex = ref(1)
 
-function getSlideAtOffset(offset: number) {
-  const len = slides.length
-  return slides[((activeIndex.value + offset) % len + len) % len]!
-}
-
-const visibleSlots = computed(() =>
-  slotOffsets.map((offset) => ({
-    offset,
-    slide: getSlideAtOffset(offset),
-  })),
-)
-
-const activeSlide = computed(() => getSlideAtOffset(0))
+const activeSlide = computed(() => slides[activeIndex.value]!)
 
 const stageRef = ref<HTMLElement | null>(null)
 const centerCardRef = ref<HTMLElement | null>(null)
@@ -56,8 +42,6 @@ const dragOffset = ref(0)
 const isDragging = ref(false)
 const isAnimating = ref(false)
 const stepPx = ref(420)
-const magnetX = ref(0)
-const magnetY = ref(0)
 
 let isPointerDown = false
 let activePointerId = -1
@@ -72,19 +56,14 @@ const dragProgress = computed(() => {
   return Math.max(-1.1, Math.min(1.1, dragOffset.value / step))
 })
 
-const trackStyle = computed(() => ({
-  transform: `translate3d(${dragOffset.value}px, 0, 0)`,
-  transition: isAnimating.value
-    ? 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)'
-    : 'none',
-}))
-
-const dragBadgeStyle = computed(() => {
-  const shiftX = magnetX.value + dragOffset.value * 0.1
-  const shiftY = magnetY.value
-  const scale = isDragging.value ? 0.9 : 1
+const trackStyle = computed(() => {
+  const baseX = (1 - activeIndex.value) * stepPx.value
+  const totalX = baseX + dragOffset.value
   return {
-    transform: `translate(calc(-50% + ${shiftX.toFixed(1)}px), calc(-50% + ${shiftY.toFixed(1)}px)) scale(${scale})`,
+    transform: `translate3d(${totalX.toFixed(2)}px, 0, 0)`,
+    transition: isAnimating.value
+      ? 'transform 0.52s cubic-bezier(0.22, 1, 0.36, 1)'
+      : 'none',
   }
 })
 
@@ -98,8 +77,8 @@ function measureStep() {
   stepPx.value = w >= 768 ? 720 : Math.round(w * 0.66)
 }
 
-function getSlotCardStyle(slotOffset: number) {
-  const eff = slotOffset + dragProgress.value
+function getSlideCardStyle(index: number) {
+  const eff = (index - activeIndex.value) + dragProgress.value
   const dist = Math.abs(eff)
   const scale = Math.max(0.8, 1 - Math.min(dist, 1.3) * 0.16)
   const translateY = Math.min(dist, 1.2) * 10
@@ -116,8 +95,8 @@ function getSlotCardStyle(slotOffset: number) {
   }
 }
 
-function getSlotImageStyle(slotOffset: number) {
-  const eff = slotOffset + dragProgress.value
+function getSlideImageStyle(index: number) {
+  const eff = (index - activeIndex.value) + dragProgress.value
   const shiftX = Math.max(-28, Math.min(28, -eff * 20))
   return {
     transform: `translate3d(${shiftX.toFixed(2)}px, 0, 0) scale(1.09)`,
@@ -127,33 +106,20 @@ function getSlotImageStyle(slotOffset: number) {
   }
 }
 
-function animateStep(direction: 'prev' | 'next', currentDrag = 0) {
+function goToSlide(targetIndex: number) {
   if (settleTimer) {
     window.clearTimeout(settleTimer)
   }
 
+  const clamped = Math.max(0, Math.min(slides.length - 1, targetIndex))
   measureStep()
-  const step = stepPx.value
-  isAnimating.value = false
+  activeIndex.value = clamped
+  isAnimating.value = true
+  dragOffset.value = 0
 
-  if (direction === 'next') {
-    activeIndex.value = (activeIndex.value + 1) % slides.length
-    dragOffset.value = currentDrag + step
-  }
-  else {
-    activeIndex.value = (activeIndex.value - 1 + slides.length) % slides.length
-    dragOffset.value = currentDrag - step
-  }
-
-  window.requestAnimationFrame(() => {
-    window.requestAnimationFrame(() => {
-      isAnimating.value = true
-      dragOffset.value = 0
-      settleTimer = window.setTimeout(() => {
-        isAnimating.value = false
-      }, 530)
-    })
-  })
+  settleTimer = window.setTimeout(() => {
+    isAnimating.value = false
+  }, 530)
 }
 
 function springBack() {
@@ -167,15 +133,9 @@ function springBack() {
   }, 420)
 }
 
-function handleSlotClick(offset: number) {
-  if (suppressClick) return
-  if (offset < 0) animateStep('prev', 0)
-  else if (offset > 0) animateStep('next', 0)
-}
-
-function goNext() {
-  if (suppressClick) return
-  animateStep('next', 0)
+function handleSlideClick(index: number) {
+  if (suppressClick || index === activeIndex.value) return
+  goToSlide(index)
 }
 
 function onPointerDown(event: PointerEvent) {
@@ -203,15 +163,17 @@ function onPointerMove(event: PointerEvent) {
     if (Math.abs(deltaX) <= 6 || Math.abs(deltaY) > Math.abs(deltaX)) return
     hasDragged = true
     isDragging.value = true
-    magnetX.value = 0
-    magnetY.value = 0
     if (!stage.hasPointerCapture(activePointerId)) {
       stage.setPointerCapture(activePointerId)
     }
   }
 
   const maxPull = stepPx.value * 0.9
-  dragOffset.value = Math.max(-maxPull, Math.min(maxPull, deltaX))
+  let clamped = Math.max(-maxPull, Math.min(maxPull, deltaX))
+  if ((activeIndex.value === 0 && clamped > 0) || (activeIndex.value === slides.length - 1 && clamped < 0)) {
+    clamped *= 0.3
+  }
+  dragOffset.value = clamped
 }
 
 function finishDrag(event?: PointerEvent) {
@@ -234,29 +196,15 @@ function finishDrag(event?: PointerEvent) {
   const threshold = window.innerWidth >= 768 ? 58 : 36
   const pulled = dragOffset.value
 
-  if (pulled <= -threshold) {
-    animateStep('next', pulled)
+  if (pulled <= -threshold && activeIndex.value < slides.length - 1) {
+    goToSlide(activeIndex.value + 1)
   }
-  else if (pulled >= threshold) {
-    animateStep('prev', pulled)
+  else if (pulled >= threshold && activeIndex.value > 0) {
+    goToSlide(activeIndex.value - 1)
   }
   else {
     springBack()
   }
-}
-
-function onCenterMouseMove(event: MouseEvent) {
-  if (isDragging.value || !centerCardRef.value) return
-  const rect = centerCardRef.value.getBoundingClientRect()
-  const dx = event.clientX - (rect.left + rect.width / 2)
-  const dy = event.clientY - (rect.top + rect.height / 2)
-  magnetX.value = Math.max(-28, Math.min(28, dx * 0.14))
-  magnetY.value = Math.max(-22, Math.min(22, dy * 0.14))
-}
-
-function onCenterMouseLeave() {
-  magnetX.value = 0
-  magnetY.value = 0
 }
 
 onMounted(() => {
@@ -286,22 +234,13 @@ onBeforeUnmount(() => {
       <div ref="stageRef" class="carousel-stage" :class="{ 'is-dragging': isDragging }" @pointerdown="onPointerDown"
         @pointermove="onPointerMove" @pointerup="finishDrag" @pointercancel="finishDrag">
         <div class="carousel-track" :style="trackStyle">
-          <div v-for="slot in visibleSlots" :key="`${slot.offset}-${slot.slide.id}`"
-            :ref="(el) => { if (slot.offset === 0) centerCardRef = el as HTMLElement }" class="slide-card" :class="{
-              'is-center': slot.offset === 0,
-              'is-side': slot.offset === -1 || slot.offset === 1,
-              'is-buffer': Math.abs(slot.offset) === 2,
-            }" :style="getSlotCardStyle(slot.offset)" @click="handleSlotClick(slot.offset)"
-            @mousemove="slot.offset === 0 ? onCenterMouseMove($event) : undefined"
-            @mouseleave="slot.offset === 0 ? onCenterMouseLeave() : undefined">
-            <img :src="slot.slide.image" :alt="slot.slide.alt" draggable="false" class="slide-img"
-              loading="lazy" decoding="async" :style="getSlotImageStyle(slot.offset)">
-
-            <button v-if="slot.offset === 0" type="button" class="drag-badge" :style="dragBadgeStyle"
-              aria-label="Drag or click for next project slide" @click.stop="goNext">
-              <span class="drag-pulse" aria-hidden="true" />
-              <span class="drag-label">Drag</span>
-            </button>
+          <div v-for="(slide, idx) in slides" :key="slide.id"
+            :ref="(el) => { if (idx === activeIndex) centerCardRef = el as HTMLElement }" class="slide-card" :class="{
+              'is-center': idx === activeIndex,
+              'is-side': idx !== activeIndex,
+            }" :style="getSlideCardStyle(idx)" @click="handleSlideClick(idx)">
+            <img :src="slide.image" :alt="slide.alt" draggable="false" class="slide-img"
+              loading="lazy" decoding="async" :style="getSlideImageStyle(idx)">
           </div>
         </div>
       </div>
@@ -381,10 +320,6 @@ onBeforeUnmount(() => {
   cursor: pointer;
 }
 
-.slide-card.is-buffer {
-  pointer-events: none;
-}
-
 .slide-img {
   display: block;
   width: 100%;
@@ -392,58 +327,6 @@ onBeforeUnmount(() => {
   object-fit: cover;
   pointer-events: none;
   will-change: transform;
-}
-
-.drag-badge {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 54px;
-  height: 54px;
-  border: 0;
-  border-radius: 9999px;
-  background-color: var(--color-red-600);
-  color: var(--color-white);
-  font-size: 11px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: inherit;
-  box-shadow: 0 10px 25px rgba(238, 29, 35, 0.38);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.drag-badge:hover {
-  background-color: var(--color-red-700);
-  box-shadow: 0 14px 34px rgba(238, 29, 35, 0.5);
-}
-
-.drag-label {
-  position: relative;
-  z-index: 1;
-}
-
-.drag-pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 0, 0, 0.55);
-  animation: drag-ring-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
-}
-
-@keyframes drag-ring-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-
-  70%,
-  100% {
-    transform: scale(1.42);
-    opacity: 0;
-  }
 }
 
 .slide-caption {
@@ -498,12 +381,6 @@ onBeforeUnmount(() => {
     flex: 0 0 min(54vw, 720px);
     margin-inline: 0;
   }
-
-  .drag-badge {
-    width: 68px;
-    height: 68px;
-    font-size: 12px;
-  }
 }
 
 @media (min-width: 1600px) {
@@ -523,12 +400,6 @@ onBeforeUnmount(() => {
   .slide-card {
     flex: 0 0 900px;
     border-radius: 20px;
-  }
-
-  .drag-badge {
-    width: 82px;
-    height: 82px;
-    font-size: 14px;
   }
 
   .slide-title {
@@ -558,12 +429,6 @@ onBeforeUnmount(() => {
   .slide-card {
     flex: 0 0 1100px;
     border-radius: 24px;
-  }
-
-  .drag-badge {
-    width: 98px;
-    height: 98px;
-    font-size: 17px;
   }
 
   .slide-caption {

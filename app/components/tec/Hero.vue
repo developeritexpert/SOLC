@@ -1,59 +1,7 @@
-<script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-const heroSection = ref<HTMLElement | null>(null)
-const heroBg = ref<HTMLDivElement | null>(null)
-
-let ctx: gsap.Context | undefined
-let isUnmounted = false
-
-onMounted(async () => {
-  gsap.registerPlugin(ScrollTrigger)
-
-  await nextTick()
-
-  if (isUnmounted || !heroSection.value || !heroBg.value) return
-
-  ctx = gsap.context(() => {
-    gsap.fromTo(
-      heroBg.value,
-      {
-        scale: 1,
-      },
-      {
-        scale: 1.08,
-        ease: 'none',
-        force3D: true,
-        scrollTrigger: {
-          trigger: heroSection.value,
-          start: 'top top',
-          end: 'bottom 25%',
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      },
-    )
-  }, heroSection.value)
-
-  ScrollTrigger.refresh()
-
-  document.fonts?.ready.then(() => {
-    if (!isUnmounted) ScrollTrigger.refresh()
-  })
-})
-
-onBeforeUnmount(() => {
-  isUnmounted = true
-  ctx?.revert()
-})
-</script>
-
 <template>
-  <section ref="heroSection" class="tec-hero" aria-labelledby="tec-hero-heading">
-    <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/TEC/tec-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
+  <section class="tec-hero" aria-labelledby="tec-hero-heading">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="/TEC/TEC_BG_1.jpg" alt="Crescent Dunes central receiver tower and heliostat field at the Tonopah Energy Center, Nevada" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-bg-overlay" />
     </div>
 
@@ -73,7 +21,8 @@ onBeforeUnmount(() => {
       </div>
 
       <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
-        SOLC acquired a $1B, 110 MW utility-scale power plant — transforming Tonopah
+        Sons of Liberty Energy, a wholly owned subsidiary of Sons of Liberty Construction,
+        acquired a $1B, 110 MW utility-scale power plant — transforming Tonopah
         Energy Center (Crescent Dunes) into a powerhouse of American concentrated
         solar thermal generation!
       </p>
@@ -96,15 +45,11 @@ onBeforeUnmount(() => {
   z-index: 0;
   background-color: var(--color-navy-950);
   overflow: hidden;
-  transform-origin: center top;
-  will-change: transform;
 }
 
 .hero-bg-img {
   width: 100%;
-  height: 78%;
-  object-fit: cover;
-  object-position: center 42%;
+  height: auto;
   display: block;
 }
 

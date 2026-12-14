@@ -2,7 +2,7 @@
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'TEC', to: '/tonopahenergycenter' },
+  { label: 'Tonopah Energy Center', to: '/tonopahenergycenter' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact-us' },
 ]
@@ -34,9 +34,10 @@ const serviceLinks = [
           </NuxtLink>
 
           <p class="footer-summary">
-            SOLC is a top-tier team that provides turn-key construction, maintenance, and
-            decommissioning services in the mining, bio/renewables, midstream, and
-            downstream energy sectors, data centers, chip factories, and chemical plants.
+            SOLC is a top-tier team delivering turn-key construction, maintenance
+            and decommissioning across space and launch infrastructure, data
+            centers and chip fabs, power and renewables, midstream and
+            downstream energy, chemical plants and mining.
           </p>
         </div>
 

@@ -1,3 +1,12 @@
+<script setup lang="ts">
+const bannerStats = [
+  { value: '2,000+', label: 'Craft' },
+  { value: '150+', label: 'Years of combined field leadership' },
+  { value: '24/7', label: 'Operations when the schedule calls for it' },
+  { value: '1M+', label: 'Hours worked safely' },
+]
+</script>
+
 <template>
   <section class="results-banner-section" aria-label="Reliable Services. Exceptional Results.">
     <div class="container">
@@ -12,6 +21,13 @@
         </h2>
 
         <img src="/common/results-sparkle.svg" alt="" aria-hidden="true" class="banner-sparkle" width="48" height="52">
+      </div>
+
+      <div class="banner-stats-strip" data-aos="fade-up" data-aos-duration="700">
+        <div v-for="stat in bannerStats" :key="stat.label" class="banner-stat-item">
+          <span class="banner-stat-value">{{ stat.value }}</span>
+          <span class="banner-stat-label">{{ stat.label }}</span>
+        </div>
       </div>
     </div>
   </section>
@@ -78,7 +94,45 @@
   pointer-events: none;
 }
 
+.banner-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.banner-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.banner-stat-value {
+  color: var(--color-white);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.banner-stat-label {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 @media (min-width: 768px) {
+  .banner-stats-strip {
+    grid-template-columns: repeat(4, 1fr);
+    padding: 28px 32px;
+  }
+
   .results-banner-card {
     min-height: 340px;
     padding: 72px 48px;

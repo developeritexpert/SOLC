@@ -32,14 +32,14 @@ function handleSubmit() {
 
       <form class="drawings-form" @submit.prevent="handleSubmit">
         <div class="form-line">
-          <label for="drawings-email" class="form-phrase">Hi, my email is</label>
-          <input id="drawings-email" v-model="email" type="email" required placeholder="your@email"
-            class="inline-input email-input">
-          <label for="drawings-project" class="form-phrase">I'm writing about</label>
+          <input id="drawings-email" v-model="email" type="email" required aria-label="Email address"
+            placeholder="Your email address" class="inline-input email-input">
         </div>
 
         <div class="form-line form-line-bottom">
-          <input id="drawings-project" v-model="project" type="text" required placeholder="Your Project"
+          <input id="drawings-project" v-model="project" type="text" required
+            aria-label="Project scope, location and schedule"
+            placeholder="Tell us about your project: scope, location and schedule."
             class="inline-input project-input">
 
           <button type="submit" class="submit-btn">

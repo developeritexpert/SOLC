@@ -33,8 +33,8 @@
       </div>
 
       <div class="owners-feature-media">
-        <img src="/aboutus_page/owners-field-leadership.avif" alt="SOLC field engineers reviewing plans on site"
-          class="owners-feature-img">
+        <img src="/aboutus_page/owners-field-leadership.webp" alt="SOLC crew and pipe fabrication at industrial facility"
+          class="owners-feature-img" loading="lazy" decoding="async">
       </div>
     </div>
   </section>

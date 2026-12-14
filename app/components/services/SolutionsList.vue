@@ -15,122 +15,53 @@ interface ServiceDiscipline {
 
 const disciplines: ServiceDiscipline[] = [
   {
-    id: 'construction',
+    id: 'space-launch',
     number: '01',
-    title: 'Construction',
+    title: 'Space & Launch',
     summary:
-      "As a full-service industrial construction company with a handpicked top-tier workforce, we're built from the ground up to exceed your expectations in civil and mechanical construction.",
-    bullets: [
-      'Full EPC Services',
-      'ASME & NBIC Code Stamps',
-      'Constructability Assessments',
-      'Heat Exchanger Services',
-      'Project Management Services',
-      'Pipe, Vessel & Structural Steel Fabrication',
-      'Costing Reporting, Trending, & Forecasting',
-      'Millwrights & Machinists',
-      'Painting & Polycoatings',
-      'Scaffolding & Insulation Crafts',
-      'Fire Proofing Services',
-      'Technical Bolting',
-      'Civil Crafts & Surveying Services',
-      'Specialty Welding Services',
-      'Civil Crafts & Surveying Services',
-      'Heavy Lifting & Rigging',
-    ],
-    image: '/common/construction-plant-towers.avif',
-    alt: 'Industrial construction plant towers and pipe racks',
+      'Pad structures, support steel, piping and 24/7 field support at active launch sites',
   },
   {
-    id: 'maintenance',
+    id: 'data-centers',
     number: '02',
-    title: 'Maintenance',
+    title: 'Data Centers & Chip Fabs',
     summary:
-      'Our proven expertise in full lifecycle asset maintenance and management services will ensure dependable run-time, decreased costs, and increased overall profitability for your assets.',
-    image: '/service_page/maintenance-rooftop-ductwork.avif',
-    alt: 'Industrial rooftop mechanical ductwork and maintenance equipment',
+      'Central utility plants, cooling water piping, cable bridges and electrical, PEMB erection',
   },
   {
-    id: 'decommissioning',
+    id: 'power-renewables',
     number: '03',
-    title: 'Decommissioning',
+    title: 'Power & Renewables',
     summary:
-      "Our highly skilled professionals quickly and safely handle your toughest industrial demolition, whether you're relocating a plant or replacing aged assets, we'll see you through this process start to finish.",
-    image: '/common/decommissioning-complex.avif',
-    alt: 'Industrial facility complex during decommissioning scope',
+      'Concentrated solar, turbines, solar PV and bridge power',
   },
   {
-    id: 'electric-power',
+    id: 'refining-petrochemical',
     number: '04',
-    title: 'Electric Power',
-    summary: 'Building the electric infrastructure that powers modern life',
-    secondaryText:
-      'SOLC has the expertise and capabilities to design and implement end-to-end solutions for the electric power sector.',
-    image: '/common/industrial-piping-hero.webp',
-    alt: 'Industrial power and process piping infrastructure',
+    title: 'Refining & Petrochemical',
+    summary:
+      'Turnarounds, process piping and maintenance in operating plants',
   },
   {
-    id: 'underground-utility',
+    id: 'midstream',
     number: '05',
-    title: 'Underground Utility',
+    title: 'Midstream',
     summary:
-      'Full-scope trenching, directional boring, duct banks, and subsurface piping installed safely beneath active industrial sites and congested corridors.',
-    image: '/common/safety-piping-manifold.avif',
-    alt: 'Industrial underground utility and process piping manifold',
+      'Station piping, compression and pipe rack work',
   },
   {
-    id: 'renewables',
+    id: 'advanced-manufacturing',
     number: '06',
-    title: 'Renewables',
+    title: 'Advanced Manufacturing',
     summary:
-      'Self-performed structural, mechanical, and balance-of-plant construction for utility-scale solar, CSP restoration, turbine systems, and bridge power.',
-    image: '/common/project-tennessee-plant.webp',
-    alt: 'Industrial power and renewable energy generation structures',
+      'EV, battery and automotive plants, from steel to equipment setting',
   },
   {
-    id: 'broadband',
+    id: 'mining',
     number: '07',
-    title: 'Broadband',
+    title: 'Mining',
     summary:
-      'High-capacity fiber backbone construction, conduit placement, and data-campus connectivity engineered for hyperscale and regional network schedules.',
-    image: '/common/project-nevada-plant.webp',
-    alt: 'Industrial data campus and fiber infrastructure corridor at dusk',
-  },
-  {
-    id: 'specialty',
-    number: '08',
-    title: 'Specialty',
-    summary:
-      'Rapid-response specialty fabrication, exotic alloy welding, and precision field execution for high-consequence scopes that demand code compliance.',
-    image: '/common/excellence-safety-engineers.webp',
-    alt: 'SOLC specialty craft engineers inspecting plant equipment',
-  },
-  {
-    id: 'utility-performance-solutions',
-    number: '09',
-    title: 'Utility Performance Solutions',
-    summary:
-      'System upgrades, reliability engineering, and field optimization designed to cut downtime, lower operating losses, and extend critical asset life.',
-    image: '/common/results-banner-bg.avif',
-    alt: 'High-efficiency industrial facility operations and utility systems',
-  },
-  {
-    id: 'engineering',
-    number: '10',
-    title: 'Engineering',
-    summary:
-      'Constructability-first civil, structural, and mechanical engineering integrated directly with our self-perform craft teams from design through handoff.',
-    image: '/service_page/services-hero-bg.avif',
-    alt: 'Engineered steel structures and piping systems in the field',
-  },
-  {
-    id: 'concrete-solutions',
-    number: '11',
-    title: 'Concrete Solutions',
-    summary:
-      'Heavy industrial civil construction from deep mat foundations and equipment pads to structural slabs built on compressed project schedules.',
-    image: '/common/project-texas-plant.webp',
-    alt: 'Large-scale industrial site foundations and civil concrete works',
+      'Structural, piping and maintenance support for processing facilities',
   },
 ]
 
@@ -259,7 +190,7 @@ async function toggleItem(index: number) {
 
     <div class="container solutions-inner">
       <h2 id="services-solutions-heading" class="section-heading">
-        Solutions We Provide
+        Markets We Serve
       </h2>
 
       <div class="disciplines-list" data-aos="fade-up" data-aos-duration="800">

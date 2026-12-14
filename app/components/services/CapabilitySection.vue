@@ -11,45 +11,78 @@ interface CapabilityItem {
 const capabilities: CapabilityItem[] = [
   {
     number: '01',
-    titleLines: ['Mechanical And', 'Process Piping'],
+    titleLines: ['Mechanical &', 'Process Piping'],
     summary:
-      'Industrial mechanical scope from shop spool to final alignment. We install and maintain the code piping, rotating equipment, exchangers and tie-ins a facility lives on, backed by five certified shops that fabricate ahead of the field.',
+      'Code piping and mechanical work in operating and new-build plants.',
     points: [
-      'Code piping per ASME B31.1 and B31.3: carbon, stainless, Cu-Ni, HDPE butt fusion',
-      'Hot taps, tie-ins, flushing ports, expansion tanks, misc. taps on live data halls',
-      'Equipment setting through acceptance: millwright alignment, grout, anchor, tie-in',
-      'Rotating equipment and turbine work: install, laser alignment, repair',
-      'Heat exchanger retube, repair and hydro on your outage clock',
-      'Controlled bolted-joint integrity: technical bolting and torquing with traceability',
-      'Clean stainless tubing and UHP process tubing for fabs and launch',
+      'ASME B31.1 and B31.3 process and power piping',
+      'Hot taps and live-plant tie-ins',
+      'Rotating equipment and heat exchanger work',
+      'Bolted-joint integrity',
+      'High-purity and UHP tubing',
     ],
   },
   {
     number: '02',
     titleLines: ['Structural Steel', '& PEMB Erection'],
     summary:
-      'Ground-up structural steel packages, heavy pipe racks, and pre-engineered metal buildings self-performed by our ironworkers, riggers, and shop fabricators under one schedule.',
+      'Heavy steel set safely and on schedule, from anchor bolts to topping out.',
     points: [
-      'Heavy structural steel, pipe racks, mezzanines, and industrial platforms',
-      'Pre-engineered metal buildings (PEMB) for power, data, and manufacturing sites',
-      'In-house steel and miscellaneous metals fabrication across five certified shops',
-      'Engineered heavy lifting, multi-crane rigging, and precision placement',
-      'AWS D1.1 structural welding, bolting inspection, and dimensional QA/QC',
-      'Anchor bolt layout verification, baseplate grouting, and structural tie-ins',
+      'Heavy structural steel and pipe racks',
+      'Equipment platforms and support steel',
+      'Pre-engineered metal buildings (PEMB)',
+      'Heavy lifts and rigging',
+      'AWS D1.1 structural welding',
+      'Anchor bolt layout',
     ],
   },
   {
     number: '03',
-    titleLines: ['Civil, Fabrication', '& Turnarounds'],
+    titleLines: ['Electrical', '(through licensed partners)'],
     summary:
-      'Schedule-critical foundations, off-site shop fabrication, 24/7 outage execution, and brownfield decommissioning delivered without third-party hand-off delays.',
+      'Power and control cable pulled and terminated through our licensed electrical partners, under one SOLC contract.',
     points: [
-      'Deep compressor mats, turbine pedestals, pump pads, and containment civil',
-      'Spool and skid modularization ahead of field mobilization to compress timelines',
-      '600+ craft and owner-supervision teams on call 24/7 for surge and outage windows',
-      'Live-plant tie-ins, debottlenecking, and facility utility expansions',
-      'Permitted industrial decommissioning, demolition, and asset relocation',
-      'Single-contract delivery from design-build through commissioning support',
+      'Power and control cable pulls',
+      'Terminations',
+      'Cable tray and cable bridges',
+      'Conduit and grounding',
+      'Equipment setting and connection support',
+    ],
+  },
+  {
+    number: '04',
+    titleLines: ['Civil &', 'Concrete'],
+    summary:
+      'The foundations and site work the rest of the job is built on.',
+    points: [
+      'Foundations and equipment pads',
+      'Trenching and underground',
+      'Site work and grading support',
+      'Concrete placement and finishing',
+    ],
+  },
+  {
+    number: '05',
+    titleLines: ['Fabrication &', 'Modularization'],
+    summary:
+      'Spools, skids and steel built in our five certified shops and shipped ready to set.',
+    points: [
+      'Pipe spool fabrication',
+      'Skid and module assembly',
+      'Structural steel fabrication',
+      'Shop QA/QC and hydrotesting',
+    ],
+  },
+  {
+    number: '06',
+    titleLines: ['Turnarounds, Maintenance', '& Decommissioning'],
+    summary:
+      'Crews that keep plants running, bring them back fast, and take them down safely.',
+    points: [
+      'Turnaround and outage support',
+      'Ongoing maintenance crews',
+      'Surge manpower for schedule recovery',
+      'Decommissioning and industrial demolition',
     ],
   },
 ]
@@ -87,6 +120,17 @@ function getCardStyle(index: number) {
       ? 0
       : Math.min(1, Math.max(0, seg - index))
 
+  const isSettled = enter >= 0.98 && exit <= 0.02
+  if (isSettled) {
+    return {
+      transform: 'none',
+      opacity: '1',
+      willChange: 'auto',
+      zIndex: index + 1,
+      pointerEvents: 'auto' as const,
+    }
+  }
+
   const translateYPercent = (1 - enter) * 104
   const scale = 0.86 + 0.14 * enter - 0.14 * exit
   const opacity = 0.45 + 0.55 * enter - 0.55 * exit
@@ -94,6 +138,7 @@ function getCardStyle(index: number) {
   return {
     transform: `translate3d(0, ${translateYPercent}%, 0) scale(${scale.toFixed(4)})`,
     opacity: opacity.toFixed(4),
+    willChange: 'transform, opacity',
     zIndex: index + 1,
     pointerEvents: (enter > 0.5 && exit < 0.5 ? 'auto' : 'none') as
       | 'auto'
@@ -362,7 +407,7 @@ onBeforeUnmount(() => {
 .capability-scroll-track {
   --cap-media-h: 360px;
   --cap-stack-h: 500px;
-  --cap-scroll-span: 760px;
+  --cap-scroll-span: 1500px;
   min-height: calc(var(--cap-media-h) + 18px + var(--cap-stack-h) + var(--cap-scroll-span));
 }
 
@@ -471,11 +516,10 @@ onBeforeUnmount(() => {
   transform: translate3d(0, 104%, 0) scale(0.86);
   opacity: 0.45;
   transform-origin: center center;
-  will-change: transform, opacity;
 }
 
 .capability-detail-card:first-child {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   opacity: 1;
   z-index: 1;
 }
@@ -579,11 +623,10 @@ onBeforeUnmount(() => {
     transform: translate3d(0, 104%, 0) scale(0.86);
     opacity: 0.45;
     transform-origin: center center;
-    will-change: transform, opacity;
   }
 
   .capability-detail-card:first-child {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
     opacity: 1;
     z-index: 1;
   }
@@ -592,7 +635,7 @@ onBeforeUnmount(() => {
 @media (min-width: 1024px) {
   .capability-scroll-track {
     --cap-card-h: 515px;
-    --cap-scroll-span: 860px;
+    --cap-scroll-span: 1650px;
   }
 }
 

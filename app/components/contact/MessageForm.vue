@@ -1,11 +1,18 @@
 <script setup lang="ts">
+const route = useRoute()
+
+const initialSubject =
+  typeof route.query.subject === 'string' && route.query.subject.trim()
+    ? `${route.query.subject.trim()} — `
+    : ''
+
 const form = reactive({
   firstName: '',
   lastName: '',
   phone: '',
   email: '',
   companyName: '',
-  message: '',
+  message: initialSubject,
 })
 
 const submitted = ref(false)

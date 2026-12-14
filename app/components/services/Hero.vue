@@ -65,17 +65,21 @@ onBeforeUnmount(() => {
         </h1>
       </div>
       <p class="hero-subcopy" data-aos="fade-up" data-aos-duration="800">
-        We hold the prime on ground-up industrial builds and work as a subcontractor
-        on steel and piping packages just as readily. Lump sum, GMP, cost-plus,
-        design-build, CM at risk, or T&amp;M for outage and surge work.
+        We hold the prime contract on ground-up industrial builds, or we take the
+        steel, piping or electrical package that's holding up yours. Either way,
+        SOLC runs the work.
       </p>
+
+      <div class="hero-cta-wrap">
+        <a href="#send-drawings" class="hero-cta">Send Us The Drawings</a>
+      </div>
     </div>
 
     <div class="hero-bottom-bar">
       <div class="container">
         <p class="hero-footnote">
-          Mechanical and piping - Steel and PEMB - Civil and concrete - Fabrication -
-          General contracting - Maintenance, surge and decommissioning
+          Mechanical &amp; Piping · Structural Steel &amp; PEMB · Electrical · Civil &amp; Concrete ·
+          Fabrication · Turnarounds &amp; Decommissioning
         </p>
       </div>
     </div>
@@ -159,6 +163,30 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.9);
   font-size: clamp(0.95rem, 1.55vw, 1.15rem);
   line-height: 1.6;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: 6px;
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.hero-cta:hover {
+  background-color: var(--color-red-700);
+  transform: translateY(-1px);
 }
 
 .hero-bottom-bar {

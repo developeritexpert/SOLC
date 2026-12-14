@@ -3,15 +3,15 @@ const sectors = [
   {
     title: 'Data centers and chip fabs',
     description:
-      'CUPs, data halls, cooling piping, fire-suppression stands, cable bridges, battery rooms',
+      'Central utility plants, data halls, cooling water piping, power and control cable pull and terminations, fire-suppression risers, cable bridges, battery rooms',
   },
   {
     title: 'Launch and space infrastructure',
-    description: 'Pad structures, column repairs, clean tubing, 24/7 field support',
+    description: 'Launch pad structures, structural repairs, high-purity tubing, 24/7 field support',
   },
   {
     title: 'Power and renewables',
-    description: 'CSP restoration, turbine work, PV, bridge power',
+    description: 'Concentrated solar (CSP) restoration, turbine installation and support, solar PV, bridge and backup power',
   },
 ]
 
@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
   <section ref="sectionRef" class="cycle-section" aria-labelledby="reindustrialization-heading">
     <div class="container-fluid">
       <div class="cycle-card">
-        <img src="/home_page/reindustrialization-plant-sky.avif" alt="" aria-hidden="true" class="cycle-bg-img">
+        <img src="/home_page/utv-steel-bg.webp" alt="" aria-hidden="true" class="cycle-bg-img" loading="lazy" decoding="async">
         <div class="cycle-overlay" aria-hidden="true" />
 
         <div class="cycle-grid">
@@ -104,8 +104,13 @@ onBeforeUnmount(() => {
             </h2>
 
             <p class="cycle-description">
-              Hyperscale compute, launch pads and power plants are being built on
-              schedules the industry has never seen. That is the work we are built for.
+              America is building again. AI campuses, chip fabs, launch pads and
+              the power plants behind them are going up on schedules the industry
+              has never seen, and SOLC is already on those sites. We've mobilized
+              hundreds of craft in days for hyperscale AI campuses, supported
+              active launch infrastructure around the clock, and taken on the
+              ownership of a 110 MW power plant. When the next wave breaks
+              ground, we're the crew that's already done it.
             </p>
           </div>
 
@@ -145,7 +150,6 @@ onBeforeUnmount(() => {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scaleX(-1);
 }
 
 .cycle-overlay {

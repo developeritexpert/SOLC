@@ -5,7 +5,7 @@ const isMobileMenuOpen = ref(false)
 const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
-  { label: 'TEC', to: '/tonopahenergycenter' },
+  { label: 'Tonopah Energy Center', to: '/tonopahenergycenter' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact-us' },
 ]
