@@ -46,9 +46,14 @@ const logisticsItems = [
       <div class="support-grid" data-aos="fade-up" data-aos-duration="800">
         <article v-for="item in logisticsItems" :key="item.title" class="support-card">
           <div class="support-icon-wrap" aria-hidden="true">
-            <svg v-if="item.icon === 'bus'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8 6v6" /><path d="M15 6v6" /><path d="M2 12h19.6" /><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" /><circle cx="7" cy="18" r="2" /><path d="M9 18h5" /><circle cx="16" cy="18" r="2" />
-            </svg>
+            <img
+              v-if="item.icon === 'bus'"
+              src="/service_page/map-2.svg"
+              alt=""
+              width="22"
+              height="22"
+              class="support-icon-img"
+            >
             <svg v-else-if="item.icon === 'users'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
@@ -137,6 +142,12 @@ const logisticsItems = [
   align-items: center;
   justify-content: center;
   margin-bottom: 14px;
+}
+
+.support-icon-img {
+  display: block;
+  width: 22px;
+  height: 22px;
 }
 
 .support-title {

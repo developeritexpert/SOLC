@@ -265,8 +265,16 @@ onBeforeUnmount(() => {
   }
 
   .cycle-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
     padding-top: 0;
-    padding-bottom: 72px;
+    padding-bottom: 48px;
+  }
+
+  .cycle-title {
+    margin-bottom: 0;
   }
 
   .sectors-viewport {
@@ -324,9 +332,13 @@ onBeforeUnmount(() => {
     gap: 56px;
   }
 
+  .cycle-copy {
+    padding-bottom: 58px;
+  }
+
   .cycle-title {
     font-size: 62px;
-    margin-bottom: 22px;
+    margin-bottom: 0;
   }
 
   .cycle-description {
@@ -374,9 +386,13 @@ onBeforeUnmount(() => {
     gap: 72px;
   }
 
+  .cycle-copy {
+    padding-bottom: 72px;
+  }
+
   .cycle-title {
     font-size: 78px;
-    margin-bottom: 28px;
+    margin-bottom: 0;
   }
 
   .cycle-description {
