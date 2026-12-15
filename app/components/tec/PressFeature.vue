@@ -35,7 +35,9 @@ const stats = [
             src="/common/bg-news1.webp"
             alt=""
             class="press-card-bg-img"
-            loading="lazy"
+            width="918"
+            height="516"
+            decoding="async"
           >
           <div class="press-card-scrim" />
         </div>
@@ -83,7 +85,9 @@ const stats = [
               src="/TEC/news.webp"
               alt="Fox News digital video feature on SOLC's Tonopah Energy Center"
               class="press-img"
-              loading="lazy"
+              width="720"
+              height="405"
+              decoding="async"
             >
             <div class="press-media-overlay" aria-hidden="true" />
             <span class="press-play-wrap" aria-hidden="true">
@@ -269,15 +273,19 @@ const stats = [
 .press-media {
   position: relative;
   display: block;
+  width: 100%;
   overflow: hidden;
   border-radius: 16px;
   aspect-ratio: 16 / 9;
   max-height: 560px;
+  background-color: var(--color-navy-900);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42);
 }
 
 .press-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
