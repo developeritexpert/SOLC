@@ -2,8 +2,9 @@
   <section class="operations-section" aria-labelledby="tec-operations-heading">
     <div class="container">
       <div class="operations-card">
-        <img src="/TEC/tec-operations-field.avif"
-          alt="Heliostat mirror field and central tower at Tonopah Energy Center" class="operations-bg" loading="lazy">
+        <img src="/TEC/tec-operations-field.webp"
+          alt="Heliostat mirror field and central tower at Tonopah Energy Center" class="operations-bg"
+          width="1900" height="1069" loading="lazy" decoding="async">
         <div class="operations-overlay" aria-hidden="true" />
 
         <div class="operations-content " data-aos="fade-up" data-aos-duration="800">

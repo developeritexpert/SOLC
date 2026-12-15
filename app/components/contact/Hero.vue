@@ -53,7 +53,17 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="contact-hero" aria-labelledby="contact-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/contact_page/contact-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <img
+        srcset="/contact_page/contact-hero-bg-mobile.webp 768w, /contact_page/contact-hero-bg.webp 1200w"
+        sizes="100vw"
+        src="/contact_page/contact-hero-bg.webp"
+        alt=""
+        class="hero-bg-img"
+        width="1200"
+        height="900"
+        fetchpriority="high"
+        decoding="sync"
+      >
       <div class="hero-overlay" />
     </div>
 

@@ -1,7 +1,7 @@
 <template>
   <section id="owners" class="owners-section overflow-hidden" aria-labelledby="owners-heading">
     <!-- Decorative curved swirl graphic -->
-    <img src="/common/owners-swirl-watermark.png" alt="" aria-hidden="true" class="owners-watermark">
+    <img src="/common/owners-swirl-watermark.webp" alt="" aria-hidden="true" class="owners-watermark">
 
     <div class="container owners-inner">
       <!-- Top Row: Heading left, Circular SOLC Badge right -->

@@ -1,20 +1,20 @@
 <template>
   <section class="future-section" aria-labelledby="tec-future-heading">
     <img
-      src="/common/owners-swirl-watermark.png"
+      src="/common/owners-swirl-watermark.webp"
       alt=""
       aria-hidden="true"
       class="future-watermark"
       loading="lazy"
       decoding="async"
     >
-    <img src="/common/curved-vector.png" alt="" aria-hidden="true" class="curved-vector" loading="lazy" decoding="async">
+    <img src="/common/curved-vector.webp" alt="" aria-hidden="true" class="curved-vector" loading="lazy" decoding="async">
     <div class="container future-inner">
       <div class="future-grid">
         <div class="future-media" data-aos="fade-up" data-aos-duration="800">
-          <img src="/TEC/tec-aerial-array.avif"
+          <img src="/TEC/tec-aerial-array.webp"
             alt="Aerial view of Tonopah Energy Center concentric heliostat mirror array" class="future-img"
-            loading="lazy">
+            width="1100" height="1122" loading="lazy" decoding="async">
         </div>
 
         <div class="future-copy" data-aos="fade-up" data-aos-duration="800">

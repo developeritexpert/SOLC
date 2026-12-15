@@ -1,7 +1,17 @@
 <template>
   <section class="tec-hero" aria-labelledby="tec-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img src="/TEC/TEC2.webp" alt="Crescent Dunes central receiver tower and heliostat field at the Tonopah Energy Center, Nevada" class="hero-bg-img" width="1080" height="550" fetchpriority="high" decoding="sync">
+      <img
+        srcset="/TEC/TEC2_mobile.webp 768w, /TEC/TEC2_desktop.webp 1600w"
+        sizes="100vw"
+        src="/TEC/TEC2_desktop.webp"
+        alt="Crescent Dunes central receiver tower and heliostat field at the Tonopah Energy Center, Nevada"
+        class="hero-bg-img"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        decoding="sync"
+      >
       <div class="hero-bg-overlay" />
     </div>
 

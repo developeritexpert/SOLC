@@ -14,7 +14,7 @@ const stats = [
 <template>
   <section class="press-section" aria-labelledby="tec-press-heading">
     <div class="press-navy-backdrop" aria-hidden="true">
-      <img src="/common/owners-swirl-watermark.png" alt="" class="press-watermark">
+      <img src="/common/owners-swirl-watermark.webp" alt="" class="press-watermark">
     </div>
 
     <div class="container press-inner">

@@ -9,7 +9,9 @@ useHead({
     {
       rel: 'preload',
       as: 'image',
-      href: '/TEC/tec-hero-bg.webp',
+      href: '/TEC/TEC2_desktop.webp',
+      imagesrcset: '/TEC/TEC2_mobile.webp 768w, /TEC/TEC2_desktop.webp 1600w',
+      imagesizes: '100vw',
       fetchpriority: 'high',
     },
   ],
