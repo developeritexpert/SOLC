@@ -8,17 +8,11 @@ const quickLinks = [
 ]
 
 const serviceLinks = [
-  { label: 'Construction', id: 'construction' },
-  { label: 'Maintenance', id: 'maintenance' },
-  { label: 'Decommissioning', id: 'decommissioning' },
-  { label: 'Electric Power', id: 'electric-power' },
-  { label: 'Underground Utility', id: 'underground-utility' },
-  { label: 'Renewables', id: 'renewables' },
-  { label: 'Broadband', id: 'broadband' },
-  { label: 'Specialty', id: 'specialty' },
-  { label: 'Utility Performance Solutions', id: 'utility-performance-solutions' },
-  { label: 'Engineering', id: 'engineering' },
-  { label: 'Concrete Solutions', id: 'concrete-solutions' },
+  { label: 'Construction', to: { path: '/services', hash: '#construction' } },
+  { label: 'Maintenance', to: { path: '/services', hash: '#maintenance' } },
+  { label: 'Decommissioning', to: { path: '/services', hash: '#decommissioning' } },
+  { label: 'Fabrication', to: { path: '/services', hash: '#fabrication' } },
+  { label: 'Electrical', to: { path: '/services', hash: '#electrical' } },
 ]
 </script>
 
@@ -57,8 +51,8 @@ const serviceLinks = [
         <div class="footer-col">
           <h3 class="footer-heading">Our Services</h3>
           <ul class="footer-list">
-            <li v-for="service in serviceLinks" :key="service.id">
-              <NuxtLink :to="{ path: '/services', hash: `#${service.id}` }" class="footer-link">
+            <li v-for="service in serviceLinks" :key="service.label">
+              <NuxtLink :to="service.to" class="footer-link">
                 {{ service.label }}
               </NuxtLink>
             </li>

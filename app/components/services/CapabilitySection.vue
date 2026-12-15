@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
 interface CapabilityItem {
   number: string
@@ -87,9 +87,19 @@ const capabilities: CapabilityItem[] = [
   },
 ]
 
+const route = useRoute()
+const sectionRef = ref<HTMLElement | null>(null)
 const trackRef = ref<HTMLElement | null>(null)
 const stickyRef = ref<HTMLElement | null>(null)
 const sliderRef = ref<HTMLElement | null>(null)
+
+const hashToStepIndex: Record<string, number> = {
+  '#construction': 0,
+  '#electrical': 2,
+  '#fabrication': 4,
+  '#maintenance': 5,
+  '#decommissioning': 5,
+}
 
 const scrollProgress = ref(0)
 
@@ -275,9 +285,33 @@ function onResize() {
   })
 }
 
+function scrollToHash(hash: string) {
+  const index = hashToStepIndex[hash]
+  if (index === undefined) return
+
+  nextTick(() => {
+    measureTrack()
+    if (isMobile()) {
+      sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    scrollToStep(index)
+  })
+}
+
+watch(
+  () => route.hash,
+  (newHash) => {
+    if (newHash) scrollToHash(newHash)
+  },
+)
+
 onMounted(() => {
   measureTrack()
   updateScroll()
+
+  if (route.hash) {
+    window.setTimeout(() => scrollToHash(route.hash), 80)
+  }
 
   window.addEventListener('scroll', onScrollOrResize, {
     passive: true,
@@ -297,7 +331,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="capability-section" aria-labelledby="capability-heading">
+  <section ref="sectionRef" class="capability-section" aria-labelledby="capability-heading">
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
     <div class="container capability-inner">

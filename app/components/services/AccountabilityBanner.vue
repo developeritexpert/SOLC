@@ -110,12 +110,14 @@ const contractModels = [
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
   padding: 10px 20px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.06);
   color: var(--color-white);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -160,16 +162,10 @@ const contractModels = [
   line-height: 1.5;
 }
 
-@media (min-width: 768px) {
-  .contract-cards-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 .commitment-heading {
   color: var(--color-white);
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 400;
   margin-bottom: 8px;
 }
@@ -177,7 +173,7 @@ const contractModels = [
 .commitment-copy {
   max-width: 480px;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
 }
 
@@ -205,22 +201,59 @@ const contractModels = [
 
 @media (min-width: 768px) {
   .banner-card {
-    padding: 32px 48px 80px;
+    padding: 32px 40px 80px;
   }
 
   .banner-grid {
-    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+    padding-block: 36px;
+  }
+
+  .banner-left {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .banner-heading {
+    margin-bottom: 0;
+  }
+
+  .contract-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .banner-card {
+    padding: 36px 48px 84px;
+  }
+
+  .banner-grid {
+    grid-template-columns: 285px minmax(0, 1fr);
     gap: 0;
+    align-items: center;
     padding-block: 44px;
   }
 
   .banner-left {
-    padding-right: 40px;
+    display: block;
+    padding-bottom: 0;
+    padding-right: 36px;
+    border-bottom: 0;
     border-right: 1px solid rgba(255, 255, 255, 0.14);
   }
 
+  .banner-heading {
+    margin-bottom: 22px;
+  }
+
   .banner-right {
-    padding-left: 48px;
+    padding-left: 36px;
   }
 }
 
@@ -245,11 +278,12 @@ const contractModels = [
   }
 
   .banner-grid {
+    grid-template-columns: 340px minmax(0, 1fr);
     padding-block: 56px;
   }
 
   .banner-left {
-    padding-right: 56px;
+    padding-right: 48px;
   }
 
   .banner-heading {
@@ -259,22 +293,22 @@ const contractModels = [
 
   .banner-pill-btn {
     padding: 13px 26px;
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .banner-right {
-    gap: 36px;
-    padding-left: 64px;
+    gap: 28px;
+    padding-left: 48px;
   }
 
   .commitment-heading {
-    font-size: 30px;
+    font-size: 22px;
     margin-bottom: 10px;
   }
 
   .commitment-copy {
     max-width: 640px;
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .banner-watermark {
@@ -304,11 +338,12 @@ const contractModels = [
   }
 
   .banner-grid {
+    grid-template-columns: 420px minmax(0, 1fr);
     padding-block: 72px;
   }
 
   .banner-left {
-    padding-right: 72px;
+    padding-right: 64px;
   }
 
   .banner-heading {
@@ -322,8 +357,8 @@ const contractModels = [
   }
 
   .banner-right {
-    gap: 44px;
-    padding-left: 84px;
+    gap: 36px;
+    padding-left: 64px;
   }
 
   .commitment-heading {
