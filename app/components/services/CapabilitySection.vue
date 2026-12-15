@@ -889,8 +889,8 @@ onBeforeUnmount(() => {
     width: 100%;
     min-width: 100%;
     height: auto;
-    min-height: 500px;
-    padding: 28px 24px;
+    min-height: 0;
+    padding: 24px 20px 26px;
     overflow-y: visible;
     overflow-x: hidden;
     scroll-snap-align: start;
@@ -950,7 +950,7 @@ onBeforeUnmount(() => {
     align-items: center;
     gap: 10px;
     max-width: 960px;
-    margin: 16px auto 0;
+    margin: 14px auto 0;
   }
 
   .slide-arrow {

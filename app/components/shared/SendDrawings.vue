@@ -112,28 +112,23 @@ function handleSubmit() {
 }
 
 .drawings-form {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   max-width: 960px;
   margin-inline: auto;
 }
 
 .form-line {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
 }
 
 .form-line-bottom {
-  display: contents;
-}
-
-.form-phrase {
-  color: var(--color-white);
-  font-size: clamp(0.95rem, 4vw, 1.1rem);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+  gap: 18px;
 }
 
 .inline-input {
@@ -144,9 +139,9 @@ function handleSubmit() {
   border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--color-white);
   font-family: inherit;
-  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  font-size: 14.5px;
   font-weight: 400;
-  padding-bottom: 4px;
+  padding-bottom: 10px;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -165,18 +160,17 @@ function handleSubmit() {
 }
 
 .submit-btn {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-top: 4px;
+  align-self: flex-start;
+  margin-top: 2px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 15px;
+  gap: 8px;
+  padding: 10px 20px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(255, 255, 255, 0.04);
   color: var(--color-white);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -216,16 +210,13 @@ function handleSubmit() {
     line-height: 1.08;
   }
 
-  .form-phrase {
-    font-weight: 500;
-  }
-
   .drawings-form {
     display: block;
   }
 
   .form-line {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 16px 22px;
@@ -237,12 +228,8 @@ function handleSubmit() {
     margin-bottom: 0;
   }
 
-  .form-phrase,
   .inline-input {
     font-size: clamp(1.1rem, 2.5vw, 1.85rem);
-  }
-
-  .inline-input {
     width: auto;
     padding-bottom: 8px;
   }
@@ -300,7 +287,6 @@ function handleSubmit() {
     max-width: 1180px;
   }
 
-  .form-phrase,
   .inline-input {
     font-size: 35px;
   }
@@ -347,7 +333,6 @@ function handleSubmit() {
     margin-bottom: 36px;
   }
 
-  .form-phrase,
   .inline-input {
     font-size: 42px;
   }

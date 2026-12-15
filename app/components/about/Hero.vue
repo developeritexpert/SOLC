@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="about-hero" aria-labelledby="about-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/aboutus_page/about-hero-bg.webp" alt="Sons of Liberty Construction office building" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <img src="/aboutus_page/about-hero-bg.webp" alt="Sons of Liberty Construction logo on office building" class="hero-bg-img" width="2172" height="724" fetchpriority="high" decoding="sync">
       <div class="hero-overlay" />
     </div>
 
@@ -80,13 +80,16 @@ onBeforeUnmount(() => {
   position: relative;
   overflow: hidden;
   background-color: var(--color-navy-950);
-  padding-top: 164px;
-  padding-bottom: 56px;
+  padding-top: 256px;
+  padding-bottom: 48px;
 }
 
 .hero-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 272px;
   z-index: 0;
   background-color: var(--color-navy-950);
   overflow: hidden;
@@ -98,7 +101,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% center;
+  object-position: 86% center;
   display: block;
 }
 
@@ -106,13 +109,10 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg,
-      rgba(7, 29, 47, 0.8) 0%,
-      rgba(7, 29, 47, 0.45) 52%,
-      rgba(7, 29, 47, 0.14) 100%),
     linear-gradient(180deg,
-      rgba(7, 29, 47, 0.12) 0%,
-      rgba(7, 29, 47, 0.28) 58%,
+      rgba(7, 29, 47, 0.48) 0%,
+      rgba(7, 29, 47, 0.1) 42%,
+      rgba(7, 29, 47, 0.72) 82%,
       #071d2f 100%);
 }
 
@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
 
 .hero-copy {
   max-width: 680px;
-  margin-bottom: 76px;
+  margin-bottom: 36px;
 }
 
 .hero-eyebrow {
@@ -156,6 +156,38 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.92);
   font-size: clamp(0.95rem, 1.55vw, 1.15rem);
   line-height: 1.58;
+}
+
+@media (min-width: 768px) {
+  .about-hero {
+    padding-top: 164px;
+    padding-bottom: 56px;
+  }
+
+  .hero-bg {
+    inset: 0;
+    height: auto;
+  }
+
+  .hero-bg-img {
+    object-position: 74% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(90deg,
+        rgba(7, 29, 47, 0.8) 0%,
+        rgba(7, 29, 47, 0.45) 52%,
+        rgba(7, 29, 47, 0.14) 100%),
+      linear-gradient(180deg,
+        rgba(7, 29, 47, 0.12) 0%,
+        rgba(7, 29, 47, 0.28) 58%,
+        #071d2f 100%);
+  }
+
+  .hero-copy {
+    margin-bottom: 76px;
+  }
 }
 
 @media (min-width: 1024px) {

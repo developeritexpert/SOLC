@@ -186,10 +186,11 @@ const contractModels = [
 
 .banner-watermark {
   position: absolute;
-  left: -10px;
-  right: -10px;
-  bottom: -14px;
-  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  left: 16px;
+  right: 16px;
+  bottom: 10px;
+  text-align: center;
+  font-size: clamp(1.1rem, 5.4vw, 5.2rem);
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 0.9;
@@ -380,7 +381,7 @@ const contractModels = [
 
 @media(max-width:991px) {
   .banner-watermark {
-    bottom: 0;
+    bottom: 14px;
   }
 
   .accountability-banner-section {
