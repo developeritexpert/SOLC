@@ -9,7 +9,7 @@ useHead({
     {
       rel: 'preload',
       as: 'image',
-      href: '/TEC/TEC_BG.webp',
+      href: '/TEC/tec-hero-bg.webp',
       fetchpriority: 'high',
     },
   ],

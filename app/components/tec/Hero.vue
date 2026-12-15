@@ -1,7 +1,7 @@
 <template>
   <section class="tec-hero" aria-labelledby="tec-hero-heading">
     <div class="hero-bg" aria-hidden="true">
-      <img src="/TEC/TEC_BG_1.jpg" alt="Crescent Dunes central receiver tower and heliostat field at the Tonopah Energy Center, Nevada" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <img src="/TEC/TEC2.webp" alt="Crescent Dunes central receiver tower and heliostat field at the Tonopah Energy Center, Nevada" class="hero-bg-img" width="1080" height="550" fetchpriority="high" decoding="sync">
       <div class="hero-bg-overlay" />
     </div>
 
@@ -20,7 +20,7 @@
         </h1>
       </div>
 
-      <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
+      <p class="hero-statement">
         Sons of Liberty Energy, a wholly owned subsidiary of Sons of Liberty Construction,
         acquired a $1B, 110 MW utility-scale power plant — transforming Tonopah
         Energy Center (Crescent Dunes) into a powerhouse of American concentrated
@@ -49,7 +49,9 @@
 
 .hero-bg-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
   display: block;
 }
 
@@ -57,11 +59,10 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(7, 29, 47, 0.22), rgba(7, 29, 47, 0.22)),
     linear-gradient(180deg,
-      rgba(7, 29, 47, 0.08) 0%,
-      rgba(7, 29, 47, 0.25) 40%,
-      #071d2f 74%,
+      rgba(7, 29, 47, 0.34) 0%,
+      rgba(7, 29, 47, 0.42) 48%,
+      rgba(7, 29, 47, 0.88) 82%,
       #071d2f 100%);
 }
 
@@ -194,13 +195,18 @@
 }
 
 @media(max-width:575px) {
+  .tec-hero {
+    padding-top: 120px;
+    padding-bottom: 48px;
+  }
+
   .hero-title {
-    font-size: 50px;
+    font-size: 44px;
   }
 
   .hero-statement {
-    font-size: 18px;
-    margin-top: 300px;
+    font-size: 16.5px;
+    margin-top: 40px;
   }
 }
 </style>
