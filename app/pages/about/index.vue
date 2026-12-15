@@ -1,8 +1,12 @@
 <script setup lang="ts">
+definePageMeta({
+  hideExploreProjects: true,
+})
+
 useSeoMeta({
   title: 'About Us | Sons of Liberty Construction',
   description:
-    'SOLC is an equity-owned industrial general contractor with 150+ years of combined field leadership across power, data centers, refining, steel, and aerospace.',
+    'Meet the founders of Sons of Liberty Construction (SOLC)—Ross Rhett, Rowe Rhett, and Richard Rhett—and learn how three brothers built an industrial contractor grounded in ownership and accountability.',
 })
 </script>
 
@@ -10,10 +14,6 @@ useSeoMeta({
   <main>
     <AboutHero />
     <AboutMissionSection />
-    <AboutWhySolcSection />
-    <AboutPartnerBanner />
-    <AboutReindustrializationCards />
     <AboutOwnersTeamSection />
-    <SharedCommitmentsSection />
   </main>
 </template>

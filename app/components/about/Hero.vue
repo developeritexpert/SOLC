@@ -52,7 +52,7 @@ onBeforeUnmount(() => {
 <template>
   <section ref="heroSection" class="about-hero" aria-labelledby="about-hero-heading">
     <div ref="heroBg" class="hero-bg" aria-hidden="true">
-      <img src="/aboutus_page/about-hero-bg.avif" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
+      <img src="/aboutus_page/about-hero-bg.webp" alt="Sons of Liberty Construction office building" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-overlay" />
     </div>
 
@@ -68,8 +68,8 @@ onBeforeUnmount(() => {
       </div>
 
       <p class="hero-subcopy" data-aos="fade-up" data-aos-duration="800">
-        SOLC is a top-tier team that provides turn-key construction, maintenance,
-        and decommissioning services for industrial sectors.
+        Founded by three brothers on a refreshing &ldquo;old school&rdquo; standard of
+        ownership, craftsmanship, and on-site accountability.
       </p>
     </div>
   </section>
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: 68% center;
   display: block;
 }
 
@@ -106,10 +106,13 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, rgba(17, 50, 81, 0.15), rgba(17, 50, 81, 0.15)),
+    linear-gradient(90deg,
+      rgba(7, 29, 47, 0.8) 0%,
+      rgba(7, 29, 47, 0.45) 52%,
+      rgba(7, 29, 47, 0.14) 100%),
     linear-gradient(180deg,
-      rgba(7, 29, 47, 0) 34.51%,
-      #071d2f 70.45%,
+      rgba(7, 29, 47, 0.12) 0%,
+      rgba(7, 29, 47, 0.28) 58%,
       #071d2f 100%);
 }
 
@@ -159,6 +162,10 @@ onBeforeUnmount(() => {
   .about-hero {
     padding-top: 184px;
     padding-bottom: 64px;
+  }
+
+  .hero-bg-img {
+    object-position: center 42%;
   }
 
   .hero-copy {
