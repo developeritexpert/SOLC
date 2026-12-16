@@ -95,35 +95,63 @@ onBeforeUnmount(() => {
 
           <div class="mobile-divider" aria-hidden="true" />
 
-          <ul class="mobile-meta-list">
-            <li>
-              <a href="tel:+19019791563" class="mobile-meta-link">+1 901-979-1563</a>
-            </li>
-            <li>
-              <a href="mailto:info@solc.co" class="mobile-meta-link">info@solc.co</a>
-            </li>
-            <li>
-              <span class="mobile-meta-link">717 Texas Ave, Suite 1200, Houston, TX 77002</span>
-            </li>
-            <li>
-              <NuxtLink to="/privacy-policy" class="mobile-meta-link" @click="isMobileMenuOpen = false">
-                Privacy Policy
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/terms-of-service" class="mobile-meta-link" @click="isMobileMenuOpen = false">
-                Terms of Service
-              </NuxtLink>
-            </li>
-          </ul>
+          <div class="mobile-contact-block">
+            <p class="mobile-contact-heading">GET IN TOUCH</p>
+            <ul class="mobile-meta-list">
+              <li>
+                <a href="tel:+19019791563" class="mobile-meta-link">
+                  <svg class="mobile-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>+1 901-979-1563</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@solc.co" class="mobile-meta-link">
+                  <svg class="mobile-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  <span>info@solc.co</span>
+                </a>
+              </li>
+              <li>
+                <span class="mobile-meta-link">
+                  <svg class="mobile-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>717 Texas Ave, Suite 1200, Houston, TX 77002</span>
+                </span>
+              </li>
+            </ul>
+          </div>
 
           <div class="mobile-drawer-footer">
             <NuxtLink to="/contact-us" class="mobile-touch-cta" @click="isMobileMenuOpen = false">
               <span class="mobile-touch-label">Get in touch</span>
               <span class="mobile-touch-circle" aria-hidden="true">
-                <img src="/common/send-arrow.svg" alt="" class="mobile-touch-arrow" width="15" height="14">
+                <svg class="mobile-touch-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
               </span>
             </NuxtLink>
+
+            <div class="mobile-legal-row">
+              <NuxtLink to="/privacy-policy" class="mobile-legal-link" @click="isMobileMenuOpen = false">
+                Privacy Policy
+              </NuxtLink>
+              <span class="mobile-legal-dot" aria-hidden="true">&bull;</span>
+              <NuxtLink to="/terms-of-service" class="mobile-legal-link" @click="isMobileMenuOpen = false">
+                Terms of Service
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </nav>
@@ -289,7 +317,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 38px;
+  margin-bottom: 34px;
 }
 
 .mobile-close-btn {
@@ -330,51 +358,79 @@ onBeforeUnmount(() => {
 .mobile-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .mobile-nav-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.2;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   transition: color 0.2s ease;
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.is-active {
   color: var(--color-white);
+  font-weight: 600;
 }
 
 .mobile-active-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 9999px;
-  background-color: var(--color-red-600);
+  background-color: #e11d2e;
+  flex-shrink: 0;
 }
 
 .mobile-divider {
   width: 100%;
   height: 1px;
   background-color: rgba(255, 255, 255, 0.12);
-  margin-block: 28px;
+  margin-block: 28px 24px;
+}
+
+.mobile-contact-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-contact-heading {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
 .mobile-meta-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .mobile-meta-link {
-  color: rgba(255, 255, 255, 0.56);
-  font-size: 14.5px;
-  line-height: 1.4;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.45;
   transition: color 0.2s ease;
+}
+
+.mobile-meta-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: #e11d2e;
+  flex-shrink: 0;
 }
 
 .mobile-meta-link:hover {
@@ -383,45 +439,77 @@ onBeforeUnmount(() => {
 
 .mobile-drawer-footer {
   margin-top: auto;
-  padding-top: 36px;
+  padding-top: 32px;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 .mobile-touch-cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 8px 8px 22px;
+  border-radius: 9999px;
+  background-color: #df2027;
   color: var(--color-white);
+  box-shadow: 0 10px 28px rgba(223, 32, 39, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-touch-cta:hover {
+  background-color: var(--color-red-700);
 }
 
 .mobile-touch-label {
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .mobile-touch-circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 36px;
+  height: 36px;
   border-radius: 9999px;
-  background-color: var(--color-red-600);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  transition: transform 0.2s ease;
 }
 
 .mobile-touch-cta:hover .mobile-touch-circle {
-  background-color: var(--color-red-700);
-  transform: translate(2px, -2px);
+  transform: translateX(2px);
 }
 
 .mobile-touch-arrow {
-  width: 15px;
-  height: 14px;
-  object-fit: contain;
+  width: 16px;
+  height: 16px;
+}
+
+.mobile-legal-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mobile-legal-link {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.mobile-legal-link:hover {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mobile-legal-dot {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 12px;
 }
 
 .mobile-drawer-enter-active,
@@ -430,7 +518,7 @@ onBeforeUnmount(() => {
 }
 
 .mobile-drawer-enter-active .mobile-nav-list,
-.mobile-drawer-enter-active .mobile-meta-list,
+.mobile-drawer-enter-active .mobile-contact-block,
 .mobile-drawer-enter-active .mobile-drawer-footer {
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
 }
@@ -441,7 +529,7 @@ onBeforeUnmount(() => {
 }
 
 .mobile-drawer-enter-from .mobile-nav-list,
-.mobile-drawer-enter-from .mobile-meta-list,
+.mobile-drawer-enter-from .mobile-contact-block,
 .mobile-drawer-enter-from .mobile-drawer-footer {
   opacity: 0;
   transform: translateY(10px);
@@ -577,6 +665,10 @@ onBeforeUnmount(() => {
 
   .site-header {
     padding-block: 10px;
+  }
+
+  .mobile-nav {
+    padding-block: 10px 28px;
   }
 
   .mobile-nav-link {
