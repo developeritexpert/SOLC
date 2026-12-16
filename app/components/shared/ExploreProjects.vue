@@ -29,6 +29,27 @@ const slides: ProjectSlide[] = [
     image: '/common/project-texas-plant.webp',
     alt: 'Aerial view of industrial plant site and pipe racks',
   },
+  {
+    id: 'arizona',
+    title: 'Arizona',
+    meta: ['#ROC 369435', 'General Building Construction'],
+    image: '/common/construction-plant-towers.avif',
+    alt: 'Industrial construction facility and structural steel process towers',
+  },
+  {
+    id: 'louisiana',
+    title: 'Louisiana',
+    meta: ['#CL.03362', 'Commercial License'],
+    image: '/common/decommissioning-complex.avif',
+    alt: 'Large industrial petrochemical complex and piping systems',
+  },
+  {
+    id: 'mississippi',
+    title: 'Mississippi',
+    meta: ['#27528-MC', 'General Building Construction'],
+    image: '/common/industrial-piping-hero.webp',
+    alt: 'Industrial process piping and stack towers against blue sky',
+  },
 ]
 
 const activeIndex = ref(1)
@@ -57,7 +78,8 @@ const dragProgress = computed(() => {
 })
 
 const trackStyle = computed(() => {
-  const baseX = (1 - activeIndex.value) * stepPx.value
+  const centerOffsetIndex = (slides.length - 1) / 2
+  const baseX = (centerOffsetIndex - activeIndex.value) * stepPx.value
   const totalX = baseX + dragOffset.value
   return {
     transform: `translate3d(${totalX.toFixed(2)}px, 0, 0)`,
@@ -224,7 +246,7 @@ onBeforeUnmount(() => {
 
       <div class="exp-inner" data-aos="fade-up" data-aos-duration="800">
         <h2 id="explore-projects-heading" class="section-heading">
-          Explore SOLC Projects
+          SOLC Licenses
         </h2>
       </div>
 
@@ -259,6 +281,20 @@ onBeforeUnmount(() => {
         </p>
       </div>
     </Transition>
+
+    <div class="slide-dots" role="tablist" aria-label="SOLC state licenses">
+      <button
+        v-for="(slide, idx) in slides"
+        :key="slide.id"
+        type="button"
+        class="slide-dot"
+        :class="{ 'is-active': idx === activeIndex }"
+        :aria-label="`Show ${slide.title} license`"
+        :aria-selected="idx === activeIndex"
+        role="tab"
+        @click="goToSlide(idx)"
+      />
+    </div>
   </section>
 </template>
 
@@ -370,6 +406,30 @@ onBeforeUnmount(() => {
 
 .meta-dot {
   color: var(--color-red-600);
+}
+
+.slide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.slide-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.slide-dot.is-active {
+  width: 24px;
+  background-color: var(--color-red-600);
 }
 
 @media (min-width: 768px) {

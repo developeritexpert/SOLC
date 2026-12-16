@@ -75,8 +75,8 @@ const serviceLinks = [
               <img src="/common/footer-location.svg" alt="" aria-hidden="true" class="footer-icon" width="14"
                 height="18">
               <span class="footer-address">
-                1337 W 43rd St., Unit #1182<br>
-                Houston, TX 77018
+                717 Texas Ave, Suite 1200<br>
+                Houston, TX 77002
               </span>
             </li>
           </ul>

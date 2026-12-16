@@ -6,8 +6,8 @@
       <div class="info-row">
         <span class="info-label">Address</span>
         <div class="info-value">
-          1337 W 43rd St., Unit #1182<br>
-          Houston, TX 77018
+          717 Texas Ave, Suite 1200<br>
+          Houston, TX 77002
         </div>
       </div>
 

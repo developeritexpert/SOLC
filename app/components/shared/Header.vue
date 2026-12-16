@@ -103,7 +103,7 @@ onBeforeUnmount(() => {
               <a href="mailto:info@solc.co" class="mobile-meta-link">info@solc.co</a>
             </li>
             <li>
-              <span class="mobile-meta-link">1337 W 43rd St., Unit #1182, Houston, TX</span>
+              <span class="mobile-meta-link">717 Texas Ave, Suite 1200, Houston, TX 77002</span>
             </li>
             <li>
               <NuxtLink to="/privacy-policy" class="mobile-meta-link" @click="isMobileMenuOpen = false">

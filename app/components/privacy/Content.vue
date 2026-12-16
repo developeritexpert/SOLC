@@ -162,8 +162,8 @@
           <h2 class="policy-heading">10. Contact Us</h2>
 
           <p class="policy-paragraph policy-contact">
-            <strong>Sons of Liberty Construction Inc.</strong> 1337 W 43rd St., Unit #1182,
-            Houston, TX 77018<br>
+            <strong>Sons of Liberty Construction Inc.</strong> 717 Texas Ave, Suite 1200,
+            Houston, TX 77002<br>
             Email:
             <a href="mailto:info@solc.co" class="policy-email">info@solc.co</a>
             <span class="contact-sep" aria-hidden="true">|</span>

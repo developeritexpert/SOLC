@@ -70,8 +70,8 @@ const pillars = [
               <img src="/home_page/connect-location.svg" alt="" aria-hidden="true" class="connect-icon" width="16"
                 height="24">
               <span class="connect-text">
-                1337 W 43rd St., Unit #1182,<br>
-                Houston, TX 77018
+                717 Texas Ave, Suite 1200,<br>
+                Houston, TX 77002
               </span>
             </li>
             <li class="connect-item">
