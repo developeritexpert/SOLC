@@ -92,7 +92,15 @@ onBeforeUnmount(() => {
   <section ref="sectionRef" class="cycle-section" aria-labelledby="reindustrialization-heading">
     <div class="container-fluid">
       <div class="cycle-card">
-        <img src="/home_page/utv-steel-bg.webp" alt="" aria-hidden="true" class="cycle-bg-img" loading="lazy" decoding="async">
+        <img
+          src="/home_page/utv-steel-bg.webp"
+          alt=""
+          aria-hidden="true"
+          class="cycle-bg-img"
+          width="1200"
+          height="695"
+          decoding="async"
+        >
         <div class="cycle-overlay" aria-hidden="true" />
 
         <div class="cycle-grid">
@@ -142,28 +150,26 @@ onBeforeUnmount(() => {
   padding: 40px 20px 0;
 }
 
-/* Flipped horizontally so the plant towers sit behind left copy and sky sits behind right cards */
+/* Mobile vertical crop + stronger dark scrim so copy stays crisp at narrow widths */
 .cycle-bg-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 72% top;
+  opacity: 0.72;
 }
 
 .cycle-overlay {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg,
-      rgba(2, 28, 58, 0.82) 0%,
-      rgba(3, 45, 92, 0.36) 50%,
-      rgba(2, 32, 68, 0.22) 100%),
-    linear-gradient(180deg,
-      rgba(2, 24, 52, 0.14) 0%,
-      rgba(2, 24, 52, 0.06) 60%,
-      rgba(2, 22, 48, 0.88) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(2, 28, 58, 0.88) 0%,
+    rgba(2, 28, 58, 0.74) 45%,
+    rgba(2, 22, 48, 0.92) 100%
+  );
 }
 
 .cycle-grid {
@@ -255,6 +261,23 @@ onBeforeUnmount(() => {
     border-radius: 26px;
     height: 560px;
     padding: 72px 56px 0 68px;
+  }
+
+  .cycle-bg-img {
+    object-position: center;
+    opacity: 1;
+  }
+
+  .cycle-overlay {
+    background:
+      linear-gradient(90deg,
+        rgba(2, 28, 58, 0.82) 0%,
+        rgba(3, 45, 92, 0.36) 50%,
+        rgba(2, 32, 68, 0.22) 100%),
+      linear-gradient(180deg,
+        rgba(2, 24, 52, 0.14) 0%,
+        rgba(2, 24, 52, 0.06) 60%,
+        rgba(2, 22, 48, 0.88) 100%);
   }
 
   .cycle-grid {
@@ -425,39 +448,16 @@ onBeforeUnmount(() => {
   }
 }
 
-@media(max-width:575px) {
+@media (max-width: 575px) {
   .cycle-section {
     padding-top: 0;
     padding-bottom: 0;
   }
 
-  .cycle-title {
-    font-size: 50px;
+  .cycle-card {
+    padding: 36px 18px 12px;
   }
 
-  .cycle-description {
-    font-size: 18px;
-  }
-
-  .sectors-list {
-    transform: unset !important;
-  }
-
-  .sector-title {
-    font-size: 30px;
-  }
-
-  .sector-description {
-    font-size: 18px;
-  }
-
-  .sectors-viewport {
-    height: unset;
-    max-height: unset;
-  }
-}
-
-@media(max-width:575px) {
   .cycle-title {
     font-size: 30px;
   }
@@ -466,12 +466,27 @@ onBeforeUnmount(() => {
     font-size: 15px;
   }
 
+  .sectors-list {
+    transform: unset !important;
+  }
+
+  .sector-item {
+    padding: 20px 18px;
+  }
+
   .sector-title {
     font-size: 22px;
   }
 
   .sector-description {
     font-size: 16px;
+  }
+
+  .sectors-viewport {
+    height: unset;
+    max-height: unset;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 </style>
