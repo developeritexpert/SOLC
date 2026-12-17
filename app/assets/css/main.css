@@ -106,7 +106,10 @@ button {
   scroll-behavior: auto !important;
 }
 
-/* Hide scrollbar
+/* Hide and Show scrollbar*/
+/*To Make scrollbar visible, uncomment the below code*/
+
+/* --------------------------------
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -116,9 +119,9 @@ html::-webkit-scrollbar {
   width: 0;
   background: transparent;
 }
-*/
+   -----------------------------------  */
 
-/* Responsive container widths and horizontal gutters */
+/* Responsive container widths */
 @media (min-width: 1024px) {
   .container {
     padding-inline: 48px;
