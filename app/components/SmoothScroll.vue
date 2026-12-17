@@ -40,10 +40,8 @@ onMounted(() => {
         },
     })
 
-    // Store Lenis instance globally
     window.__lenis = lenis
 
-    // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update)
 
     onRefresh = () => {
@@ -52,14 +50,12 @@ onMounted(() => {
 
     ScrollTrigger.addEventListener('refresh', onRefresh)
 
-    // GSAP ticker drives Lenis
     updateTicker = (time: number) => {
         lenis?.raf(time * 1000)
     }
 
     gsap.ticker.add(updateTicker)
 
-    // Initial start/stop state
     if (props.start) {
         lenis.start()
     } else {
@@ -69,7 +65,6 @@ onMounted(() => {
     ScrollTrigger.refresh()
 })
 
-// Watch start prop changes
 watch(
     () => props.start,
     (shouldStart) => {

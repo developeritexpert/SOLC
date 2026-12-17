@@ -46,7 +46,6 @@ function updateScroll() {
   const desktop = window.innerWidth >= 1024
   const bottomPad = desktop ? 40 : 16
 
-  // Wait until the entire section card is visible in the viewport before starting scroll travel
   const startTop = Math.max(desktop ? 40 : 20, vh - rect.height - bottomPad)
   const span = desktop ? Math.max(220, vh * 0.28) : 220
   const raw = (startTop - rect.top) / span
@@ -150,7 +149,6 @@ onBeforeUnmount(() => {
   padding: 40px 20px 0;
 }
 
-/* Mobile vertical crop + stronger dark scrim so copy stays crisp at narrow widths */
 .cycle-bg-img {
   position: absolute;
   inset: 0;

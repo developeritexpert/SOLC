@@ -1,10 +1,8 @@
 <template>
   <section id="owners" class="owners-section overflow-hidden" aria-labelledby="owners-heading">
-    <!-- Decorative curved swirl graphic -->
     <img src="/common/owners-swirl-watermark.webp" alt="" aria-hidden="true" class="owners-watermark">
 
     <div class="container owners-inner">
-      <!-- Top Row: Heading left, Circular SOLC Badge right -->
       <div class="owners-header-row" data-aos="fade-up" data-aos-duration="800">
         <h2 id="owners-heading" class="owners-title">
           Owners Run Your<br>
@@ -17,7 +15,6 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Copy + CTA left, Portrait right -->
       <div class="owners-grid" data-aos="fade-up" data-aos-duration="800">
         <div class="owners-copy">
           <div class="owners-divider" aria-hidden="true" />

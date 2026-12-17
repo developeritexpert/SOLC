@@ -20,7 +20,6 @@ const serviceLinks = [
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <!-- Brand Column -->
         <div class="footer-brand">
           <NuxtLink to="/" aria-label="Sons of Liberty Construction Home" class="footer-logo-link">
             <img src="/common/solc-logo.png" alt="Sons of Liberty Construction" class="footer-logo-img" width="74"
@@ -35,7 +34,6 @@ const serviceLinks = [
           </p>
         </div>
 
-        <!-- Quick Links -->
         <div class="footer-col">
           <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-list">
@@ -47,7 +45,6 @@ const serviceLinks = [
           </ul>
         </div>
 
-        <!-- Our Services -->
         <div class="footer-col">
           <h3 class="footer-heading">Our Services</h3>
           <ul class="footer-list">
@@ -59,7 +56,6 @@ const serviceLinks = [
           </ul>
         </div>
 
-        <!-- Contact Us -->
         <div class="footer-col">
           <h3 class="footer-heading">Contact Us</h3>
           <ul class="footer-contact-list">

@@ -180,7 +180,6 @@ function measureTrack() {
 }
 
 function updateScroll() {
-  // Mobile: use horizontal slider position instead of page scroll.
   if (isMobile()) {
     if (!sliderRef.value) return
 
@@ -205,7 +204,6 @@ function updateScroll() {
 }
 
 function scrollToStep(index: number) {
-  // Mobile: navigate horizontally to the selected card.
   if (isMobile()) {
     if (!sliderRef.value) return
 
@@ -219,7 +217,6 @@ function scrollToStep(index: number) {
     return
   }
 
-  // Desktop/tablet: retain the original vertical scroll behavior.
   if (!trackRef.value || !stickyRef.value) return
 
   const trackTop =
@@ -241,7 +238,6 @@ function scrollToStep(index: number) {
   })
 }
 
-// Mobile: Previous / Next navigation.
 function moveSlide(direction: 'prev' | 'next') {
   const nextIndex = Math.max(
     0,
@@ -340,7 +336,6 @@ onBeforeUnmount(() => {
 
           <div class="capability-wrapper">
 
-            <!-- Left Photo Card -->
             <div class="capability-media-card">
               <img src="/common/construction-plant-towers.avif" alt="Industrial process towers and piping"
                 class="capability-bg-img">
@@ -360,7 +355,6 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- Right Cards / Mobile Slider -->
             <div ref="sliderRef" class="capability-stack" @scroll.passive="onSliderScroll">
               <article v-for="(item, index) in capabilities" :key="item.number" class="capability-detail-card"
                 :style="getCardStyle(index)">
@@ -392,7 +386,6 @@ onBeforeUnmount(() => {
 
           </div>
 
-          <!-- Mobile Navigation: Outside capability-wrapper -->
           <div class="mobile-slide-controls">
             <button type="button" class="slide-arrow" :disabled="activeSlide === 0" aria-label="Previous capability"
               @click="moveSlide('prev')">
@@ -611,12 +604,10 @@ onBeforeUnmount(() => {
   object-fit: contain;
 }
 
-/* Navigation hidden outside mobile */
 .mobile-slide-controls {
   display: none;
 }
 
-/* TABLET + DESKTOP: ORIGINAL SCROLL ANIMATION */
 @media (min-width: 768px) {
   .capability-scroll-track {
     --cap-card-h: 530px;
@@ -833,7 +824,6 @@ onBeforeUnmount(() => {
   }
 }
 
-/* MOBILE: HORIZONTAL SLIDER, NO STICKY PINNING */
 @media (max-width: 575px) {
   .capability-section {
     padding-block: 32px 48px;
@@ -943,7 +933,6 @@ onBeforeUnmount(() => {
     margin-top: 3px;
   }
 
-  /* Navigation outside capability-wrapper */
   .mobile-slide-controls {
     display: flex;
     justify-content: flex-end;

@@ -3,7 +3,6 @@
     <span class="watermark-text" aria-hidden="true">SONS</span>
 
     <div class="container commitments-grid">
-      <!-- Left Column: Safety Copy on top + Vertical Piping Image below -->
       <div class="commitment-col" data-aos="fade-right" data-aos-duration="800">
         <div class="commitment-copy">
           <h2 class="commitment-title">
@@ -21,7 +20,6 @@
           class="commitment-img">
       </div>
 
-      <!-- Right Column: Workers Image on top + Excellence Copy below -->
       <div class="commitment-col commitment-col-right" data-aos="fade-left" data-aos-duration="800">
         <img src="/common/solc-safety-team.webp" alt="SOLC safety personnel in high-visibility safety vests reviewing plans in fabrication shop"
           class="commitment-img" loading="lazy" decoding="async">
@@ -46,7 +44,6 @@
 .commitments-section {
   position: relative;
   overflow: hidden;
-  /* background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%); */
   padding-block: 48px 32px;
   background: linear-gradient(180deg, rgba(255, 0, 0, 0.02) 0%, rgba(255, 255, 255, 0.02) 100%);
 

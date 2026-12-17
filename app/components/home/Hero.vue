@@ -26,14 +26,12 @@ const pillars = [
 
 <template>
   <section class="hero-section" aria-labelledby="home-hero-heading">
-    <!-- Hero Background Layer -->
     <div class="hero-bg" aria-hidden="true">
       <img src="/common/industrial-piping-hero.webp" alt="" class="hero-bg-img" fetchpriority="high" decoding="sync">
       <div class="hero-bg-overlay" />
     </div>
 
     <div class="container hero-container">
-      <!-- Top Two-Column Hero Content -->
       <div class="hero-main">
         <div class="hero-copy">
           <div class="hero-badge">
@@ -58,7 +56,6 @@ const pillars = [
           </div>
         </div>
 
-        <!-- Right Floating "Connect with us" Glass Card -->
         <aside class="connect-card" aria-label="Connect with us">
           <h2 class="connect-title">
             Connect<br>
@@ -85,7 +82,6 @@ const pillars = [
         </aside>
       </div>
 
-      <!-- Centered Critical Path Statement -->
       <p class="hero-statement" data-aos="fade-up" data-aos-duration="800">
         We self-perform structural steel, process piping, civil, fabrication and
         electrical, with power and control cable from pull through termination,
@@ -100,7 +96,6 @@ const pillars = [
     </div>
 
     <div class="container-fluid">
-      <!-- Bottom 3-Pillar White Card -->
       <div class="pillars-card relative" style="background-color: #fff;">
         <div v-for="pillar in pillars" :key="pillar.id" class="pillar-item" data-aos="zoom-in" data-aos-duration="800">
           <div class="pillar-icon-wrap" aria-hidden="true">
@@ -164,7 +159,6 @@ const pillars = [
 
 .hero-main {
   display: flex;
-  /* flex-direction: column; */
   gap: 36px;
 }
 
@@ -215,7 +209,6 @@ const pillars = [
   overflow: hidden;
 }
 
-/* Primary Button */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -247,7 +240,6 @@ const pillars = [
 }
 
 
-/* Secondary Button */
 .btn-secondary {
   display: inline-flex;
   align-items: center;

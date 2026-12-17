@@ -1,7 +1,5 @@
 <template>
   <section id="power-cta" class="drawings-section" aria-labelledby="power-cta-heading">
-<!--   <img src="/common/drawings-card-pattern.png" alt="" aria-hidden="true" class="drawings-pattern" loading="lazy" decoding="async">
--->
     <div class="container drawings-inner" data-aos="fade-up" data-aos-duration="800">
       <div class="drawings-header">
         <h2 id="power-cta-heading" class="drawings-title">

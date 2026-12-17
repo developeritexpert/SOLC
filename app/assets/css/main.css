@@ -106,7 +106,7 @@ button {
   scroll-behavior: auto !important;
 }
 
-/* Hide scrollbar */
+/* Hide scrollbar
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -116,7 +116,9 @@ html::-webkit-scrollbar {
   width: 0;
   background: transparent;
 }
+*/
 
+/* Responsive container widths and horizontal gutters */
 @media (min-width: 1024px) {
   .container {
     padding-inline: 48px;
@@ -149,6 +151,7 @@ html::-webkit-scrollbar {
   }
 }
 
+/* Hide desktop line breaks on tablet/mobile */
 @media(max-width:1023px) {
   br {
     display: none;
