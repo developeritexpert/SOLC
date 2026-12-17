@@ -1,10 +1,48 @@
 <script setup lang="ts">
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+const angleBracketRegex = /[<>]/
+
 const email = ref('')
 const project = ref('')
 const submitted = ref(false)
+const errors = reactive({
+  email: '',
+  project: '',
+})
+
+function validateEmail() {
+  const val = email.value.trim()
+  if (!val) {
+    errors.email = 'Please enter your email address.'
+  }
+  else if (!emailRegex.test(val)) {
+    errors.email = 'Please enter a valid email address.'
+  }
+  else {
+    errors.email = ''
+  }
+  return !errors.email
+}
+
+function validateProject() {
+  const val = project.value.trim()
+  if (!val) {
+    errors.project = 'Please tell us about your project.'
+  }
+  else if (angleBracketRegex.test(val)) {
+    errors.project = 'Angle brackets (< or >) are not allowed.'
+  }
+  else {
+    errors.project = ''
+  }
+  return !errors.project
+}
 
 function handleSubmit() {
-  if (!email.value.trim() || !project.value.trim()) return
+  submitted.value = false
+  const validEmail = validateEmail()
+  const validProject = validateProject()
+  if (!validEmail || !validProject) return
   submitted.value = true
 }
 </script>
@@ -29,23 +67,50 @@ function handleSubmit() {
         </p>
       </div>
 
-      <form class="drawings-form" @submit.prevent="handleSubmit">
+      <form class="drawings-form" novalidate @submit.prevent="handleSubmit">
         <div class="form-line">
-          <input id="drawings-email" v-model="email" type="email" required aria-label="Email address"
-            placeholder="Your email address" class="inline-input email-input">
+          <input
+            id="drawings-email"
+            v-model="email"
+            type="email"
+            inputmode="email"
+            required
+            maxlength="120"
+            aria-label="Email address"
+            :aria-invalid="Boolean(errors.email)"
+            placeholder="Your email address"
+            class="inline-input email-input"
+            :class="{ 'has-error': errors.email }"
+            @input="submitted = false; if (errors.email) validateEmail()"
+            @blur="validateEmail"
+          >
         </div>
 
         <div class="form-line form-line-bottom">
-          <input id="drawings-project" v-model="project" type="text" required
+          <input
+            id="drawings-project"
+            v-model="project"
+            type="text"
+            required
+            maxlength="500"
             aria-label="Project scope, location and schedule"
+            :aria-invalid="Boolean(errors.project)"
             placeholder="Tell us about your project: scope, location and schedule."
-            class="inline-input project-input">
+            class="inline-input project-input"
+            :class="{ 'has-error': errors.project }"
+            @input="submitted = false; if (errors.project) validateProject()"
+            @blur="validateProject"
+          >
 
           <button type="submit" class="submit-btn">
             <span>Submit</span>
             <img src="/common/send-arrow.svg" alt="" aria-hidden="true" class="submit-icon" width="16" height="14">
           </button>
         </div>
+
+        <p v-if="errors.email || errors.project" class="form-error" role="alert">
+          {{ errors.email || errors.project }}
+        </p>
 
         <p v-if="submitted" class="form-status" role="status">
           Thank you. Our estimating team will reach out shortly.
@@ -153,6 +218,10 @@ function handleSubmit() {
   border-bottom-color: rgba(255, 255, 255, 0.72);
 }
 
+.inline-input.has-error {
+  border-bottom-color: #f87171;
+}
+
 .email-input,
 .project-input {
   width: 100%;
@@ -183,6 +252,13 @@ function handleSubmit() {
   width: 10px;
   height: 10px;
   object-fit: contain;
+}
+
+.form-error {
+  margin-top: 10px;
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .form-status {
@@ -254,7 +330,14 @@ function handleSubmit() {
     height: 14px;
   }
 
-  .form-status {
+  .form-error {
+  margin-top: 10px;
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.form-status {
     margin-top: 18px;
   }
 }

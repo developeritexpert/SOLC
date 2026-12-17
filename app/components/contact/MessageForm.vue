@@ -6,6 +6,11 @@ const initialSubject =
     ? `${route.query.subject.trim()} — `
     : ''
 
+const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ\s'.,-]+$/
+const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+const phoneAllowedRegex = /^[0-9()+\-\s]+$/
+const angleBracketRegex = /[<>]/
+
 const form = reactive({
   firstName: '',
   lastName: '',
@@ -15,12 +20,100 @@ const form = reactive({
   message: initialSubject,
 })
 
+const errors = reactive({
+  firstName: '',
+  lastName: '',
+  phone: '',
+  email: '',
+  companyName: '',
+  message: '',
+})
+
 const submitted = ref(false)
 
+function validateField(field: keyof typeof errors): boolean {
+  const value = form[field].trim()
+
+  if (field === 'firstName' || field === 'lastName') {
+    const label = field === 'firstName' ? 'First name' : 'Last name'
+    if (!value) {
+      errors[field] = `${label} is required.`
+    }
+    else if (!nameRegex.test(value)) {
+      errors[field] = 'Only letters, spaces, hyphens, and apostrophes are allowed.'
+    }
+    else {
+      errors[field] = ''
+    }
+    return !errors[field]
+  }
+
+  if (field === 'companyName' || field === 'message') {
+    errors[field] = value && angleBracketRegex.test(value)
+      ? 'Angle brackets (< or >) are not allowed.'
+      : ''
+    return !errors[field]
+  }
+
+  if (field === 'phone') {
+    const digits = value.replace(/\D/g, '')
+    if (!value) {
+      errors.phone = 'Phone number is required.'
+    }
+    else if (!phoneAllowedRegex.test(value)) {
+      errors.phone = 'Only numbers, spaces, brackets (), - and + are allowed.'
+    }
+    else if (digits.length < 7 || digits.length > 15) {
+      errors.phone = 'Enter a valid phone number.'
+    }
+    else {
+      errors.phone = ''
+    }
+    return !errors.phone
+  }
+
+  if (!value) {
+    errors.email = 'Email address is required.'
+  }
+  else if (!emailRegex.test(value)) {
+    errors.email = 'Enter a valid email address.'
+  }
+  else {
+    errors.email = ''
+  }
+  return !errors.email
+}
+
+function onPhoneInput(event: Event) {
+  const input = event.target as HTMLInputElement
+  const cleaned = input.value.replace(/[^0-9()+\-\s]/g, '')
+  form.phone = cleaned
+  if (input.value !== cleaned) {
+    input.value = cleaned
+  }
+  submitted.value = false
+  if (errors.phone) {
+    validateField('phone')
+  }
+}
+
+function onFieldInput(field: Exclude<keyof typeof errors, 'phone'>) {
+  submitted.value = false
+  if (errors[field]) {
+    validateField(field)
+  }
+}
+
 function handleSubmit() {
-  if (!form.firstName.trim() || !form.lastName.trim() || !form.phone.trim() || !form.email.trim()) {
+  submitted.value = false
+  const results = (Object.keys(errors) as Array<keyof typeof errors>).map((field) =>
+    validateField(field),
+  )
+
+  if (results.some((valid) => !valid)) {
     return
   }
+
   submitted.value = true
 }
 </script>
@@ -43,30 +136,133 @@ function handleSubmit() {
               so we can better assist you.
             </p>
 
-
           </div>
         </div>
         <div class="bottom-form-wrap" data-aos="fade-up" data-aos-duration="800">
-          <form class="contact-form" @submit.prevent="handleSubmit">
+          <form class="contact-form" novalidate @submit.prevent="handleSubmit">
             <div class="field-row">
-              <input v-model="form.firstName" type="text" required aria-label="First Name" placeholder="First Name*"
-                class="field-input">
-              <input v-model="form.lastName" type="text" required aria-label="Last Name" placeholder="Last Name*"
-                class="field-input">
+              <div class="field-group">
+                <input
+                  v-model="form.firstName"
+                  type="text"
+                  required
+                  maxlength="80"
+                  aria-label="First Name"
+                  :aria-invalid="Boolean(errors.firstName)"
+                  :aria-describedby="errors.firstName ? 'error-first-name' : undefined"
+                  placeholder="First Name*"
+                  class="field-input"
+                  :class="{ 'has-error': errors.firstName }"
+                  @input="onFieldInput('firstName')"
+                  @blur="validateField('firstName')"
+                >
+                <p v-if="errors.firstName" id="error-first-name" class="field-error" role="alert">
+                  {{ errors.firstName }}
+                </p>
+              </div>
+
+              <div class="field-group">
+                <input
+                  v-model="form.lastName"
+                  type="text"
+                  required
+                  maxlength="80"
+                  aria-label="Last Name"
+                  :aria-invalid="Boolean(errors.lastName)"
+                  :aria-describedby="errors.lastName ? 'error-last-name' : undefined"
+                  placeholder="Last Name*"
+                  class="field-input"
+                  :class="{ 'has-error': errors.lastName }"
+                  @input="onFieldInput('lastName')"
+                  @blur="validateField('lastName')"
+                >
+                <p v-if="errors.lastName" id="error-last-name" class="field-error" role="alert">
+                  {{ errors.lastName }}
+                </p>
+              </div>
             </div>
 
             <div class="field-row">
-              <input v-model="form.phone" type="tel" required aria-label="Phone" placeholder="Phone*"
-                class="field-input">
-              <input v-model="form.email" type="email" required aria-label="Email" placeholder="Email*"
-                class="field-input">
+              <div class="field-group">
+                <input
+                  :value="form.phone"
+                  type="tel"
+                  inputmode="tel"
+                  required
+                  maxlength="20"
+                  aria-label="Phone"
+                  :aria-invalid="Boolean(errors.phone)"
+                  :aria-describedby="errors.phone ? 'error-phone' : undefined"
+                  placeholder="Phone*"
+                  class="field-input"
+                  :class="{ 'has-error': errors.phone }"
+                  @input="onPhoneInput"
+                  @blur="validateField('phone')"
+                >
+                <p v-if="errors.phone" id="error-phone" class="field-error" role="alert">
+                  {{ errors.phone }}
+                </p>
+              </div>
+
+              <div class="field-group">
+                <input
+                  v-model="form.email"
+                  type="email"
+                  inputmode="email"
+                  required
+                  maxlength="120"
+                  aria-label="Email"
+                  :aria-invalid="Boolean(errors.email)"
+                  :aria-describedby="errors.email ? 'error-email' : undefined"
+                  placeholder="Email*"
+                  class="field-input"
+                  :class="{ 'has-error': errors.email }"
+                  @input="onFieldInput('email')"
+                  @blur="validateField('email')"
+                >
+                <p v-if="errors.email" id="error-email" class="field-error" role="alert">
+                  {{ errors.email }}
+                </p>
+              </div>
             </div>
 
-            <input v-model="form.companyName" type="text" aria-label="Company Name" placeholder="Company Name"
-              class="field-input">
+            <div class="field-group">
+              <input
+                v-model="form.companyName"
+                type="text"
+                maxlength="120"
+                aria-label="Company Name"
+                :aria-invalid="Boolean(errors.companyName)"
+                :aria-describedby="errors.companyName ? 'error-company-name' : undefined"
+                placeholder="Company Name"
+                class="field-input"
+                :class="{ 'has-error': errors.companyName }"
+                @input="onFieldInput('companyName')"
+                @blur="validateField('companyName')"
+              >
+              <p v-if="errors.companyName" id="error-company-name" class="field-error" role="alert">
+                {{ errors.companyName }}
+              </p>
+            </div>
 
-            <textarea v-model="form.message" rows="6" aria-label="Message" placeholder="Message"
-              class="field-input field-textarea" />
+            <div class="field-group">
+              <textarea
+                v-model="form.message"
+                rows="6"
+                maxlength="2000"
+                aria-label="Message"
+                :aria-invalid="Boolean(errors.message)"
+                :aria-describedby="errors.message ? 'error-message' : undefined"
+                placeholder="Message"
+                class="field-input field-textarea"
+                :class="{ 'has-error': errors.message }"
+                @input="onFieldInput('message')"
+                @blur="validateField('message')"
+              />
+              <p v-if="errors.message" id="error-message" class="field-error" role="alert">
+                {{ errors.message }}
+              </p>
+            </div>
 
             <div class="submit-row">
               <button type="submit" class="submit-btn">
@@ -135,12 +331,19 @@ function handleSubmit() {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
+  align-items: start;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .field-input {
   width: 100%;
   background-color: var(--color-white);
-  border: unset;
+  border: 1.5px solid transparent;
   border-radius: 8px;
   padding: 22px 18px;
   font-family: inherit;
@@ -155,12 +358,27 @@ function handleSubmit() {
 }
 
 .field-input:hover {
-  border-color: #94a3b800;
+  border-color: rgba(11, 45, 86, 0.16);
 }
 
 .field-input:focus {
-  border-color: unset;
-  box-shadow: unset;
+  border-color: rgba(11, 45, 86, 0.4);
+  box-shadow: 0 0 0 3px rgba(11, 45, 86, 0.08);
+}
+
+.field-input.has-error,
+.field-input.has-error:hover,
+.field-input.has-error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding-left: 4px;
 }
 
 .field-textarea {
